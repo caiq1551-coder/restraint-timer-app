@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鬆綁計時器智能 APP｜紅藍白一頁式三步驟引導工作台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+if (window.tailwind) tailwind.config = {
+theme:{extend:{
+fontFamily:{sans:['"Noto Sans TC"','"Inter"','sans-serif']},
+colors:{
+medblue:{50:'#EFF6FF',100:'#DBEAFE',200:'#BFDBFE',500:'#2563EB',600:'#1D4ED8',700:'#1E40AF',900:'#1E3A8A'},
+medred:{50:'#FEF2F2',100:'#FEE2E2',200:'#FECACA',500:'#EF4444',600:'#DC2626',700:'#B91C1C'}
+},
+animation:{'prealert-pulse':'prealertPulse 2s ease-in-out infinite'},
+keyframes:{prealertPulse:{'0%, 100%':{backgroundColor:'#FEF2F2',borderColor:'#DC2626',boxShadow:'0 0 0 0 rgba(220, 38, 38, 0.25)'},'50%':{backgroundColor:'#FFFFFF',borderColor:'#EF4444',boxShadow:'0 0 0 6px rgba(239, 68, 68, 0)'}}}
+}}
+}
+</script>
+<style>
+.hidden{display:none!important}
+.opacity-0{opacity:0!important}
+.translate-y-32{transform:translateY(8rem)!important}
+#global-toast{transition:all.3s ease}
+body{background-color:#F8FAFC;color:#0F172A;font-size:16px;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.progress-ring-circle{transition:stroke-dashoffset.5s ease-in-out,stroke.3s ease;transform:rotate(-90deg);transform-origin:50% 50%}
+.body-part-zone{cursor:pointer;transition:all.2s ease}
+.body-part-zone:hover{filter:drop-shadow(0 0 5px rgba(37,99,235,.55))}
+.body-part-selected{fill:#DC2626!important;stroke:#991B1B!important;stroke-width:3px!important;filter:drop-shadow(0 0 7px rgba(220,38,38,.65))}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+</style>
+</head>
+<body class="antialiased selection:bg-medblue-100 selection:text-medblue-900 min-h-screen flex flex-col">
+
+<div id="global-toast" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:right-6 z-50 transform translate-y-32 opacity-0 transition-all duration-300 pointer-events-none">
+<div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-start gap-3 border border-medblue-500/40 max-w-md mx-auto sm:mx-0">
+<div id="toast-icon" class="p-2 rounded-xl bg-medblue-600/30 text-medblue-200 shrink-0 mt-0.5"><i data-lucide="bell" class="w-5 h-5"></i></div>
+<div class="min-w-0 flex-1 break-words">
+<p id="toast-title" class="font-extrabold text-sm sm:text-base leading-snug">系統通知</p>
+<p id="toast-msg" class="text-xs sm:text-sm text-slate-200 mt-0.5 leading-snug">操作已完成</p>
+</div>
+</div>
+</div>
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-medblue-600 shadow-xs">
+<div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-2xl bg-medblue-600 flex items-center justify-center text-white shadow-sm shrink-0 relative">
+<i data-lucide="timer-reset" class="w-6 h-6"></i>
+<span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-medred-600 border-2 border-white"></span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<h1 id="i-app-title" class="font-black text-lg sm:text-xl text-medblue-900 tracking-tight">鬆綁計時器智能 APP</h1>
+<span id="i-app-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-medred-50 text-medred-700 border border-medred-200 shrink-0">紅藍白臨床引導版</span>
+</div>
+<p id="i-app-subtitle" class="text-xs text-slate-500 font-semibold mt-0.5">一頁式三步驟：譫妄評估 ➔ 替代措施 ➔ 2小時倒數與10分鐘預警</p>
+</div>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<label class="flex items-center gap-1.5 min-h-[44px] px-2.5 py-1.5 rounded-xl border-2 border-medblue-600 bg-white">
+<i data-lucide="globe" class="w-4 h-4 text-medblue-600 shrink-0"></i>
+<span id="i-lang-label" class="text-xs font-extrabold text-medblue-900">語言</span>
+<select id="lang-select" onchange="setLang(this.value)" class="min-h-[36px] bg-transparent font-extrabold text-xs sm:text-sm text-medblue-900 focus:outline-none cursor-pointer" aria-label="Language / 語言">
+<option value="zh">繁體中文</option>
+<option value="en">English</option>
+<option value="vi">Tiếng Việt</option>
+<option value="fil">Filipino</option>
+<option value="id">Bahasa Indonesia</option>
+</select>
+</label>
+<button onclick="playGentleChime('alert')" class="min-h-[44px] px-3 py-1.5 rounded-xl bg-medred-50 hover:bg-medred-100 text-medred-700 border border-medred-200 font-extrabold text-xs flex items-center gap-1.5 transition-all">
+<i data-lucide="volume-2" class="w-4 h-4 text-medred-600 shrink-0"></i><span id="i-btn-alert">預警提示音(3s)</span>
+</button>
+<button onclick="playGentleChime('soft')" class="min-h-[44px] px-3 py-1.5 rounded-xl bg-medblue-50 hover:bg-medblue-100 text-medblue-700 border border-medblue-200 font-extrabold text-xs flex items-center gap-1.5 transition-all">
+<i data-lucide="music" class="w-4 h-4 text-medblue-600 shrink-0"></i><span id="i-btn-soft">柔和完成音(3s)</span>
+</button>
+<button onclick="simulateTenMinPreAlert()" class="min-h-[44px] px-3 py-1.5 rounded-xl bg-medred-600 hover:bg-medred-700 text-white font-extrabold text-xs shadow-xs flex items-center gap-1.5 transition-all">
+<i data-lucide="bell-ring" class="w-4 h-4 shrink-0"></i><span id="i-btn-sim">模擬剩10分預警</span>
+</button>
+<a href="#emr-quick-section" class="min-h-[44px] px-3 py-1.5 rounded-xl bg-medblue-600 hover:bg-medblue-700 text-white font-extrabold text-xs shadow-xs flex items-center gap-1.5 transition-all">
+<i data-lucide="file-text" class="w-4 h-4 shrink-0"></i><span id="i-btn-emr-link">一鍵簡化病歷</span>
+</a>
+</div>
+</div>
+</header>
+
+<main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+
+<div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-medblue-200 shadow-xs space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 flex-wrap">
+<label for="active-bed-select" class="text-sm sm:text-base font-black text-medblue-900 flex items-center gap-1.5">
+<i data-lucide="bed-double" class="w-5 h-5 text-medblue-600 shrink-0"></i><span id="i-bed-label">目標病床：</span>
+</label>
+<select id="active-bed-select" onchange="selectTargetBed(this.value)" class="min-h-[44px] px-3.5 py-2 rounded-xl border-2 border-medblue-600 bg-medblue-50 font-black text-sm text-medblue-900 focus:outline-none"></select>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-xs">
+<div class="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+<span id="i-order-label" class="font-bold text-slate-500">24hr醫囑單號：</span>
+<input type="text" id="quick-order-id" value="ORD-20261209-01" class="w-32 font-mono font-black text-medblue-900 bg-transparent focus:outline-none border-b border-medblue-300">
+</div>
+<select id="quick-consent-mode" class="min-h-[44px] px-2.5 py-1 rounded-xl border border-medblue-200 bg-medblue-50/70 font-extrabold text-medblue-900 focus:outline-none"></select>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 sm:gap-3 pt-2 border-t border-slate-100">
+<a href="#step-1-card" class="p-2.5 sm:p-3 rounded-2xl bg-medblue-50 border-2 border-medblue-600 flex items-center gap-2 transition-all hover:bg-medblue-100 min-h-[44px]">
+<span class="w-7 h-7 rounded-full bg-medblue-600 text-white font-black text-xs sm:text-sm flex items-center justify-center shrink-0">1</span>
+<div class="min-w-0"><span id="i-nav1-title" class="font-black text-xs sm:text-sm text-medblue-900 block">譫妄與躁動評估</span><span id="i-nav1-sub" class="text-[11px] text-medblue-700 hidden sm:block">RASS 0~+4 與 CAM-ICU</span></div>
+</a>
+<a href="#step-2-card" class="p-2.5 sm:p-3 rounded-2xl bg-white border-2 border-medblue-200 flex items-center gap-2 transition-all hover:border-medblue-500 min-h-[44px]">
+<span class="w-7 h-7 rounded-full bg-medblue-600 text-white font-black text-xs sm:text-sm flex items-center justify-center shrink-0">2</span>
+<div class="min-w-0"><span id="i-nav2-title" class="font-black text-xs sm:text-sm text-slate-900 block">選擇替代措施</span><span id="i-nav2-sub" class="text-[11px] text-slate-500 hidden sm:block">優先減壓與管路舒適</span></div>
+</a>
+<a href="#step-3-card" class="p-2.5 sm:p-3 rounded-2xl bg-medred-50 border-2 border-medred-500 flex items-center gap-2 transition-all hover:bg-medred-100 min-h-[44px]">
+<span class="w-7 h-7 rounded-full bg-medred-600 text-white font-black text-xs sm:text-sm flex items-center justify-center shrink-0">3</span>
+<div class="min-w-0"><span id="i-nav3-title" class="font-black text-xs sm:text-sm text-medred-700 block">啟動 2 小時倒數</span><span id="i-nav3-sub" class="text-[11px] text-medred-600 hidden sm:block">含剩 10 分鐘自動預警</span></div>
+</a>
+</div>
+</div>
+
+<section id="step-1-card" class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-medblue-200 shadow-xs space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+<div class="flex items-center gap-2.5"><span class="px-3 py-1 rounded-xl bg-medblue-600 text-white font-black text-xs sm:text-sm">STEP 1</span><h2 id="i-step1-title" class="text-lg sm:text-xl font-black text-medblue-900">譫妄與躁動程度評估</h2></div>
+<span id="rass-status-pill" class="px-3 py-1 rounded-full bg-medred-50 text-medred-700 border border-medred-200 font-black text-xs"></span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+<div class="lg:col-span-7 space-y-2">
+<label id="i-rass-label" class="text-xs sm:text-sm font-black text-slate-800 block">1. 躁動程度（RASS 0 至 +4 分，+4 分具攻擊性須立即防護）：</label>
+<div class="grid grid-cols-5 gap-1.5 sm:gap-2" id="rass-grid"></div>
+<div id="rass-4-alert" class="hidden p-2.5 rounded-xl bg-medred-600 text-white font-black text-xs flex items-center gap-2"><i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i><span id="i-rass4-text">RASS +4 具高度攻擊風險：請直接進入步驟 3 啟動保護性約束並通知醫師！</span></div>
+</div>
+<div class="lg:col-span-5 space-y-2">
+<label id="i-delirium-label" class="text-xs sm:text-sm font-black text-slate-800 block">2. 急性譫妄（CAM-ICU）與誘因快篩：</label>
+<div class="grid grid-cols-1 gap-1.5" id="delirium-chips"></div>
+</div>
+</div>
+<div class="mt-2 p-4 rounded-2xl bg-medblue-50/60 border-2 border-medblue-200 space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-xl bg-medblue-600 text-white flex items-center justify-center shrink-0"><i data-lucide="clipboard-check" class="w-4 h-4"></i></span>
+<div>
+<h3 id="i-pre-title" class="font-black text-sm sm:text-base text-medblue-900">約束前評估與準備</h3>
+<p id="i-pre-hint" class="text-[11px] sm:text-xs font-bold text-slate-600">開始前逐項確認 · 勾選不阻擋計時，全部完成自動寫入護理紀錄</p>
+</div>
+</div>
+<span id="pre-progress-pill" class="px-3 py-1 rounded-full bg-white border border-medblue-200 text-medblue-900 font-black text-xs">0/7</span>
+</div>
+<div id="pre-checklist-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+<div id="pre-incomplete-banner" class="hidden p-3 rounded-xl bg-medred-50 border border-medred-200 text-medred-700 text-xs font-bold leading-relaxed"></div>
+<div id="pre-complete-banner" class="hidden p-3 rounded-xl bg-medblue-600 text-white text-xs font-black flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i><span id="i-pre-complete-text">約束前評估完成，已寫入護理紀錄</span></div>
+</div>
+</section>
+
+<section id="step-2-card" class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-medblue-200 shadow-xs space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+<div class="flex items-center gap-2.5"><span class="px-3 py-1 rounded-xl bg-medblue-600 text-white font-black text-xs sm:text-sm">STEP 2</span><h2 id="i-step2-title" class="text-lg sm:text-xl font-black text-medblue-900">選擇免約束替代措施（優先嘗試）</h2></div>
+<span id="i-step2-hint" class="text-xs font-extrabold text-medblue-600 bg-medblue-50 px-3 py-1 rounded-full border border-medblue-200">點選採用即免除約束並播放 3 秒柔和完成音</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="alternative-cards-grid"></div>
+</section>
+
+<section id="step-3-card" class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-medred-500 shadow-xs space-y-5">
+<div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+<div class="flex items-center gap-2.5"><span class="px-3 py-1 rounded-xl bg-medred-600 text-white font-black text-xs sm:text-sm">STEP 3</span><h2 id="i-step3-title" class="text-lg sm:text-xl font-black text-slate-900">啟動 2 小時倒數與鬆綁前 10 分鐘預警</h2></div>
+<span id="i-step3-badge" class="px-3 py-1 rounded-full bg-medred-50 text-medred-700 border border-medred-200 font-black text-xs">⏰ 倒數剩餘 10:00 自動響起柔和預警音</span>
+</div>
+<div id="ten-min-prealert-banner" class="hidden animate-prealert-pulse p-4 rounded-2xl border-2 border-medred-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-medred-600 text-white flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="alarm-clock" class="w-5 h-5"></i></div>
+<div>
+<div class="font-black text-sm sm:text-base text-medred-700" id="prealert-title"></div>
+<p id="i-prealert-desc" class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">請提前準備至床邊進行「5P 末梢循環、受壓皮膚檢視及 10–15 分鐘鬆綁撤除評估」。</p>
+</div>
+</div>
+<button type="button" onclick="openReleaseCheckModal()" class="min-h-[44px] px-4 py-2 rounded-xl bg-medred-600 hover:bg-medred-700 text-white font-black text-xs sm:text-sm shadow shrink-0 transition-all"><span id="i-prealert-btn">立即進行鬆綁評估</span></button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+<div class="lg:col-span-6 bg-medblue-50/50 p-4 rounded-2xl border border-medblue-100 flex flex-col sm:flex-row items-center gap-4">
+<svg viewBox="0 0 220 250" class="w-36 h-44 select-none shrink-0">
+<circle cx="110" cy="32" r="18" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2"/>
+<path id="svg-part-torso" onclick="toggleBodyPart('torso')" class="body-part-zone" d="M80 60 L140 60 L146 135 L74 135 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="2"/>
+<text id="svg-txt-torso" x="110" y="102" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="bold" pointer-events="none">軀幹背心</text>
+<g id="svg-part-right-wrist" onclick="toggleBodyPart('right-wrist')" class="body-part-zone"><path d="M78 65 L46 140 L60 145 L85 78 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="2"/><circle cx="52" cy="143" r="11" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2"/><text id="svg-txt-rw" x="28" y="167" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="bold">右手腕</text></g>
+<g id="svg-part-left-wrist" onclick="toggleBodyPart('left-wrist')" class="body-part-zone"><path d="M142 65 L174 140 L160 145 L135 78 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="2"/><circle cx="168" cy="143" r="11" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2"/><text id="svg-txt-lw" x="192" y="167" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="bold">左手腕</text></g>
+<g id="svg-part-right-ankle" onclick="toggleBodyPart('right-ankle')" class="body-part-zone"><path d="M78 138 L104 138 L100 230 L78 230 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="2"/><rect x="74" y="220" width="29" height="14" rx="7" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2"/><text id="svg-txt-ra" x="68" y="246" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="bold">右腳踝</text></g>
+<g id="svg-part-left-ankle" onclick="toggleBodyPart('left-ankle')" class="body-part-zone"><path d="M116 138 L142 138 L142 230 L120 230 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="2"/><rect x="117" y="220" width="29" height="14" rx="7" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2"/><text id="svg-txt-la" x="152" y="246" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="bold">左腳踝</text></g>
+</svg>
+<div class="flex-1 w-full space-y-2.5">
+<div id="i-parts-label" class="text-xs font-black text-medblue-900">點選約束部位（可複選）：</div>
+<div class="grid grid-cols-2 gap-1.5" id="part-buttons-grid"></div>
+<button type="button" onclick="startTwoHourCountdown()" class="w-full min-h-[50px] px-4 py-2.5 rounded-2xl bg-medred-600 hover:bg-medred-700 text-white font-black text-sm shadow flex items-center justify-center gap-2 transition-all"><i data-lucide="play" class="w-4 h-4 fill-current shrink-0"></i><span id="i-start-btn">啟動 2 小時倒數計時</span></button>
+</div>
+</div>
+<div class="lg:col-span-6 bg-white p-4 rounded-2xl border-2 border-medblue-200 flex flex-col sm:flex-row items-center gap-4">
+<div class="relative w-32 h-32 flex items-center justify-center shrink-0">
+<svg class="w-full h-full" viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="#E2E8F0" stroke-width="9"></circle><circle id="main-timer-ring" class="progress-ring-circle" cx="55" cy="55" r="46" fill="none" stroke="#2563EB" stroke-width="9" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="0"></circle></svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span id="timer-state-label" class="text-[11px] font-black text-medblue-600"></span>
+<span id="main-timer-text" class="text-base font-black text-slate-900 font-mono mt-0.5">01:22:00</span>
+<span id="i-timer-unit" class="text-[10px] font-bold text-slate-400">預警線 00:10:00</span>
+</div>
+</div>
+<div class="flex-1 w-full space-y-2.5">
+<div class="flex items-center justify-between gap-2"><span id="active-bed-badge" class="font-black text-base text-medblue-900"></span><span id="active-parts-label" class="px-2.5 py-0.5 rounded-full bg-medred-50 text-medred-700 border border-medred-200 font-black text-xs"></span></div>
+<p class="text-xs text-slate-600 font-semibold" id="active-window-label"></p>
+<div class="grid grid-cols-2 gap-2 pt-1">
+<button type="button" id="btn-pause-resume" onclick="togglePauseResume()" class="min-h-[44px] px-3 py-2 rounded-xl bg-medblue-600 hover:bg-medblue-700 text-white font-black text-xs sm:text-sm transition-all"></button>
+<button type="button" onclick="openReleaseCheckModal()" class="min-h-[44px] px-3 py-2 rounded-xl bg-white hover:bg-medred-50 text-medred-700 border-2 border-medred-500 font-black text-xs sm:text-sm transition-all"><span id="i-release-btn">📋 鬆綁與撤除評估</span></button>
+</div>
+<div id="part-timers-list" class="space-y-2 pt-2"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="emr-quick-section" class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-medblue-200 shadow-xs space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+<div>
+<h2 class="text-lg sm:text-xl font-black text-medblue-900 flex items-center gap-2"><i data-lucide="file-check-2" class="w-5 h-5 text-medblue-600 shrink-0"></i><span id="i-emr-title">一鍵簡化護理與醫囑紀錄（自動帶入評估與留存規範）</span></h2>
+<p id="i-emr-desc" class="text-xs text-slate-500 mt-0.5">無須繁瑣手打，勾選下方關鍵項目或直接點擊「一鍵寫入病歷」，即自動生成完整結構化紀錄</p>
+</div>
+<div class="flex items-center gap-2">
+<button type="button" onclick="oneClickGenerateEmr()" class="min-h-[44px] px-4 py-2 rounded-xl bg-medblue-600 hover:bg-medblue-700 text-white font-black text-xs sm:text-sm shadow-xs flex items-center gap-1.5 transition-all"><i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i><span id="i-emr-gen">一鍵生成並寫入病歷</span></button>
+<button type="button" onclick="copyLatestEmr()" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-xs sm:text-sm flex items-center gap-1.5 transition-all"><i data-lucide="copy" class="w-4 h-4 shrink-0"></i><span id="i-emr-copy">複製紀錄</span></button>
+</div>
+</div>
+<div class="flex flex-wrap gap-2" id="quick-note-chips"></div>
+<div id="emr-timeline-list" class="space-y-3 pt-1"></div>
+</section>
+</main>
+
+<div id="modal-release-eval" class="hidden fixed inset-0 z-50 bg-slate-900/70 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+<div class="bg-white w-full max-w-xl rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-medblue-600 space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+<div class="flex items-start justify-between border-b border-slate-100 pb-3">
+<div><span id="i-modal-badge" class="px-2.5 py-0.5 rounded-lg bg-medred-50 text-medred-700 border border-medred-200 text-xs font-black">鬆綁 10–15 分鐘評估・撤除時機檢核</span><h3 id="modal-eval-bed-title" class="text-lg sm:text-xl font-black text-medblue-900 mt-1"></h3></div>
+<button onclick="closeReleaseCheckModal()" class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-slate-100 hover:bg-slate-200 font-black text-slate-600" aria-label="Close">✕</button>
+</div>
+<div class="p-3.5 rounded-2xl bg-medblue-50/70 border border-medblue-200 space-y-2.5">
+<div id="i-modal-sec1" class="font-black text-xs sm:text-sm text-medblue-900">1. 5P 末梢循環與受壓皮膚檢視（手腕/腳踝/胸部）：</div>
+<div class="grid grid-cols-2 gap-2 text-xs font-extrabold">
+<label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-medblue-100 cursor-pointer min-h-[44px]"><input type="checkbox" id="eval-5p-ok" checked class="w-4 h-4 accent-medblue-600"><span id="i-modal-5p">5P 紅潤溫暖・1–2 指幅</span></label>
+<label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-medblue-100 cursor-pointer min-h-[44px]"><input type="checkbox" id="eval-skin-ok" checked onchange="toggleSkinAbnormality(this.checked)" class="w-4 h-4 accent-medblue-600"><span id="i-modal-skin">受壓皮膚完整無紅斑/水泡</span></label>
+</div>
+<div id="skin-abnormal-options" class="hidden grid grid-cols-3 gap-1.5 pt-1 text-xs font-bold">
+<label class="flex items-center gap-1 bg-medred-50 text-medred-700 p-2 rounded-lg border border-medred-200 min-h-[44px]"><input type="checkbox" class="skin-abn-item accent-medred-600" value="red"><span id="i-skin-red">發紅紅斑</span></label>
+<label class="flex items-center gap-1 bg-medred-50 text-medred-700 p-2 rounded-lg border border-medred-200 min-h-[44px]"><input type="checkbox" class="skin-abn-item accent-medred-600" value="edema"><span id="i-skin-edema">水腫/水泡</span></label>
+<label class="flex items-center gap-1 bg-medred-50 text-medred-700 p-2 rounded-lg border border-medred-200 min-h-[44px]"><input type="checkbox" class="skin-abn-item accent-medred-600" value="break"><span id="i-skin-break">破皮/壓傷</span></label>
+</div>
+</div>
+<div class="p-3.5 rounded-2xl bg-white border-2 border-medblue-200 space-y-2">
+<div id="i-modal-sec2" class="font-black text-xs sm:text-sm text-slate-900">2. 利用鬆綁 10–15 分鐘重新評估約束必要性：</div>
+<label class="flex items-start gap-2 text-xs font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl cursor-pointer min-h-[44px]"><input type="checkbox" id="eval-orient-ok" onchange="updateRemovalAdvice()" class="w-4 h-4 mt-0.5 accent-medblue-600 shrink-0"><span id="i-modal-orient"></span></label>
+<label class="flex items-start gap-2 text-xs font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl cursor-pointer min-h-[44px]"><input type="checkbox" id="eval-no-risk" onchange="updateRemovalAdvice()" class="w-4 h-4 mt-0.5 accent-medblue-600 shrink-0"><span id="i-modal-norisk"></span></label>
+<div id="removal-advice-box" class="hidden p-2.5 rounded-xl bg-medblue-600 text-white text-xs font-black"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+<button type="button" onclick="submitEvalDecision('continue')" class="min-h-[50px] px-3 py-2 rounded-xl bg-medblue-600 hover:bg-medblue-700 text-white font-black text-xs shadow-xs"><span id="i-btn-continue"></span></button>
+<button type="button" onclick="submitEvalDecision('rotate')" class="min-h-[50px] px-3 py-2 rounded-xl bg-white hover:bg-medblue-50 text-medblue-800 border-2 border-medblue-600 font-black text-xs"><span id="i-btn-rotate"></span></button>
+<button type="button" onclick="submitEvalDecision('stop')" class="min-h-[50px] px-3 py-2 rounded-xl bg-medred-600 hover:bg-medred-700 text-white font-black text-xs shadow-xs"><span id="i-btn-stop"></span></button>
+</div>
+</div>
+</div>
+
+<script>
+var I18N = {
+zh: {
+htmlLang:"zh-Hant", docTitle:"鬆綁計時器智能 APP｜紅藍白一頁式三步驟引導工作台",
+appTitle:"鬆綁計時器智能 APP", appBadge:"紅藍白臨床引導版", appSubtitle:"一頁式三步驟：譫妄評估 ➔ 替代措施 ➔ 2小時倒數與10分鐘預警",
+langLabel:"語言", btnAlert:"預警提示音(3s)", btnSoft:"柔和完成音(3s)", btnSim:"模擬剩10分預警", btnEmrLink:"一鍵簡化病歷",
+bedLabel:"目標病床：", orderLabel:"24hr醫囑單號：",
+bedOptions:["01A 床｜陳大明 (68歲 男｜氣管內管/鼻胃管)","05B 床｜李美華 (81歲 女｜導尿管/急性譫妄)","08C 床｜林志豪 (59歲 男｜CVC導管/躁動)"],
+bedNames:{"01A":"陳大明","05B":"李美華","08C":"林志豪"},
+consentLabels:{oral:"🗣️ 口頭知情同意（待補簽）",emergency:"🚨 緊急保護性約束（已電告）",digital:"📱 數位電子簽章（已完成）",paper:"✍️ 紙本知情同意書（已親簽）"},
+consentTexts:{oral:"口頭知情同意（電話/床邊說明，24h內補簽）",emergency:"緊急保護性約束（先行啟動並已電告家屬）",digital:"數位電子簽章（家屬線上簽署完成）",paper:"紙本知情同意書（家屬床邊親簽歸檔）"},
+nav1Title:"譫妄與躁動評估", nav1Sub:"RASS 0~+4 與 CAM-ICU", nav2Title:"選擇替代措施", nav2Sub:"優先減壓與管路舒適", nav3Title:"啟動 2 小時倒數", nav3Sub:"含剩 10 分鐘自動預警",
+step1Title:"譫妄與躁動程度評估", preTitle:"約束前評估與準備", preHint:"開始前逐項確認 · 勾選不阻擋計時，全部完成自動寫入護理紀錄", preCompleteText:"約束前評估完成，已寫入護理紀錄", preProgress:"{done}/7 已完成", preItems:["確認醫囑","評估病人意識與配合度","檢查約束部位皮膚完整性","檢查約束帶與用具完好","已告知病人與家屬約束原因與注意事項","已嘗試替代措施並記錄","確認周邊環境安全"], preIncompleteTpl:"尚未完成：{list}", rassPill:"目前評估：RASS {title}（{desc}）", rassLabel:"1. 躁動程度（RASS 0 至 +4 分，+4 分具攻擊性須立即防護）：", rass4:"RASS +4 具高度攻擊風險：請直接進入步驟 3 啟動保護性約束並通知醫師！",
+rassTitles:["0 分","+1 分","+2 分","+3 分","+4 分"], rassDescs:["清醒平靜","焦慮不安","躁動扯管","非常躁動","具攻擊性"],
+deliriumLabel:"2. 急性譫妄（CAM-ICU）與誘因快篩：", delirium:["CAM-ICU 陽性（注意力不集中/意識波動）","留置維生管路（ETT/NG/Foley/CVC）","低血氧 / 感染發燒 / 尿瀦留不適"],
+step2Title:"選擇免約束替代措施（優先嘗試）", step2Hint:"點選採用即免除約束並播放 3 秒柔和完成音", altAdopt:"✓ 採用此免約束措施",
+alts:[{t:"1. 鼻胃管/氣管內管搔癢防護",d:"鼻翼水凝膠減壓貼＋口腔濕潤＋透氣防抓手套"},{t:"2. 導尿管/靜脈針緩衝隱藏",d:"大腿內側 U 型緩衝固定＋彈性網套包覆針頭"},{t:"3. 30度側臥減壓楔形枕位",d:"三角翻身楔形枕＋雙膝減壓抱枕＋足跟懸空墊"},{t:"4. 譫妄定向與家屬鄉音安撫",d:"播放家屬熟悉錄音＋床頭大字時鐘＋柔和夜燈"}],
+step3Title:"啟動 2 小時倒數與鬆綁前 10 分鐘預警", step3Badge:"⏰ 倒數剩餘 10:00 自動響起柔和預警音",
+prealertTitle:"🔔 鬆綁前 10 分鐘預警：{bed} {name} 剩餘 {time}！", prealertDesc:"請提前準備至床邊進行「5P 末梢循環、受壓皮膚檢視及 10–15 分鐘鬆綁撤除評估」。", prealertBtn:"立即進行鬆綁評估",
+partsLabel:"點選約束部位（可複選）：", parts:{"right-wrist":"右手腕","left-wrist":"左手腕","right-ankle":"右腳踝","left-ankle":"左腳踝",torso:"軀幹背心"}, startBtn:"啟動 2 小時倒數計時",
+timerUnit:"預警線 00:10:00", tRunning:"計時進行中", tPaused:"已暫停觀察", tReleased:"已終止約束", tPrealert:"⚠️ 剩10分預警",
+pauseBtn:"⏸ 暫停觀察", resumeBtn:"▶ 繼續倒數", releaseBtn:"📋 鬆綁與撤除評估", partsNone:"已免除約束",
+windowReleased:"目前狀態：已解除約束，改採非約束安全照護", windowTpl:"本輪時段：{start} ～ {end}（{pre} 觸發鬆綁前 10 分鐘預警）",
+emrTitle:"一鍵簡化護理與醫囑紀錄（自動帶入評估與留存規範）", emrDesc:"無須繁瑣手打，勾選下方關鍵項目或直接點擊「一鍵寫入病歷」，即自動生成完整結構化紀錄", emrGen:"一鍵生成並寫入病歷", emrCopy:"複製紀錄",
+chips:["5P末梢循環紅潤溫暖","受壓皮膚完整無紅斑破皮","已執行減壓枕位擺位","已向家屬說明並留存同意紀錄","意識轉清可配合指令，擬評估撤除"],
+modalBadge:"鬆綁 10–15 分鐘評估・撤除時機檢核", modalTitle:"{bed} {name}｜鬆綁與撤除評估", modalTitleLong:"{bed} {name}｜鬆綁 10–15 分鐘與撤除評估",
+modalSec1:"1. 5P 末梢循環與受壓皮膚檢視（手腕/腳踝/胸部）：", modal5p:"5P 紅潤溫暖・1–2 指幅", modalSkin:"受壓皮膚完整無紅斑/水泡",
+skinRed:"發紅紅斑", skinEdema:"水腫/水泡", skinBreak:"破皮/壓傷", skinVals:{red:"發紅(按壓不褪色紅斑)",edema:"水腫/水泡",break:"破皮/壓傷"},
+modalSec2:"2. 利用鬆綁 10–15 分鐘重新評估約束必要性：",
+modalOrient:"<strong>意識與合作度良好：</strong>與病人溝通並測試定向感與配合度佳。",
+modalNorisk:"<strong>無自拔管路／跌倒風險：</strong>意識轉清、情緒平穩，能理解指令且不再拉扯管路或衝動下床。",
+modalAdvice:"✅ 符合撤除時機：應直接終止約束（並通知醫師開立停止醫囑），不需再重新綁回！",
+btnContinue:"🔁 續計時 2 小時<br><span class=\"font-normal opacity-90\">含剩10分預警</span>", btnRotate:"🔄 輪替對側部位<br><span class=\"font-normal opacity-90\">重計時 2 小時</span>", btnStop:"✅ 直接終止約束<br><span class=\"font-normal opacity-90\">通知停醫囑・不綁回</span>",
+toastSys:"系統通知", toastDone:"操作已完成",
+tags:{start:"啟動 2 小時倒數",pausedNote:"暫停鬆綁觀察中",alt:"採用免約束替代措施",pause:"暫停鬆綁觀察",resume:"繼續 2 小時倒數",emr:"一鍵簡化護理紀錄",cont:"完成鬆綁評估・續計 2 小時",rotate:"輪替部位・重計 2 小時",stop:"直接終止約束・通知停醫囑",preCheck:"約束前評估完成"},
+notes:{
+init01A:"RASS +2 分（CAM-ICU 陽性），口頭知情同意已向長子說明並留存雙人見證（24h內補簽紙本）。啟動保護性約束 2 小時（08:00–10:00），設定 09:50 鬆綁前 10 分鐘預警。",
+init05B:"暫停約束計時，檢視受壓皮膚完整無發紅，協助關節活動與導尿管 U 型減壓固定，觀察病人情緒平穩度。",
+init08C:"RASS +4 具攻擊與自拔 CVC 風險，緊急啟動約束 2 小時並已致電配偶說明，預計 08:50 觸發 10 分鐘預警。",
+genAlt:"優先執行免約束替代措施「{alt}」，知情同意：{consent}。病人躁動緩解，無需啟動身體約束。",
+genStart:"RASS +{rass} 分，知情同意：{consent}（已核對執行與留存關鍵紀錄）。啟動保護性約束【{parts}】2 小時（{now}–{end}），將於 {pre} 觸發鬆綁前 10 分鐘預警。",
+genPause:"於 {now} 暫停【{parts}】約束計時，鬆綁進行肢體活動與末梢 5P 檢視（其他部位計時不受影響）。",
+genResume:"於 {now} 結束【{parts}】暫停觀察，恢復該部位約束倒數計時。",
+genEmr:"RASS +{rass} 分，部位：{parts}。臨床評估：{chips}。",
+genCont:"鬆綁檢視 5P 循環正常，{skin}。因仍有自拔管路風險，續行【{parts}】約束 2 小時（{now}–{end}）。",
+genRotate:"終止【{old}】約束（{skin}），輪替更換至【{next}】，重計 2 小時（{now}–{end}）。",
+genStop:"鬆綁 10–15 分鐘觀察：{skin}；病人意識轉清、情緒平穩且能理解指令，無拉扯管路或衝動下床行為，符合撤除時機，已直接終止【{parts}】約束（並通知醫師開立停止醫囑），不需再重新綁回。",
+genPreCheck:"約束前評估完成（{now}）：已確認醫囑、評估意識與配合度、檢查皮膚完整性與約束帶完好、完成告知、已嘗試替代措施並記錄、環境安全已確認。醫囑：{order}。"
+},
+skinOkText:"受壓皮膚完整無紅斑、水腫、破皮、水泡或壓傷", skinAbnTpl:"受壓皮膚發現：{list}", skinAbnDefault:"局部異常",
+partsNoneNote:"無（已鬆綁）", partsOrig:"原部位", chipsDefault:"5P末梢循環正常，皮膚完整",
+toasts:{
+altTitle:"已採用免約束替代措施", altMsg:"{bed} {name} 已免除約束並自動寫入病歷！",
+startTitle:"已啟動 {bed}2 小時倒數", startMsg:"將於 {pre}（剩餘 10 分鐘）自動發出柔和預警！",
+pauseTitle:"計時已暫停", pauseMsg:"可進行床邊鬆綁與舒適照護，隨時可點選「繼續倒數」",
+resumeTitle:"已恢復倒數計時", resumeMsg:"繼續監測並保留剩餘 10 分鐘預警機制",
+preTitle:"🔔 鬆綁前 10 分鐘預警（{bed} {name}）", preMsg:"距離 2 小時鬆綁評估剩餘 10 分鐘，請準備前往床邊評估！",
+emrTitle:"一鍵簡化紀錄已寫入病歷", emrMsg:"已自動整合醫囑單號、知情同意留存紀錄與勾選項目",
+copyTitle:"已複製病歷紀錄", copyMsg:"{bed} {name} 的護理與醫囑紀錄已複製到剪貼簿",
+contTitle:"已完成評估並重計時 2 小時", contMsg:"將於到期前 10 分鐘自動預警",
+rotTitle:"已輪替為", rotMsg:"已重新啟動 2 小時倒數與 10 分鐘預警",
+stopTitle:"已直接終止約束・不需綁回", stopMsg:"已通知醫師開立停止醫囑並同步寫入護理紀錄！", preDoneTitle:"約束前評估完成", preDoneMsg:"{bed} 已完成全部 7 項檢查，已自動寫入護理紀錄（{time}）", preIncompleteTitle:"⚠️ 約束前評估未完成提醒", preIncompleteMsg:"尚未勾選：{list}（仍可開始計時，請儘速補齊）"
+}
+},
+en: {
+htmlLang:"en", docTitle:"Restraint Release Timer | Red-Blue-White 3-Step Workstation",
+appTitle:"Restraint Release Timer", appBadge:"Red-Blue-White Clinical Guide", appSubtitle:"One-page 3 steps: Delirium Assessment ➔ Alternatives ➔ 2-Hour Countdown & 10-Min Alert",
+langLabel:"Language", btnAlert:"Alert Sound (3s)", btnSoft:"Soft Done Sound (3s)", btnSim:"Simulate 10-Min Alert", btnEmrLink:"Quick Charting",
+bedLabel:"Target Bed:", orderLabel:"24h Order No.:",
+bedOptions:["Bed 01A | 陳大明 (68, M | ETT / NG Tube)","Bed 05B | 李美華 (81, F | Urinary Catheter / Delirium)","Bed 08C | 林志豪 (59, M | CVC / Agitation)"],
+bedNames:{"01A":"陳大明","05B":"李美華","08C":"林志豪"},
+consentLabels:{oral:"🗣️ Verbal Consent (Signature Pending)",emergency:"🚨 Emergency Restraint (Family Notified)",digital:"📱 E-Signature (Completed)",paper:"✍️ Paper Consent (Signed & Filed)"},
+consentTexts:{oral:"Verbal informed consent (explained by phone/bedside, sign within 24h)",emergency:"Emergency protective restraint (started first, family notified by phone)",digital:"Digital e-signature (signed online by family)",paper:"Paper informed consent (signed at bedside and filed)"},
+nav1Title:"Delirium & Agitation", nav1Sub:"RASS 0 to +4 & CAM-ICU", nav2Title:"Choose Alternatives", nav2Sub:"Decompression & Tube Comfort First", nav3Title:"Start 2-Hour Countdown", nav3Sub:"Auto alert at 10 min left",
+step1Title:"Delirium & Agitation Assessment", preTitle:"Pre-Restraint Assessment & Preparation", preHint:"Check each item before starting · Checking does not block the timer; completing all auto-saves a note", preCompleteText:"Pre-restraint assessment completed and saved to nursing record", preProgress:"{done}/7 completed", preItems:["Confirm physician order","Assess patient's consciousness & cooperation","Check skin integrity at restraint site","Check restraint straps & equipment are intact","Informed patient & family of reason & precautions","Tried alternative measures & documented","Confirm surrounding environment is safe"], preIncompleteTpl:"Not yet completed: {list}", rassPill:"Current: RASS {title} ({desc})", rassLabel:"1. Agitation level (RASS 0 to +4; +4 is combative — protect immediately):", rass4:"RASS +4 — high aggression risk: go to Step 3, start protective restraint and notify the physician now!",
+rassTitles:["0","+1","+2","+3","+4"], rassDescs:["Alert & calm","Restless","Agitated, pulling tubes","Very agitated","Combative"],
+deliriumLabel:"2. Acute delirium (CAM-ICU) & trigger screen:", delirium:["CAM-ICU positive (inattention / fluctuating awareness)","Indwelling life-support tubes (ETT/NG/Foley/CVC)","Hypoxia / infection & fever / urinary retention discomfort"],
+step2Title:"Restraint-Free Alternatives (Try First)", step2Hint:"Selecting one removes restraint and plays the 3s soft completion sound", altAdopt:"✓ Use This Alternative",
+alts:[{t:"1. NG / ETT Itch Protection",d:"Hydrogel nasal decompression pad + oral moisture + breathable anti-scratch mittens"},{t:"2. Catheter / IV Buffer & Concealment",d:"U-shaped buffer fixation on inner thigh + elastic mesh cover over needle"},{t:"3. 30° Side-Lying Wedge Positioning",d:"Triangular turning wedge + knee decompression pillow + heel-offloading pad"},{t:"4. Delirium Orientation & Family Voice",d:"Play familiar family recording + large bedside clock + soft night light"}],
+step3Title:"Start 2-Hour Countdown & 10-Min Release Alert", step3Badge:"⏰ Gentle alert sounds at 10:00 remaining",
+prealertTitle:"🔔 10-Minute Release Alert: {bed} {name} — {time} left!", prealertDesc:"Please go to the bedside for the 5P circulation check, pressure-skin inspection, and 10–15 min release/removal assessment.", prealertBtn:"Start Release Assessment Now",
+partsLabel:"Select restraint site(s) (multiple allowed):", parts:{"right-wrist":"Right Wrist","left-wrist":"Left Wrist","right-ankle":"Right Ankle","left-ankle":"Left Ankle",torso:"Torso Vest"}, startBtn:"Start 2-Hour Countdown",
+timerUnit:"Alert line 00:10:00", tRunning:"Counting Down", tPaused:"Paused — Observing", tReleased:"Restraint Ended", tPrealert:"⚠️ 10-Min Alert",
+pauseBtn:"⏸ Pause to Observe", resumeBtn:"▶ Resume Countdown", releaseBtn:"📋 Release & Removal Assessment", partsNone:"Restraint-Free",
+windowReleased:"Status: Restraint removed — non-restraint safety care in place", windowTpl:"This round: {start} – {end} (10-min alert at {pre})",
+emrTitle:"One-Click Nursing & Order Note (Auto-fills assessment & consent record)", emrDesc:"No lengthy typing — tick the key items below or tap Generate to create a complete structured note", emrGen:"Generate & Save Note", emrCopy:"Copy Note",
+chips:["5P circulation warm & pink","Pressure skin intact, no redness/breakdown","Decompression positioning done","Explained to family, consent recorded","Alert & follows commands — assess removal"],
+modalBadge:"10–15 Min Release Assessment · Removal Check", modalTitle:"{bed} {name} | Release & Removal Assessment", modalTitleLong:"{bed} {name} | 10–15 Min Release & Removal Assessment",
+modalSec1:"1. 5P circulation & pressure-skin check (wrist / ankle / chest):", modal5p:"5P warm & pink · 1–2 finger width", modalSkin:"Pressure skin intact, no redness/blister",
+skinRed:"Redness", skinEdema:"Swelling / Blister", skinBreak:"Breakdown / Injury", skinVals:{red:"Redness (non-blanching erythema)",edema:"Swelling / blister",break:"Skin breakdown / pressure injury"},
+modalSec2:"2. Reassess need for restraint during 10–15 min release:",
+modalOrient:"<strong>Alert & cooperative:</strong> Communicates well, oriented and follows instructions.",
+modalNorisk:"<strong>No tube-pulling / fall risk:</strong> Alert, calm, understands instructions, no longer pulling tubes or impulsively getting up.",
+modalAdvice:"✅ Ready for removal: End restraint now (notify physician for a stop order) — do not reapply!",
+btnContinue:"🔁 Continue 2 Hours<br><span class=\"font-normal opacity-90\">With 10-min alert</span>", btnRotate:"🔄 Rotate to Other Side<br><span class=\"font-normal opacity-90\">Restart 2 hours</span>", btnStop:"✅ End Restraint Now<br><span class=\"font-normal opacity-90\">Notify stop order · No reapply</span>",
+toastSys:"Notification", toastDone:"Done",
+tags:{start:"2-Hour Countdown Started",pausedNote:"Paused — Release Observation",alt:"Alternative Adopted",pause:"Paused — Release Observation",resume:"2-Hour Countdown Resumed",emr:"One-Click Nursing Note",cont:"Assessment Done · Continue 2 Hours",rotate:"Site Rotated · Restart 2 Hours",stop:"Restraint Ended · Stop Order Notified",preCheck:"Pre-Restraint Assessment Completed"},
+notes:{
+init01A:"[Order ORD-20261209-01] RASS +2 (CAM-ICU positive). Verbal consent explained to eldest son with two witnesses (paper to be signed within 24h). Started [Right Wrist] protective restraint for 2 hours (08:00–10:00); 10-min alert set for 09:50.",
+init05B:"[Order ORD-20261209-05] [Left Wrist] timer paused. Pressure skin intact without redness; assisted joint movement and U-shaped catheter decompression fixation; observing calmness.",
+init08C:"[Order ORD-20261209-08] RASS +4 with aggression and CVC self-removal risk. Emergency [Torso Vest] restraint started for 2 hours; spouse notified by phone. 10-min alert expected at 08:50.",
+genAlt:"[Order {order}] Restraint-free alternative applied first: “{alt}”. Consent: {consent}. Agitation eased; no physical restraint needed.",
+genStart:"[Order {order}] RASS +{rass}. Consent: {consent} (execution and key records verified). Started [{parts}] protective restraint for 2 hours ({now}–{end}); 10-min alert will trigger at {pre}.",
+genPause:"[Order {order}] At {now}, [{parts}] timer paused for limb activity and 5P check during release.",
+genResume:"[Order {order}] At {now}, pause ended; [{parts}] countdown resumed.",
+genEmr:"[Order {order} | {consent}] RASS +{rass}. Site: {parts}. Assessment: {chips}.",
+genCont:"[Order {order}] Release check: 5P circulation normal; {skin}. Tube self-removal risk remains, so [{parts}] restraint continues for 2 hours ({now}–{end}).",
+genRotate:"[Order {order}] Ended [{old}] restraint ({skin}); rotated to [{next}] for 2 hours ({now}–{end}).",
+genStop:"[Stop order {order}] 10–15 min release observation: {skin}; patient alert, calm and follows instructions, with no tube-pulling or impulsive bed-exit. Removal criteria met — [{parts}] restraint ended (physician notified for stop order); do not reapply.",
+genPreCheck:"Pre-restraint assessment completed at {now}: order confirmed, consciousness & cooperation assessed, skin integrity and strap integrity checked, patient/family informed, alternatives tried & documented, environment confirmed safe. Order: {order}."
+},
+skinOkText:"Pressure skin intact — no redness, swelling, breakdown, blister or pressure injury", skinAbnTpl:"Pressure skin finding: {list}", skinAbnDefault:"Local abnormality",
+partsNoneNote:"None (released)", partsOrig:"Original site", chipsDefault:"5P circulation normal, skin intact",
+toasts:{
+altTitle:"Alternative adopted", altMsg:"{bed} {name} is now restraint-free and the note was saved!",
+startTitle:"Started {bed} [{parts}] 2-hour countdown", startMsg:"Gentle alert will sound at {pre} (10 min left)!",
+pauseTitle:"Timer paused", pauseMsg:"You may release for bedside care; tap Resume Countdown anytime",
+resumeTitle:"Countdown resumed", resumeMsg:"Monitoring continues with the 10-minute alert kept on",
+preTitle:"🔔 10-Minute Release Alert ({bed} {name})", preMsg:"10 minutes left before the 2-hour release assessment — please prepare at the bedside!",
+emrTitle:"Note saved", emrMsg:"Order number, consent record and ticked items were merged automatically",
+copyTitle:"Note copied", copyMsg:"The nursing & order notes for {bed} {name} were copied to the clipboard",
+contTitle:"Assessment done — 2 hours restarted", contMsg:"Alert will sound 10 minutes before expiry",
+rotTitle:"Rotated to [{next}]", rotMsg:"2-hour countdown and 10-minute alert restarted",
+stopTitle:"Restraint ended — no reapply needed", stopMsg:"Physician notified for stop order and note saved!", preDoneTitle:"Pre-Restraint Assessment Completed", preDoneMsg:"{bed} completed all 7 items — auto-saved to nursing record ({time})", preIncompleteTitle:"⚠️ Pre-Restraint Checklist Incomplete", preIncompleteMsg:"Not yet checked: {list} (Timer can still start — please complete soon)"
+}
+},
+vi: {
+htmlLang:"vi", docTitle:"Hẹn Giờ Nới Lỏng Cố Định | Bàn Làm Việc 3 Bước Đỏ-Xanh-Trắng",
+appTitle:"Hẹn Giờ Nới Lỏng Cố Định", appBadge:"Hướng Dẫn Lâm Sàng Đỏ-Xanh-Trắng", appSubtitle:"Một trang 3 bước: Đánh giá mê sảng ➔ Biện pháp thay thế ➔ Đếm ngược 2 giờ & cảnh báo 10 phút",
+langLabel:"Ngôn ngữ", btnAlert:"Âm Cảnh Báo (3s)", btnSoft:"Âm Hoàn Tất Nhẹ (3s)", btnSim:"Mô Phỏng Cảnh Báo 10 Phút", btnEmrLink:"Ghi Bệnh Án Nhanh",
+bedLabel:"Giường mục tiêu:", orderLabel:"Số y lệnh 24h:",
+bedOptions:["Giường 01A | 陳大明 (68 tuổi, Nam | Ống nội khí quản / sonde dạ dày)","Giường 05B | 李美華 (81 tuổi, Nữ | Sonde tiểu / mê sảng cấp)","Giường 08C | 林志豪 (59 tuổi, Nam | CVC / kích động)"],
+bedNames:{"01A":"陳大明","05B":"李美華","08C":"林志豪"},
+consentLabels:{oral:"🗣️ Đồng ý bằng lời (Chờ bổ sung chữ ký)",emergency:"🚨 Cố định khẩn cấp (Đã báo gia đình)",digital:"📱 Chữ ký điện tử (Đã hoàn tất)",paper:"✍️ Giấy đồng ý bản giấy (Đã ký & lưu hồ sơ)"},
+consentTexts:{oral:"Đồng ý bằng lời (đã giải thích qua điện thoại/tại giường, bổ sung chữ ký trong 24h)",emergency:"Cố định bảo vệ khẩn cấp (thực hiện trước, đã gọi điện báo gia đình)",digital:"Chữ ký điện tử (gia đình đã ký trực tuyến)",paper:"Giấy đồng ý bản giấy (gia đình ký tại giường và đã lưu hồ sơ)"},
+nav1Title:"Đánh Giá Mê Sảng & Kích Động", nav1Sub:"RASS 0 đến +4 & CAM-ICU", nav2Title:"Chọn Biện Pháp Thay Thế", nav2Sub:"Ưu tiên giảm áp & dễ chịu đường ống", nav3Title:"Bắt Đầu Đếm Ngược 2 Giờ", nav3Sub:"Tự động cảnh báo khi còn 10 phút",
+step1Title:"Đánh Giá Mê Sảng & Mức Độ Kích Động", preTitle:"Đánh Giá & Chuẩn Bị Trước Khi Cố Định", preHint:"Kiểm tra từng mục trước khi bắt đầu · Tích chọn không chặn hẹn giờ; hoàn tất tất cả sẽ tự lưu ghi chép", preCompleteText:"Đã hoàn thành đánh giá trước cố định và đã lưu vào hồ sơ điều dưỡng", preProgress:"{done}/7 đã hoàn thành", preItems:["Xác nhận y lệnh của bác sĩ","Đánh giá ý thức & mức độ hợp tác của bệnh nhân","Kiểm tra tính nguyên vẹn da tại vị trí cố định","Kiểm tra dây cố định & dụng cụ còn nguyên vẹn","Đã thông báo cho bệnh nhân & gia đình lý do & lưu ý","Đã thử biện pháp thay thế & ghi chép","Xác nhận môi trường xung quanh an toàn"], preIncompleteTpl:"Chưa hoàn thành: {list}", rassPill:"Đánh giá hiện tại: RASS {title} ({desc})", rassLabel:"1. Mức độ kích động (RASS 0 đến +4; +4 có tính tấn công — bảo vệ ngay):", rass4:"RASS +4 — nguy cơ tấn công cao: đến Bước 3 ngay, bắt đầu cố định bảo vệ và báo bác sĩ!",
+rassTitles:["0 điểm","+1 điểm","+2 điểm","+3 điểm","+4 điểm"], rassDescs:["Tỉnh táo, bình tĩnh","Lo lắng, bồn chồn","Kích động, giật ống","Rất kích động","Có tính tấn công"],
+deliriumLabel:"2. Mê sảng cấp (CAM-ICU) & sàng lọc nguyên nhân:", delirium:["CAM-ICU dương tính (không chú ý / ý thức dao động)","Đang lưu ống duy trì sự sống (ETT/NG/Foley/CVC)","Thiếu oxy / nhiễm trùng sốt / bí tiểu gây khó chịu"],
+step2Title:"Chọn Biện Pháp Thay Thế Không Cố Định (Ưu Tiên Thử Trước)", step2Hint:"Chọn áp dụng sẽ bỏ cố định và phát âm hoàn tất nhẹ 3 giây", altAdopt:"✓ Áp Dụng Biện Pháp Này",
+alts:[{t:"1. Chống Ngứa Ống Dạ Dày / Nội Khí Quản",d:"Miếng hydrogel giảm áp cánh mũi + giữ ẩm miệng + găng tay thoáng khí chống cào"},{t:"2. Đệm & Che Giấu Sonde Tiểu / Kim Tĩnh Mạch",d:"Cố định đệm chữ U mặt trong đùi + lưới đàn hồi bao phủ đầu kim"},{t:"3. Tư Thế Nằm Nghiêng 30° Với Gối Nêm Giảm Áp",d:"Gối nêm tam giác lật người + gối ôm giảm áp giữa hai gối + đệm treo gót chân"},{t:"4. Định Hướng Mê Sảng & Giọng Gia Đình An Ủi",d:"Phát bản ghi âm quen thuộc của gia đình + đồng hồ chữ lớn đầu giường + đèn ngủ dịu nhẹ"}],
+step3Title:"Bắt Đầu Đếm Ngược 2 Giờ & Cảnh Báo Trước Nới Lỏng 10 Phút", step3Badge:"⏰ Âm cảnh báo nhẹ khi còn 10:00",
+prealertTitle:"🔔 Cảnh báo trước nới lỏng 10 phút: {bed} {name} — còn {time}!", prealertDesc:"Vui lòng chuẩn bị tại giường để kiểm tra tuần hoàn ngoại vi 5P, da vùng tỳ đè và đánh giá nới lỏng/tháo bỏ trong 10–15 phút.", prealertBtn:"Đánh Giá Nới Lỏng Ngay",
+partsLabel:"Chọn vị trí cố định (có thể chọn nhiều):", parts:{"right-wrist":"Cổ tay phải","left-wrist":"Cổ tay trái","right-ankle":"Cổ chân phải","left-ankle":"Cổ chân trái",torso:"Áo cố định thân mình"}, startBtn:"Bắt Đầu Đếm Ngược 2 Giờ",
+timerUnit:"Mốc cảnh báo 00:10:00", tRunning:"Đang Đếm Ngược", tPaused:"Đã Tạm Dừng — Đang Quan Sát", tReleased:"Đã Tháo Cố Định", tPrealert:"⚠️ Cảnh Báo 10 Phút",
+pauseBtn:"⏸ Tạm Dừng Quan Sát", resumeBtn:"▶ Tiếp Tục Đếm Ngược", releaseBtn:"📋 Đánh Giá Nới Lỏng & Tháo Bỏ", partsNone:"Đã Miễn Cố Định",
+windowReleased:"Trạng thái: Đã tháo cố định — chăm sóc an toàn không cố định", windowTpl:"Đợt này: {start} – {end} (cảnh báo 10 phút lúc {pre})",
+emrTitle:"Ghi Nhanh Điều Dưỡng & Y Lệnh Bằng Một Chạm (Tự động điền đánh giá & đồng ý)", emrDesc:"Không cần gõ dài — tích chọn các mục chính bên dưới hoặc nhấn Tạo để có ghi chép có cấu trúc hoàn chỉnh", emrGen:"Tạo & Lưu Vào Bệnh Án", emrCopy:"Sao Chép Ghi Chép",
+chips:["Tuần hoàn 5P hồng ấm","Da tỳ đè nguyên vẹn, không đỏ/vỡ","Đã kê gối giảm áp & đổi tư thế","Đã giải thích cho gia đình & lưu đồng ý","Tỉnh táo, làm theo lệnh — xem xét tháo bỏ"],
+modalBadge:"Đánh Giá Nới Lỏng 10–15 Phút · Kiểm Tra Tháo Bỏ", modalTitle:"{bed} {name} | Đánh Giá Nới Lỏng & Tháo Bỏ", modalTitleLong:"{bed} {name} | Đánh Giá Nới Lỏng 10–15 Phút & Tháo Bỏ",
+modalSec1:"1. Kiểm tra tuần hoàn 5P & da tỳ đè (cổ tay / cổ chân / ngực):", modal5p:"5P hồng ấm · rộng 1–2 ngón tay", modalSkin:"Da tỳ đè nguyên vẹn, không đỏ/phồng rộp",
+skinRed:"Đỏ da", skinEdema:"Phù / Phồng rộp", skinBreak:"Trầy da / Tổn thương tỳ đè", skinVals:{red:"Đỏ da (ban đỏ không mất khi ấn)",edema:"Phù / phồng rộp",break:"Trầy da / tổn thương do tỳ đè"},
+modalSec2:"2. Đánh giá lại nhu cầu cố định trong 10–15 phút nới lỏng:",
+modalOrient:"<strong>Ý thức & hợp tác tốt:</strong> Giao tiếp tốt, định hướng tốt và làm theo hướng dẫn.",
+modalNorisk:"<strong>Không còn nguy cơ tự rút ống / ngã:</strong> Tỉnh táo, cảm xúc ổn định, hiểu hướng dẫn, không còn giật ống hay bốc đồng xuống giường.",
+modalAdvice:"✅ Đủ điều kiện tháo bỏ: Chấm dứt cố định ngay (báo bác sĩ ra y lệnh dừng) — không cần buộc lại!",
+btnContinue:"🔁 Tiếp Tục 2 Giờ<br><span class=\"font-normal opacity-90\">Có cảnh báo 10 phút</span>", btnRotate:"🔄 Đổi Sang Bên Đối Diện<br><span class=\"font-normal opacity-90\">Đếm lại 2 giờ</span>", btnStop:"✅ Chấm Dứt Cố Định Ngay<br><span class=\"font-normal opacity-90\">Báo dừng y lệnh · Không buộc lại</span>",
+toastSys:"Thông Báo", toastDone:"Đã Hoàn Tất",
+tags:{start:"Bắt Đầu Đếm Ngược 2 Giờ",pausedNote:"Tạm Dừng — Quan Sát Nới Lỏng",alt:"Đã Áp Dụng Biện Pháp Thay Thế",pause:"Tạm Dừng Quan Sát Nới Lỏng",resume:"Tiếp Tục Đếm Ngược 2 Giờ",emr:"Ghi Chép Điều Dưỡng Một Chạm",cont:"Đã Đánh Giá · Tiếp Tục 2 Giờ",rotate:"Đã Đổi Vị Trí · Đếm Lại 2 Giờ",stop:"Đã Chấm Dứt Cố Định · Đã Báo Dừng Y Lệnh",preCheck:"Đã Hoàn Thành Đánh Giá Trước Cố Định"},
+notes:{
+init01A:"[Y lệnh ORD-20261209-01] RASS +2 (CAM-ICU dương tính). Đã giải thích đồng ý bằng lời cho con trai trưởng và lưu chứng kiến hai người (bổ sung bản giấy trong 24h). Bắt đầu cố định bảo vệ [Cổ tay phải] 2 giờ (08:00–10:00); cảnh báo 10 phút lúc 09:50.",
+init05B:"[Y lệnh ORD-20261209-05] Tạm dừng đếm giờ [Cổ tay trái]. Da tỳ đè nguyên vẹn không đỏ; hỗ trợ vận động khớp và cố định giảm áp chữ U cho sonde tiểu; quan sát mức độ bình tĩnh.",
+init08C:"[Y lệnh ORD-20261209-08] RASS +4 có nguy cơ tấn công và tự rút CVC. Đã bắt đầu cố định khẩn cấp [Áo cố định thân mình] 2 giờ và gọi điện báo vợ/chồng. Dự kiến cảnh báo 10 phút lúc 08:50.",
+genAlt:"[Y lệnh {order}] Ưu tiên áp dụng biện pháp thay thế không cố định: “{alt}”. Đồng ý: {consent}. Bệnh nhân bớt kích động; không cần cố định cơ thể.",
+genStart:"[Y lệnh {order}] RASS +{rass}. Đồng ý: {consent} (đã kiểm tra thực hiện và lưu hồ sơ chính). Bắt đầu cố định bảo vệ [{parts}] 2 giờ ({now}–{end}); cảnh báo 10 phút sẽ phát lúc {pre}.",
+genPause:"[Y lệnh {order}] Lúc {now} tạm dừng đếm giờ [{parts}] để vận động chi và kiểm tra 5P khi nới lỏng.",
+genResume:"[Y lệnh {order}] Lúc {now} kết thúc tạm dừng; tiếp tục đếm ngược [{parts}].",
+genEmr:"[Y lệnh {order} | {consent}] RASS +{rass}. Vị trí: {parts}. Đánh giá: {chips}.",
+genCont:"[Y lệnh {order}] Kiểm tra khi nới lỏng: tuần hoàn 5P bình thường; {skin}. Vẫn còn nguy cơ tự rút ống nên tiếp tục cố định [{parts}] 2 giờ ({now}–{end}).",
+genRotate:"[Y lệnh {order}] Đã chấm dứt cố định [{old}] ({skin}); đổi sang [{next}] 2 giờ ({now}–{end}).",
+genStop:"[Dừng y lệnh {order}] Quan sát nới lỏng 10–15 phút: {skin}; bệnh nhân tỉnh táo, cảm xúc ổn định, hiểu hướng dẫn, không giật ống hay xuống giường bốc đồng. Đủ điều kiện tháo bỏ — đã chấm dứt cố định [{parts}] (đã báo bác sĩ ra y lệnh dừng); không cần buộc lại.",
+genPreCheck:"Đã hoàn thành đánh giá trước cố định lúc {now}: đã xác nhận y lệnh, đánh giá ý thức & hợp tác, kiểm tra da và dây cố định, đã thông báo, đã thử biện pháp thay thế & ghi chép, môi trường an toàn. Y lệnh: {order}."
+},
+skinOkText:"Da tỳ đè nguyên vẹn — không đỏ, phù, trầy, phồng rộp hay tổn thương tỳ đè", skinAbnTpl:"Phát hiện ở da tỳ đè: {list}", skinAbnDefault:"Bất thường tại chỗ",
+partsNoneNote:"Không có (đã nới lỏng)", partsOrig:"Vị trí cũ", chipsDefault:"Tuần hoàn 5P bình thường, da nguyên vẹn",
+toasts:{
+altTitle:"Đã áp dụng biện pháp thay thế", altMsg:"{bed} {name} đã miễn cố định và đã lưu vào bệnh án!",
+startTitle:"Đã bắt đầu đếm ngược 2 giờ {bed} [{parts}]", startMsg:"Âm cảnh báo nhẹ sẽ phát lúc {pre} (còn 10 phút)!",
+pauseTitle:"Đã tạm dừng đếm giờ", pauseMsg:"Có thể chăm sóc nới lỏng tại giường; nhấn Tiếp Tục bất cứ lúc nào",
+resumeTitle:"Đã tiếp tục đếm ngược", resumeMsg:"Tiếp tục theo dõi và giữ cảnh báo 10 phút",
+preTitle:"🔔 Cảnh Báo Trước Nới Lỏng 10 Phút ({bed} {name})", preMsg:"Còn 10 phút trước đánh giá nới lỏng 2 giờ — vui lòng chuẩn bị tại giường!",
+emrTitle:"Đã lưu ghi chép", emrMsg:"Đã tự động hợp nhất số y lệnh, hồ sơ đồng ý và các mục đã chọn",
+copyTitle:"Đã sao chép ghi chép", copyMsg:"Ghi chép điều dưỡng & y lệnh của {bed} {name} đã được sao chép",
+contTitle:"Đã đánh giá xong — đếm lại 2 giờ", contMsg:"Cảnh báo sẽ phát trước khi hết giờ 10 phút",
+rotTitle:"Đã đổi sang [{next}]", rotMsg:"Đã khởi động lại đếm ngược 2 giờ và cảnh báo 10 phút",
+stopTitle:"Đã chấm dứt cố định — không cần buộc lại", stopMsg:"Đã báo bác sĩ ra y lệnh dừng và lưu ghi chép!", preDoneTitle:"Đã Hoàn Thành Đánh Giá Trước Cố Định", preDoneMsg:"{bed} đã hoàn thành cả 7 mục — đã tự lưu vào hồ sơ ({time})", preIncompleteTitle:"⚠️ Chưa Hoàn Thành Đánh Giá Trước Cố Định", preIncompleteMsg:"Chưa tích: {list} (Vẫn có thể bắt đầu hẹn giờ — vui lòng bổ sung sớm)"
+}
+},
+fil: {
+htmlLang:"fil", docTitle:"Timer sa Pagluwag ng Restraint | 3-Hakbang na Workstation na Pula-Asul-Puti",
+appTitle:"Timer sa Pagluwag ng Restraint", appBadge:"Gabay Klinikal na Pula-Asul-Puti", appSubtitle:"Isang pahina, 3 hakbang: Pagtatasa ng Delirium ➔ Alternatibo ➔ 2-Oras na Countdown at Alerto sa 10 Minuto",
+langLabel:"Wika", btnAlert:"Tunog ng Alerto (3s)", btnSoft:"Malambot na Tunog ng Tapos (3s)", btnSim:"Gayahin ang Alertong 10 Minuto", btnEmrLink:"Mabilisang Charting",
+bedLabel:"Target na Kama:", orderLabel:"24h Order No.:",
+bedOptions:["Kama 01A | 陳大明 (68, Lalaki | ETT / NG Tube)","Kama 05B | 李美華 (81, Babae | Urinary Catheter / Delirium)","Kama 08C | 林志豪 (59, Lalaki | CVC / Pagkabalisa)"],
+bedNames:{"01A":"陳大明","05B":"李美華","08C":"林志豪"},
+consentLabels:{oral:"🗣️ Berbal na Pahintulot (Hinihintay ang Lagda)",emergency:"🚨 Emergency Restraint (Naipaalam sa Pamilya)",digital:"📱 E-Signature (Tapos Na)",paper:"✍️ Papel na Pahintulot (Nalagdaan at Naisalansan)"},
+consentTexts:{oral:"Berbal na pahintulot (ipinaliwanag sa telepono/tabing-kama, lalagdaan sa loob ng 24h)",emergency:"Emergency protective restraint (sinimulan muna, naipaalam sa pamilya sa telepono)",digital:"Digital e-signature (nilagdaan online ng pamilya)",paper:"Papel na pahintulot (nilagdaan sa tabi ng kama at naisalansan)"},
+nav1Title:"Delirium at Pagkabalisa", nav1Sub:"RASS 0 hanggang +4 at CAM-ICU", nav2Title:"Pumili ng Alternatibo", nav2Sub:"Unahin ang Decompression at Kaginhawaan ng Tube", nav3Title:"Simulan ang 2-Oras na Countdown", nav3Sub:"Awtomatikong alerto sa natitirang 10 minuto",
+step1Title:"Pagtatasa ng Delirium at Pagkabalisa", preTitle:"Pagtatasa at Paghahanda Bago ang Restraint", preHint:"Suriin ang bawat item bago magsimula · Hindi hinaharangan ng pag-tsek ang timer; kapag kumpleto ay awtomatikong mase-save ang tala", preCompleteText:"Tapos na ang pagtatasa bago ang restraint at na-save na sa nursing record", preProgress:"{done}/7 tapos na", preItems:["Kumpirmahin ang order ng doktor","Tasahin ang kamalayan at kooperasyon ng pasyente","Suriin ang integridad ng balat sa lugar ng restraint","Suriin kung buo ang restraint strap at kagamitan","Naipaalam sa pasyente at pamilya ang dahilan at mga pag-iingat","Nasubukan na ang alternatibong hakbang at naitala","Kumpirmahin na ligtas ang paligid"], preIncompleteTpl:"Hindi pa tapos: {list}", rassPill:"Kasalukuyan: RASS {title} ({desc})", rassLabel:"1. Antas ng pagkabalisa (RASS 0 hanggang +4; ang +4 ay agresibo — protektahan agad):", rass4:"RASS +4 — mataas na panganib ng pananakit: pumunta sa Hakbang 3, simulan ang protective restraint at ipaalam agad sa doktor!",
+rassTitles:["0","+1","+2","+3","+4"], rassDescs:["Gising at kalmado","Hindi mapakali","Balisa, humihila ng tube","Labis na balisa","Agresibo"],
+deliriumLabel:"2. Acute delirium (CAM-ICU) at pagsusuri ng sanhi:", delirium:["Positibo sa CAM-ICU (kawalan ng atensyon / pabago-bagong kamalayan)","May nakakabit na life-support tubes (ETT/NG/Foley/CVC)","Hypoxia / impeksyon at lagnat / hindi komportable dahil sa hindi pag-ihi"],
+step2Title:"Mga Alternatibong Walang Restraint (Unang Subukan)", step2Hint:"Ang pagpili ay mag-aalis ng restraint at tutugtog ang 3s na malambot na tunog", altAdopt:"✓ Gamitin ang Alternatibong Ito",
+alts:[{t:"1. Proteksyon sa Pangangati ng NG / ETT",d:"Hydrogel nasal decompression pad + pamamasa sa bibig + breathable na guwantes laban sa pagkamot"},{t:"2. Buffer at Pagtatago ng Catheter / IV",d:"U-shaped buffer fixation sa loob ng hita + elastic mesh na takip sa karayom"},{t:"3. 30° Side-Lying Wedge Positioning",d:"Triangular turning wedge + unan sa pagitan ng tuhod + heel-offloading pad"},{t:"4. Oryentasyon sa Delirium at Boses ng Pamilya",d:"Patugtugin ang pamilyar na recording ng pamilya + malaking orasan sa tabi ng kama + mahinang night light"}],
+step3Title:"Simulan ang 2-Oras na Countdown at Alerto Bago ang Pagluwag sa 10 Minuto", step3Badge:"⏰ Tutunog ang mahinang alerto sa natitirang 10:00",
+prealertTitle:"🔔 Alerto 10 Minuto Bago ang Pagluwag: {bed} {name} — {time} na lang!", prealertDesc:"Mangyaring pumunta sa tabi ng kama para sa 5P circulation check, pagsusuri ng balat sa pressure area, at 10–15 minutong pagtatasa ng pagluwag/pagtanggal.", prealertBtn:"Simulan ang Pagtatasa ng Pagluwag",
+partsLabel:"Piliin ang bahagi ng restraint (maaaring marami):", parts:{"right-wrist":"Kanang Pulso","left-wrist":"Kaliwang Pulso","right-ankle":"Kanang Bukong-bukong","left-ankle":"Kaliwang Bukong-bukong",torso:"Torso Vest"}, startBtn:"Simulan ang 2-Oras na Countdown",
+timerUnit:"Alert line 00:10:00", tRunning:"Nagka-countdown", tPaused:"Naka-pause — Nagmamasid", tReleased:"Natapos ang Restraint", tPrealert:"⚠️ Alerto sa 10 Minuto",
+pauseBtn:"⏸ I-pause para Magmasid", resumeBtn:"▶ Ipagpatuloy ang Countdown", releaseBtn:"📋 Pagtatasa ng Pagluwag at Pagtanggal", partsNone:"Walang Restraint",
+windowReleased:"Status: Natanggal ang restraint — non-restraint safety care na ang ginagawa", windowTpl:"Round na ito: {start} – {end} (alerto sa 10 minuto sa {pre})",
+emrTitle:"One-Click na Nursing at Order Note (Awtomatikong inilalagay ang pagtatasa at pahintulot)", emrDesc:"Hindi na kailangang mag-type nang mahaba — lagyan ng tsek ang mga pangunahing item o i-tap ang Generate para sa kumpletong structured note", emrGen:"I-generate at I-save ang Note", emrCopy:"Kopyahin ang Note",
+chips:["5P circulation mainit at mapula","Buo ang balat sa pressure area, walang pamumula/sira","Tapos na ang decompression positioning","Naipaliwanag sa pamilya, naitala ang pahintulot","Gising at sumusunod sa utos — tasahin ang pagtanggal"],
+modalBadge:"Pagtatasa ng Pagluwag 10–15 Minuto · Removal Check", modalTitle:"{bed} {name} | Pagtatasa ng Pagluwag at Pagtanggal", modalTitleLong:"{bed} {name} | 10–15 Minutong Pagtatasa ng Pagluwag at Pagtanggal",
+modalSec1:"1. 5P circulation at pressure-skin check (pulso / bukong-bukong / dibdib):", modal5p:"5P mainit at mapula · 1–2 lapad ng daliri", modalSkin:"Buo ang pressure skin, walang pamumula/paltos",
+skinRed:"Pamumula", skinEdema:"Pamamaga / Paltos", skinBreak:"Sugat / Pressure Injury", skinVals:{red:"Pamumula (non-blanching erythema)",edema:"Pamamaga / paltos",break:"Sugat sa balat / pressure injury"},
+modalSec2:"2. Muling tasahin ang pangangailangan ng restraint habang nakaluwag ng 10–15 minuto:",
+modalOrient:"<strong>Gising at nakikipagtulungan:</strong> Maayos makipag-usap, oriented at sumusunod sa tagubilin.",
+modalNorisk:"<strong>Walang panganib na humila ng tube / mahulog:</strong> Gising, kalmado, nakauunawa ng tagubilin, hindi na humihila ng tube o biglaang bumabangon.",
+modalAdvice:"✅ Handa nang tanggalin: Tapusin ang restraint ngayon (ipaalam sa doktor para sa stop order) — huwag nang muling itali!",
+btnContinue:"🔁 Ipagpatuloy ng 2 Oras<br><span class=\"font-normal opacity-90\">May alertong 10 minuto</span>", btnRotate:"🔄 I-rotate sa Kabilang Panig<br><span class=\"font-normal opacity-90\">I-restart ang 2 oras</span>", btnStop:"✅ Tapusin ang Restraint Ngayon<br><span class=\"font-normal opacity-90\">Ipaalam ang stop order · Huwag nang itali</span>",
+toastSys:"Abiso", toastDone:"Tapos na",
+tags:{start:"Sinimulan ang 2-Oras na Countdown",pausedNote:"Naka-pause — Pagmamasid sa Pagluwag",alt:"Ginamit ang Alternatibo",pause:"Naka-pause — Pagmamasid",resume:"Ipinagpatuloy ang 2-Oras na Countdown",emr:"One-Click na Nursing Note",cont:"Tapos ang Pagtatasa · Ipagpatuloy ng 2 Oras",rotate:"Na-rotate ang Bahagi · I-restart ang 2 Oras",stop:"Natapos ang Restraint · Naipaalam ang Stop Order",preCheck:"Tapos na ang Pagtatasa Bago ang Restraint"},
+notes:{
+init01A:"[Order ORD-20261209-01] RASS +2 (positibo sa CAM-ICU). Ipinaliwanag ang berbal na pahintulot sa panganay na anak na may dalawang saksi (pipirmahan ang papel sa loob ng 24h). Sinimulan ang [Kanang Pulso] protective restraint ng 2 oras (08:00–10:00); alerto sa 10 minuto sa 09:50.",
+init05B:"[Order ORD-20261209-05] Naka-pause ang [Kaliwang Pulso] timer. Buo ang pressure skin nang walang pamumula; tinulungan sa joint movement at U-shaped catheter decompression fixation; minamasdan ang pagiging kalmado.",
+init08C:"[Order ORD-20261209-08] RASS +4 na may panganib ng pananakit at paghila sa sariling CVC. Sinimulan ang emergency [Torso Vest] restraint ng 2 oras at tinawagan ang asawa. Inaasahan ang alerto sa 10 minuto sa 08:50.",
+genAlt:"[Order {order}] Unang ginamit ang alternatibong walang restraint: “{alt}”. Pahintulot: {consent}. Kumalma ang pasyente; hindi na kailangan ng physical restraint.",
+genStart:"[Order {order}] RASS +{rass}. Pahintulot: {consent} (na-verify ang pagsasagawa at mahahalagang tala). Sinimulan ang [{parts}] protective restraint ng 2 oras ({now}–{end}); tutunog ang alerto sa 10 minuto sa {pre}.",
+genPause:"[Order {order}] Noong {now}, naka-pause ang [{parts}] timer para sa limb activity at 5P check habang nakaluwag.",
+genResume:"[Order {order}] Noong {now}, natapos ang pause; ipinagpatuloy ang [{parts}] countdown.",
+genEmr:"[Order {order} | {consent}] RASS +{rass}. Bahagi: {parts}. Pagtatasa: {chips}.",
+genCont:"[Order {order}] Release check: normal ang 5P circulation; {skin}. May panganib pa ring humila ng tube kaya ipagpapatuloy ang [{parts}] restraint ng 2 oras ({now}–{end}).",
+genRotate:"[Order {order}] Tinapos ang [{old}] restraint ({skin}); inilipat sa [{next}] ng 2 oras ({now}–{end}).",
+genStop:"[Stop order {order}] 10–15 minutong release observation: {skin}; gising, kalmado at nakauunawa ng tagubilin ang pasyente, walang paghila ng tube o biglaang pagbangon. Pasado sa removal criteria — tinapos ang [{parts}] restraint (naipaalam sa doktor para sa stop order); huwag nang muling itali.",
+genPreCheck:"Tapos na ang pagtatasa bago ang restraint noong {now}: nakumpirma ang order, tinasa ang kamalayan at kooperasyon, sinuri ang balat at strap, naipaalam sa pasyente/pamilya, nasubukan at naitala ang alternatibo, ligtas ang paligid. Order: {order}."
+},
+skinOkText:"Buo ang pressure skin — walang pamumula, pamamaga, sugat, paltos o pressure injury", skinAbnTpl:"Nakita sa pressure skin: {list}", skinAbnDefault:"Lokal na abnormalidad",
+partsNoneNote:"Wala (nakaluwag na)", partsOrig:"Orihinal na bahagi", chipsDefault:"Normal ang 5P circulation, buo ang balat",
+toasts:{
+altTitle:"Ginamit na ang alternatibo", altMsg:"Wala nang restraint si {bed} {name} at na-save na ang note!",
+startTitle:"Sinimulan ang {bed} [{parts}] 2-oras na countdown", startMsg:"Tutunog ang mahinang alerto sa {pre} (10 minuto na lang)!",
+pauseTitle:"Naka-pause ang timer", pauseMsg:"Maaari nang magbigay ng bedside release care; i-tap ang Ipagpatuloy anumang oras",
+resumeTitle:"Ipinagpatuloy ang countdown", resumeMsg:"Nagpapatuloy ang monitoring at naka-on pa rin ang alertong 10 minuto",
+preTitle:"🔔 Alerto 10 Minuto Bago ang Pagluwag ({bed} {name})", preMsg:"10 minuto na lang bago ang 2-oras na release assessment — mangyaring maghanda sa tabi ng kama!",
+emrTitle:"Na-save ang note", emrMsg:"Awtomatikong pinagsama ang order number, tala ng pahintulot at mga naka-tsek na item",
+copyTitle:"Nakopya ang note", copyMsg:"Nakopya sa clipboard ang nursing at order notes para kay {bed} {name}",
+contTitle:"Tapos ang pagtatasa — ni-restart ang 2 oras", contMsg:"Tutunog ang alerto 10 minuto bago matapos",
+rotTitle:"Na-rotate na sa [{next}]", rotMsg:"Ni-restart ang 2-oras na countdown at alertong 10 minuto",
+stopTitle:"Natapos ang restraint — hindi na kailangang itali muli", stopMsg:"Naipaalam na sa doktor ang stop order at na-save ang note!", preDoneTitle:"Tapos na ang Pagtatasa Bago ang Restraint", preDoneMsg:"Nakumpleto ng {bed} ang lahat ng 7 item — awtomatikong na-save sa record ({time})", preIncompleteTitle:"⚠️ Hindi Pa Kumpleto ang Checklist Bago ang Restraint", preIncompleteMsg:"Hindi pa naka-tsek: {list} (Maaari pa ring magsimula ang timer — pakikumpleto agad)"
+}
+},
+id: {
+htmlLang:"id", docTitle:"Timer Pelepasan Restrain | Stasiun Kerja 3 Langkah Merah-Biru-Putih",
+appTitle:"Timer Pelepasan Restrain", appBadge:"Panduan Klinis Merah-Biru-Putih", appSubtitle:"Satu halaman 3 langkah: Penilaian Delirium ➔ Alternatif ➔ Hitung Mundur 2 Jam & Peringatan 10 Menit",
+langLabel:"Bahasa", btnAlert:"Suara Peringatan (3 dtk)", btnSoft:"Suara Selesai Lembut (3 dtk)", btnSim:"Simulasi Peringatan 10 Menit", btnEmrLink:"Pencatatan Cepat",
+bedLabel:"Bed Target:", orderLabel:"No. Order 24 Jam:",
+bedOptions:["Bed 01A | 陳大明 (68 th, Pria | ETT / Selang NG)","Bed 05B | 李美華 (81 th, Wanita | Kateter Urin / Delirium)","Bed 08C | 林志豪 (59 th, Pria | CVC / Gelisah)"],
+bedNames:{"01A":"陳大明","05B":"李美華","08C":"林志豪"},
+consentLabels:{oral:"🗣️ Persetujuan Lisan (Tanda Tangan Menyusul)",emergency:"🚨 Restrain Darurat (Keluarga Sudah Diberi Tahu)",digital:"📱 Tanda Tangan Elektronik (Selesai)",paper:"✍️ Persetujuan Kertas (Ditandatangani & Diarsipkan)"},
+consentTexts:{oral:"Persetujuan lisan (dijelaskan lewat telepon/di samping bed, tanda tangan dilengkapi dalam 24 jam)",emergency:"Restrain protektif darurat (dimulai terlebih dahulu, keluarga diberi tahu lewat telepon)",digital:"Tanda tangan elektronik digital (ditandatangani online oleh keluarga)",paper:"Persetujuan tertulis di kertas (ditandatangani keluarga di samping bed dan diarsipkan)"},
+nav1Title:"Delirium & Agitasi", nav1Sub:"RASS 0 s.d. +4 & CAM-ICU", nav2Title:"Pilih Alternatif", nav2Sub:"Utamakan Dekompresi & Kenyamanan Selang", nav3Title:"Mulai Hitung Mundur 2 Jam", nav3Sub:"Peringatan otomatis saat sisa 10 menit",
+step1Title:"Penilaian Delirium & Tingkat Agitasi", preTitle:"Penilaian & Persiapan Pra-Restrain", preHint:"Periksa setiap item sebelum mulai · Mencentang tidak memblokir timer; menyelesaikan semua akan otomatis menyimpan catatan", preCompleteText:"Penilaian pra-restrain selesai dan tersimpan di catatan keperawatan", preProgress:"{done}/7 selesai", preItems:["Konfirmasi order dokter","Nilai kesadaran & kerja sama pasien","Periksa integritas kulit di lokasi restrain","Periksa tali restrain & peralatan dalam kondisi baik","Sudah memberi tahu pasien & keluarga alasan & hal yang perlu diperhatikan","Sudah mencoba tindakan alternatif & mencatatnya","Konfirmasi lingkungan sekitar aman"], preIncompleteTpl:"Belum selesai: {list}", rassPill:"Saat ini: RASS {title} ({desc})", rassLabel:"1. Tingkat agitasi (RASS 0 s.d. +4; +4 bersifat agresif — segera lindungi):", rass4:"RASS +4 — risiko agresi tinggi: segera ke Langkah 3, mulai restrain protektif dan beri tahu dokter!",
+rassTitles:["0","+1","+2","+3","+4"], rassDescs:["Sadar & tenang","Gelisah ringan","Gelisah, menarik selang","Sangat gelisah","Agresif / Kombatif"],
+deliriumLabel:"2. Delirium akut (CAM-ICU) & skrining pemicu:", delirium:["CAM-ICU positif (kurang perhatian / kesadaran berfluktuasi)","Terpasang selang penunjang hidup (ETT/NG/Foley/CVC)","Hipoksia / infeksi & demam / rasa tidak nyaman retensi urin"],
+step2Title:"Alternatif Tanpa Restrain (Coba Terlebih Dahulu)", step2Hint:"Memilih salah satu akan melepas restrain dan memutar suara selesai lembut 3 detik", altAdopt:"✓ Gunakan Alternatif Ini",
+alts:[{t:"1. Perlindungan Gatal Selang NG / ETT",d:"Bantalan dekompresi hidrogél hidung + pelembapan mulut + sarung tangan anti-garuk bernapas"},{t:"2. Penyangga & Penyamaran Kateter / IV",d:"Fiksasi penyangga bentuk U di paha dalam + penutup jaring elastis pada jarum"},{t:"3. Posisi Miring 30° Dengan Bantal Wedge Dekompresi",d:"Bantal wedge segitiga untuk membalik badan + bantal dekompresi antar lutut + bantalan tumit melayang"},{t:"4. Orientasi Delirium & Suara Keluarga Penenang",d:"Putar rekaman suara keluarga yang akrab + jam besar di samping bed + lampu malam lembut"}],
+step3Title:"Mulai Hitung Mundur 2 Jam & Peringatan 10 Menit Sebelum Pelepasan", step3Badge:"⏰ Suara peringatan lembut saat sisa 10:00",
+prealertTitle:"🔔 Peringatan 10 Menit Sebelum Pelepasan: {bed} {name} — sisa {time}!", prealertDesc:"Harap bersiap di samping bed untuk pemeriksaan sirkulasi 5P, inspeksi kulit area tekanan, dan penilaian pelepasan/penghentian selama 10–15 menit.", prealertBtn:"Mulai Penilaian Pelepasan Sekarang",
+partsLabel:"Pilih lokasi restrain (boleh lebih dari satu):", parts:{"right-wrist":"Pergelangan Tangan Kanan","left-wrist":"Pergelangan Tangan Kiri","right-ankle":"Pergelangan Kaki Kanan","left-ankle":"Pergelangan Kaki Kiri",torso:"Rompi Torso"}, startBtn:"Mulai Hitung Mundur 2 Jam",
+timerUnit:"Garis peringatan 00:10:00", tRunning:"Sedang Menghitung", tPaused:"Jeda — Sedang Observasi", tReleased:"Restrain Dihentikan", tPrealert:"⚠️ Peringatan 10 Menit",
+pauseBtn:"⏸ Jeda untuk Observasi", resumeBtn:"▶ Lanjutkan Hitung Mundur", releaseBtn:"📋 Penilaian Pelepasan & Penghentian", partsNone:"Tanpa Restrain",
+windowReleased:"Status: Restrain sudah dilepas — perawatan keamanan tanpa restrain", windowTpl:"Putaran ini: {start} – {end} (peringatan 10 menit pukul {pre})",
+emrTitle:"Catatan Keperawatan & Order Sekali Klik (Otomatis mengisi penilaian & persetujuan)", emrDesc:"Tanpa mengetik panjang — centang item kunci di bawah atau ketuk Buat untuk catatan terstruktur lengkap", emrGen:"Buat & Simpan Catatan", emrCopy:"Salin Catatan",
+chips:["Sirkulasi 5P hangat & kemerahan","Kulit area tekanan utuh, tanpa kemerahan/rusak","Posisi dekompresi sudah dilakukan","Sudah dijelaskan ke keluarga, persetujuan tercatat","Sadar & mengikuti perintah — nilai penghentian"],
+modalBadge:"Penilaian Pelepasan 10–15 Menit · Cek Penghentian", modalTitle:"{bed} {name} | Penilaian Pelepasan & Penghentian", modalTitleLong:"{bed} {name} | Penilaian Pelepasan 10–15 Menit & Penghentian",
+modalSec1:"1. Pemeriksaan sirkulasi 5P & kulit area tekanan (pergelangan tangan / kaki / dada):", modal5p:"5P hangat & kemerahan · lebar 1–2 jari", modalSkin:"Kulit area tekanan utuh, tanpa kemerahan/lepuh",
+skinRed:"Kemerahan", skinEdema:"Bengkak / Lepuh", skinBreak:"Luka / Cedera Tekanan", skinVals:{red:"Kemerahan (eritema tidak memucat saat ditekan)",edema:"Bengkak / lepuh",break:"Kerusakan kulit / cedera tekanan"},
+modalSec2:"2. Nilai ulang kebutuhan restrain selama pelepasan 10–15 menit:",
+modalOrient:"<strong>Kesadaran & kerja sama baik:</strong> Berkomunikasi baik, orientasi baik dan mengikuti instruksi.",
+modalNorisk:"<strong>Tidak ada risiko menarik selang / jatuh:</strong> Sadar, emosi stabil, memahami instruksi, tidak lagi menarik selang atau impulsif turun dari bed.",
+modalAdvice:"✅ Memenuhi syarat penghentian: Hentikan restrain sekarang (beri tahu dokter untuk order penghentian) — tidak perlu diikat kembali!",
+btnContinue:"🔁 Lanjutkan 2 Jam<br><span class=\"font-normal opacity-90\">Dengan peringatan 10 menit</span>", btnRotate:"🔄 Rotasi ke Sisi Sebaliknya<br><span class=\"font-normal opacity-90\">Mulai ulang 2 jam</span>", btnStop:"✅ Hentikan Restrain Sekarang<br><span class=\"font-normal opacity-90\">Beri tahu order berhenti · Tanpa ikat ulang</span>",
+toastSys:"Pemberitahuan", toastDone:"Selesai",
+tags:{start:"Hitung Mundur 2 Jam Dimulai",pausedNote:"Jeda — Observasi Pelepasan",alt:"Alternatif Diterapkan",pause:"Jeda — Observasi Pelepasan",resume:"Hitung Mundur 2 Jam Dilanjutkan",emr:"Catatan Keperawatan Sekali Klik",cont:"Penilaian Selesai · Lanjutkan 2 Jam",rotate:"Lokasi Dirotasi · Mulai Ulang 2 Jam",stop:"Restrain Dihentikan · Order Berhenti Diberitahukan",preCheck:"Penilaian Pra-Restrain Selesai"},
+notes:{
+init01A:"[Order ORD-20261209-01] RASS +2 (CAM-ICU positif). Persetujuan lisan dijelaskan kepada anak sulung dengan dua saksi (kertas dilengkapi dalam 24 jam). Dimulai restrain protektif [Pergelangan Tangan Kanan] 2 jam (08:00–10:00); peringatan 10 menit pukul 09:50.",
+init05B:"[Order ORD-20261209-05] Timer [Pergelangan Tangan Kiri] dijeda. Kulit area tekanan utuh tanpa kemerahan; dibantu gerak sendi dan fiksasi dekompresi kateter bentuk U; observasi ketenangan pasien.",
+init08C:"[Order ORD-20261209-08] RASS +4 dengan risiko agresi dan mencabut CVC sendiri. Restrain darurat [Rompi Torso] 2 jam dimulai dan pasangan diberi tahu lewat telepon. Peringatan 10 menit diperkirakan pukul 08:50.",
+genAlt:"[Order {order}] Alternatif tanpa restrain diterapkan terlebih dahulu: “{alt}”. Persetujuan: {consent}. Agitasi pasien mereda; tidak perlu restrain fisik.",
+genStart:"[Order {order}] RASS +{rass}. Persetujuan: {consent} (pelaksanaan dan catatan kunci sudah diverifikasi). Dimulai restrain protektif [{parts}] 2 jam ({now}–{end}); peringatan 10 menit akan berbunyi pukul {pre}.",
+genPause:"[Order {order}] Pukul {now}, timer [{parts}] dijeda untuk aktivitas anggota gerak dan pemeriksaan 5P saat pelepasan.",
+genResume:"[Order {order}] Pukul {now}, jeda selesai; hitung mundur [{parts}] dilanjutkan.",
+genEmr:"[Order {order} | {consent}] RASS +{rass}. Lokasi: {parts}. Penilaian: {chips}.",
+genCont:"[Order {order}] Pemeriksaan pelepasan: sirkulasi 5P normal; {skin}. Risiko mencabut selang masih ada, sehingga restrain [{parts}] dilanjutkan 2 jam ({now}–{end}).",
+genRotate:"[Order {order}] Restrain [{old}] dihentikan ({skin}); dirotasi ke [{next}] 2 jam ({now}–{end}).",
+genStop:"[Order berhenti {order}] Observasi pelepasan 10–15 menit: {skin}; pasien sadar, emosi stabil dan memahami instruksi, tanpa menarik selang atau impulsif turun bed. Memenuhi kriteria penghentian — restrain [{parts}] dihentikan (dokter diberi tahu untuk order berhenti); tidak perlu diikat kembali.",
+genPreCheck:"Penilaian pra-restrain selesai pukul {now}: order terkonfirmasi, kesadaran & kerja sama dinilai, integritas kulit dan tali diperiksa, pasien/keluarga diberi tahu, alternatif dicoba & dicatat, lingkungan aman. Order: {order}."
+},
+skinOkText:"Kulit area tekanan utuh — tanpa kemerahan, bengkak, luka, lepuh atau cedera tekanan", skinAbnTpl:"Temuan kulit area tekanan: {list}", skinAbnDefault:"Kelainan lokal",
+partsNoneNote:"Tidak ada (sudah dilepas)", partsOrig:"Lokasi awal", chipsDefault:"Sirkulasi 5P normal, kulit utuh",
+toasts:{
+altTitle:"Alternatif diterapkan", altMsg:"{bed} {name} sekarang tanpa restrain dan catatan sudah disimpan!",
+startTitle:"Hitung mundur 2 jam {bed} [{parts}] dimulai", startMsg:"Peringatan lembut akan berbunyi pukul {pre} (sisa 10 menit)!",
+pauseTitle:"Timer dijeda", pauseMsg:"Anda dapat melakukan perawatan pelepasan di samping bed; ketuk Lanjutkan kapan saja",
+resumeTitle:"Hitung mundur dilanjutkan", resumeMsg:"Pemantauan berlanjut dengan peringatan 10 menit tetap aktif",
+preTitle:"🔔 Peringatan 10 Menit Sebelum Pelepasan ({bed} {name})", preMsg:"Sisa 10 menit sebelum penilaian pelepasan 2 jam — harap bersiap di samping bed!",
+emrTitle:"Catatan disimpan", emrMsg:"Nomor order, catatan persetujuan dan item tercentang digabungkan otomatis",
+copyTitle:"Catatan disalin", copyMsg:"Catatan keperawatan & order untuk {bed} {name} disalin ke clipboard",
+contTitle:"Penilaian selesai — 2 jam dimulai ulang", contMsg:"Peringatan akan berbunyi 10 menit sebelum berakhir",
+rotTitle:"Dirotasi ke [{next}]", rotMsg:"Hitung mundur 2 jam dan peringatan 10 menit dimulai ulang",
+stopTitle:"Restrain dihentikan — tidak perlu diikat kembali", stopMsg:"Dokter sudah diberi tahu untuk order berhenti dan catatan disimpan!", preDoneTitle:"Penilaian Pra-Restrain Selesai", preDoneMsg:"{bed} menyelesaikan semua 7 item — otomatis tersimpan di catatan ({time})", preIncompleteTitle:"⚠️ Checklist Pra-Restrain Belum Lengkap", preIncompleteMsg:"Belum dicentang: {list} (Timer tetap bisa dimulai — harap segera lengkapi)"
+}
+}
+};
+var currentLang = "zh";
+function L(){ return I18N[currentLang] || I18N.zh;}
+function fmt(tpl, map){ var s = String(tpl||""); Object.keys(map||{}).forEach(function(k){ s = s.split("{"+k+"}").join(map[k]);}); return s;}
+function partsText(ids){ var d=L(); if(!ids||!ids.length) return d.partsNone; return ids.map(function(id){ return d.parts[id]||id;}).join(currentLang==="zh"?"、":", ");}
+
+var TWO_HOURS_SEC=7200, TEN_MINS_SEC=600;
+var PART_IDS=["right-wrist","left-wrist","right-ankle","left-ankle","torso"];
+var ROTATE_MAP={"right-wrist":"left-wrist","left-wrist":"right-wrist","right-ankle":"left-ankle","left-ankle":"right-ankle",torso:"torso"};
+var PART_UI_TEXT={
+zh:{timersTitle:"各部位獨立計時（暫停／續計只影響該部位）",focus:"下一到期部位：",startLbl:"開始"},
+en:{timersTitle:"Independent timer per site (pause/resume affects only that site)",focus:"Next due site: ",startLbl:"Start"},
+vi:{timersTitle:"Hẹn giờ độc lập từng vị trí (tạm dừng/tiếp tục chỉ ảnh hưởng vị trí đó)",focus:"Vị trí sắp đến hạn nhất: ",startLbl:"Bắt đầu"},
+fil:{timersTitle:"Independent na timer bawat bahagi (ang pause/resume ay para lang sa bahaging iyon)",focus:"Susunod na due na bahagi: ",startLbl:"Simula"},
+id:{timersTitle:"Timer independen per lokasi (jeda/lanjut hanya memengaruhi lokasi itu)",focus:"Lokasi jatuh tempo berikutnya: ",startLbl:"Mulai"}
+};
+function partUi(){ return PART_UI_TEXT[currentLang]||PART_UI_TEXT.zh;}
+function makePartTimer(status,remainingSec,startStr,endStr){ return {status:status,remainingSec:remainingSec,endsAt:null,startStr:startStr,endStr:endStr,preAlertTriggered:false,zeroAlerted:false};}
+var activeBedId="01A";
+var deliriumIds=["cam","tubes","hypoxia"];
+var modalPartId=null;
+var bedsData={
+"01A":{id:"01A",orderNo:"ORD-20261209-01",consentKey:"oral",rass:2,delirium:["cam","tubes"],chips:[0,1,2],preCheck:[false,false,false,false,false,false,false],preCheckLogged:false,draftParts:["right-wrist"],focusPartId:"right-wrist",alertPartId:null,partTimers:{"right-wrist":makePartTimer("running",4920,"08:00","10:00")},notes:[{time:"08:00",tagKey:"start",textKey:"init01A",vars:{}}]},
+"05B":{id:"05B",orderNo:"ORD-20261209-05",consentKey:"paper",rass:1,delirium:["cam","tubes"],chips:[0,1,2],preCheck:[false,false,false,false,false,false,false],preCheckLogged:false,draftParts:["left-wrist"],focusPartId:"left-wrist",alertPartId:null,partTimers:{"left-wrist":makePartTimer("paused",2100,"07:30","09:30")},notes:[{time:"08:55",tagKey:"pausedNote",textKey:"init05B",vars:{}}]},
+"08C":{id:"08C",orderNo:"ORD-20261209-08",consentKey:"emergency",rass:4,delirium:["cam","tubes"],chips:[0,1,2],preCheck:[false,false,false,false,false,false,false],preCheckLogged:false,draftParts:["torso"],focusPartId:"torso",alertPartId:null,partTimers:{"torso":makePartTimer("running",580,"07:00","09:00")},notes:[{time:"07:00",tagKey:"start",textKey:"init08C",vars:{}}]}
+};
+function curBed(){ return bedsData[activeBedId]; }
+function bedActivePartIds(bed){ return PART_IDS.filter(function(pid){ var t=bed.partTimers[pid]; return t&&t.status!=="released"; }); }
+function syncPartTimer(t){ if(t&&t.status==="running"&&t.endsAt){ t.remainingSec=Math.max(0,Math.round((t.endsAt-Date.now())/1000)); } return t?t.remainingSec:0; }
+function focusTimerEntry(bed){ var ids=bedActivePartIds(bed); if(!ids.length) return null; if(bed.focusPartId&&bed.partTimers[bed.focusPartId]&&bed.partTimers[bed.focusPartId].status!=="released"){ var ft=bed.partTimers[bed.focusPartId]; syncPartTimer(ft); return {id:bed.focusPartId,t:ft}; } var best=null; ids.forEach(function(pid){ var t=bed.partTimers[pid]; syncPartTimer(t); if(!best||t.remainingSec<best.t.remainingSec) best={id:pid,t:t}; }); if(best) bed.focusPartId=best.id; return best; }
+var ZERO_TEXT={
+zh:{tDone:"⏰ 時間到・請立即評估",zeroTitle:"⏰ 2 小時到時（{bed} {name}）",zeroMsg:"約束已滿 2 小時，請立即前往床邊進行鬆綁與撤除評估！"},
+en:{tDone:"⏰ Time Up — Assess Now",zeroTitle:"⏰ 2 Hours Up ({bed} {name})",zeroMsg:"The 2-hour restraint limit is reached — please go to the bedside now for the release & removal assessment!"},
+vi:{tDone:"⏰ Hết Giờ — Hãy Đánh Giá Ngay",zeroTitle:"⏰ Đã Đủ 2 Giờ ({bed} {name})",zeroMsg:"Đã đủ 2 giờ cố định — vui lòng đến ngay tại giường để đánh giá nới lỏng & tháo bỏ!"},
+fil:{tDone:"⏰ Oras Na — Tasahin Agad",zeroTitle:"⏰ Tapos na ang 2 Oras ({bed} {name})",zeroMsg:"Umabot na sa 2 oras ang restraint — mangyaring pumunta agad sa tabi ng kama para sa release & removal assessment!"},
+id:{tDone:"⏰ Waktu Habis — Segera Nilai",zeroTitle:"⏰ 2 Jam Tercapai ({bed} {name})",zeroMsg:"Restrain sudah mencapai 2 jam — harap segera ke samping bed untuk penilaian pelepasan & penghentian!"}
+};
+function zeroText(){ return ZERO_TEXT[currentLang]||ZERO_TEXT.zh;}
+// 初始化每床的絕對到期時間（以時間戳計時，切換病床或重整都不影響）
+Object.keys(bedsData).forEach(function(id){ var b=bedsData[id]; Object.keys(b.partTimers).forEach(function(pid){ var t=b.partTimers[pid]; t.endsAt=(t.status==="running"&&t.remainingSec>0)?(Date.now()+t.remainingSec*1000):null; }); });
+function syncRemaining(bed){ if(!bed) return 0; Object.keys(bed.partTimers).forEach(function(pid){ syncPartTimer(bed.partTimers[pid]); }); var f=focusTimerEntry(bed); return f?f.t.remainingSec:0; }
+// ==================== 狀態儲存與還原（localStorage） ====================
+var STORAGE_KEY="songbang-restraint-timer-v1";
+function saveState(){ try{ var data={v:2,savedAt:Date.now(),activeBedId:activeBedId,currentLang:currentLang,beds:{}}; Object.keys(bedsData).forEach(function(id){ var b=bedsData[id]; var pts={}; Object.keys(b.partTimers).forEach(function(pid){ var t=b.partTimers[pid]; syncPartTimer(t); pts[pid]={status:t.status,remainingSec:t.remainingSec,endsAt:t.endsAt||null,startStr:t.startStr,endStr:t.endStr,preAlertTriggered:!!t.preAlertTriggered,zeroAlerted:!!t.zeroAlerted}; }); data.beds[id]={orderNo:b.orderNo,consentKey:b.consentKey,rass:b.rass,delirium:b.delirium.slice(),chips:b.chips.slice(),preCheck:(b.preCheck||[]).slice(),preCheckLogged:!!b.preCheckLogged,draftParts:b.draftParts.slice(),focusPartId:b.focusPartId,partTimers:pts,notes:b.notes}; }); localStorage.setItem(STORAGE_KEY,JSON.stringify(data)); }catch(e){} }
+function loadState(){ try{ var raw=localStorage.getItem(STORAGE_KEY); if(!raw) return; var data=JSON.parse(raw); if(!data||!data.beds) return; Object.keys(bedsData).forEach(function(id){ var s=data.beds[id]; if(!s) return; var b=bedsData[id]; if(s.orderNo) b.orderNo=s.orderNo; if(s.consentKey) b.consentKey=s.consentKey; if(Array.isArray(s.notes)&&s.notes.length) b.notes=s.notes; if(data.v===2||s.partTimers){ if(typeof s.rass==="number") b.rass=s.rass; if(Array.isArray(s.delirium)) b.delirium=s.delirium.slice(); if(Array.isArray(s.chips)) b.chips=s.chips.slice(); if(Array.isArray(s.preCheck)) b.preCheck=s.preCheck.slice(0,7); while(b.preCheck.length<7) b.preCheck.push(false); if(typeof s.preCheckLogged==="boolean") b.preCheckLogged=s.preCheckLogged; if(Array.isArray(s.draftParts)&&s.draftParts.length) b.draftParts=s.draftParts.slice(); if(s.focusPartId) b.focusPartId=s.focusPartId; b.partTimers={}; Object.keys(s.partTimers||{}).forEach(function(pid){ var st=s.partTimers[pid]; if(!st) return; var t=makePartTimer(st.status||"paused",typeof st.remainingSec==="number"?st.remainingSec:0,st.startStr||"--:--",st.endStr||"--:--"); t.preAlertTriggered=!!st.preAlertTriggered; t.zeroAlerted=!!st.zeroAlerted; if(t.status==="running"){ if(st.endsAt){ t.endsAt=st.endsAt; t.remainingSec=Math.max(0,Math.round((st.endsAt-Date.now())/1000)); if(t.remainingSec<=0){ t.remainingSec=0; t.endsAt=null; } } else { var el=data.savedAt?Math.max(0,Math.floor((Date.now()-data.savedAt)/1000)):0; t.remainingSec=Math.max(0,t.remainingSec-el); t.endsAt=t.remainingSec>0?(Date.now()+t.remainingSec*1000):null; } } b.partTimers[pid]=t; }); } else { if(typeof data.selectedRass==="number") b.rass=data.selectedRass; if(Array.isArray(data.delirium)) b.delirium=data.delirium.slice(); if(Array.isArray(data.chips)) b.chips=data.chips.slice(); if(Array.isArray(data.parts)&&data.parts.length) b.draftParts=data.parts.slice(); var pids=(Array.isArray(s.partIds)&&s.partIds.length)?s.partIds.slice():b.draftParts.slice(); b.partTimers={}; pids.forEach(function(pid){ var t=makePartTimer(s.status||"paused",typeof s.remainingSec==="number"?s.remainingSec:0,s.startStr||"--:--",s.endStr||"--:--"); t.preAlertTriggered=!!s.preAlertTriggered; t.zeroAlerted=!!s.zeroAlerted; if(t.status==="running"){ if(s.endsAt){ t.endsAt=s.endsAt; t.remainingSec=Math.max(0,Math.round((s.endsAt-Date.now())/1000)); if(t.remainingSec<=0){ t.remainingSec=0; t.endsAt=null; } } else { var el2=data.savedAt?Math.max(0,Math.floor((Date.now()-data.savedAt)/1000)):0; t.remainingSec=Math.max(0,t.remainingSec-el2); t.endsAt=t.remainingSec>0?(Date.now()+t.remainingSec*1000):null; } } b.partTimers[pid]=t; }); if(pids.length) b.focusPartId=pids[0]; } }); if(data.activeBedId&&bedsData[data.activeBedId]) activeBedId=data.activeBedId; if(data.currentLang&&I18N[data.currentLang]) currentLang=data.currentLang; }catch(e){} }
+// 任一病床的預警／到時檢查（不限目前顯示的病床）
+function checkPartAlerts(bed,pid){ var t=bed?bed.partTimers[pid]:null; if(!t||t.status!=="running") return; var d=L(); var label=d.bedNames[bed.id]+"・"+(d.parts[pid]||pid); if(t.remainingSec>0&&t.remainingSec<=TEN_MINS_SEC&&!t.preAlertTriggered){ t.preAlertTriggered=true; playGentleChime("alert"); showToast(fmt(d.toasts.preTitle,{bed:bed.id,name:label}),d.toasts.preMsg,true); } if(t.remainingSec<=0&&!t.zeroAlerted){ t.zeroAlerted=true; t.endsAt=null; playGentleChime("alert"); showToast(fmt(zeroText().zeroTitle,{bed:bed.id,name:label}),zeroText().zeroMsg,true); } }
+function checkBedAlerts(bed){ if(!bed) return; Object.keys(bed.partTimers).forEach(function(pid){ checkPartAlerts(bed,pid); }); }
+window.addEventListener("beforeunload",function(){ saveState(); });
+document.addEventListener("visibilitychange",function(){ if(document.hidden) saveState(); });
+var audioCtx=null;
+function ensureAudio(){ if(!audioCtx){ var Ctx=window.AudioContext||window.webkitAudioContext; if(Ctx) audioCtx=new Ctx();} if(audioCtx&&audioCtx.state==="suspended") audioCtx.resume(); return audioCtx;}
+function playGentleChime(mode){ mode=mode||"soft"; var ctx=ensureAudio(); if(!ctx) return; var now=ctx.currentTime+0.03; var notes=mode==="alert"?[{f:440,t:0,d:0.45},{f:659.25,t:0.5,d:0.55},{f:440,t:1.3,d:0.45},{f:659.25,t:1.8,d:0.85}]:[{f:523.25,t:0,d:0.5},{f:659.25,t:0.45,d:0.5},{f:783.99,t:0.9,d:0.6},{f:1046.5,t:1.45,d:1.2}]; notes.forEach(function(n){ var o=ctx.createOscillator(),g=ctx.createGain(); o.type="sine"; o.frequency.setValueAtTime(n.f,now+n.t); g.gain.setValueAtTime(0.001,now+n.t); g.gain.exponentialRampToValueAtTime(0.14,now+n.t+0.06); g.gain.exponentialRampToValueAtTime(0.0008,now+n.t+n.d); o.connect(g); g.connect(ctx.destination); o.start(now+n.t); o.stop(now+n.t+n.d+0.05);});}
+function getNowTime(){ var d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
+function addMinutesToTime(hhmm,add){ var p=hhmm.split(":").map(Number); var tot=(p[0]*60+p[1]+add)%1440; return String(Math.floor(tot/60)).padStart(2,"0")+":"+String(tot%60).padStart(2,"0");}
+function formatHMS(sec){ var s=Math.max(0,Math.floor(sec)); return String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor((s%3600)/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+var toastTimer=null;
+function showToast(title,msg,isRed){ var el=document.getElementById("global-toast"); document.getElementById("toast-title").textContent=title; document.getElementById("toast-msg").textContent=msg; document.getElementById("toast-icon").className=isRed?"p-2 rounded-xl bg-medred-600/30 text-medred-200 shrink-0 mt-0.5":"p-2 rounded-xl bg-medblue-600/30 text-medblue-200 shrink-0 mt-0.5"; el.classList.remove("translate-y-32","opacity-0"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ el.classList.add("translate-y-32","opacity-0");},3800);}
+function setText(id,txt){ var e=document.getElementById(id); if(e) e.textContent=txt;}
+function setHTML(id,html){ var e=document.getElementById(id); if(e) e.innerHTML=html;}
+function renderBedOptions(){ var d=L(); var sel=document.getElementById("active-bed-select"); var cur=activeBedId; sel.innerHTML=["01A","05B","08C"].map(function(id,i){ return "<option value=\""+id+"\""+(id===cur?" selected":"")+">"+d.bedOptions[i]+"</option>";}).join("");}
+function renderConsentOptions(forceKey){ var d=L(); var sel=document.getElementById("quick-consent-mode"); var bed=bedsData[activeBedId]; var cur=forceKey||sel.value||(bed?bed.consentKey:"oral"); sel.innerHTML=["oral","emergency","digital","paper"].map(function(k){ return "<option value=\""+k+"\""+(k===cur?" selected":"")+">"+d.consentLabels[k]+"</option>";}).join(""); sel.value=cur;}
+function applyStaticI18n(){
+var d=L(); document.documentElement.lang=d.htmlLang; document.title=d.docTitle;
+setText("toast-title",d.toastSys); setText("toast-msg",d.toastDone);
+setText("i-app-title",d.appTitle); setText("i-app-badge",d.appBadge); setText("i-app-subtitle",d.appSubtitle);
+setText("i-lang-label",d.langLabel); setText("i-btn-alert",d.btnAlert); setText("i-btn-soft",d.btnSoft); setText("i-btn-sim",d.btnSim); setText("i-btn-emr-link",d.btnEmrLink);
+setText("i-bed-label",d.bedLabel); setText("i-order-label",d.orderLabel);
+setText("i-nav1-title",d.nav1Title); setText("i-nav1-sub",d.nav1Sub); setText("i-nav2-title",d.nav2Title); setText("i-nav2-sub",d.nav2Sub); setText("i-nav3-title",d.nav3Title); setText("i-nav3-sub",d.nav3Sub);
+setText("i-step1-title",d.step1Title); setText("i-rass-label",d.rassLabel); setText("i-rass4-text",d.rass4); setText("i-delirium-label",d.deliriumLabel);
+setText("i-pre-title",d.preTitle); setText("i-pre-hint",d.preHint); setText("i-pre-complete-text",d.preCompleteText);
+setText("i-step2-title",d.step2Title); setText("i-step2-hint",d.step2Hint);
+setText("i-step3-title",d.step3Title); setText("i-step3-badge",d.step3Badge); setText("i-prealert-desc",d.prealertDesc); setText("i-prealert-btn",d.prealertBtn);
+setText("i-parts-label",d.partsLabel); setText("i-start-btn",d.startBtn); setText("i-timer-unit",d.timerUnit); setText("i-release-btn",d.releaseBtn);
+setText("i-emr-title",d.emrTitle); setText("i-emr-desc",d.emrDesc); setText("i-emr-gen",d.emrGen); setText("i-emr-copy",d.emrCopy);
+setText("svg-txt-torso",d.parts.torso); setText("svg-txt-rw",d.parts["right-wrist"]); setText("svg-txt-lw",d.parts["left-wrist"]); setText("svg-txt-ra",d.parts["right-ankle"]); setText("svg-txt-la",d.parts["left-ankle"]);
+setText("i-modal-badge",d.modalBadge); setText("i-modal-sec1",d.modalSec1); setText("i-modal-5p",d.modal5p); setText("i-modal-skin",d.modalSkin);
+setText("i-skin-red",d.skinRed); setText("i-skin-edema",d.skinEdema); setText("i-skin-break",d.skinBreak); setText("i-modal-sec2",d.modalSec2);
+setHTML("i-modal-orient",d.modalOrient); setHTML("i-modal-norisk",d.modalNorisk); setText("removal-advice-box",d.modalAdvice);
+setHTML("i-btn-continue",d.btnContinue); setHTML("i-btn-rotate",d.btnRotate); setHTML("i-btn-stop",d.btnStop);
+renderBedOptions(); renderConsentOptions();
+}
+function setLang(lang){ if(!I18N[lang]) lang="zh"; currentLang=lang; var sel=document.getElementById("lang-select"); if(sel) sel.value=lang; applyStaticI18n(); renderStep1(); renderStep2(); renderStep3(); renderQuickEmrSection(); var m=document.getElementById("modal-release-eval"); if(m&&!m.classList.contains("hidden")){ var bed=bedsData[activeBedId]; setText("modal-eval-bed-title",fmt(L().modalTitleLong,{bed:bed.id,name:L().bedNames[bed.id]}));}}
+function renderStep1(){
+var d=L(); var bed=curBed(); var rass=bed.rass;
+var pill=document.getElementById("rass-status-pill"); pill.textContent=fmt(d.rassPill,{title:d.rassTitles[rass],desc:d.rassDescs[rass]});
+document.getElementById("rass-4-alert").classList.toggle("hidden",rass!==4);
+document.getElementById("rass-grid").innerHTML=d.rassTitles.map(function(title,i){ var isSel=rass===i; var cls="p-2 rounded-xl border-2 border-slate-200 bg-white hover:border-medblue-400 text-center transition-all min-h-[44px]"; if(isSel&&i===4) cls="p-2 rounded-xl border-2 border-medred-600 bg-medred-600 text-white text-center shadow-xs min-h-[44px]"; else if(isSel) cls="p-2 rounded-xl border-2 border-medblue-600 bg-medblue-600 text-white text-center shadow-xs min-h-[44px]"; return "<button type=\"button\" onclick=\"setRass("+i+")\" class=\""+cls+"\"><div class=\"font-black text-xs sm:text-sm\">"+title+"</div><div class=\"text-[11px] font-bold "+(isSel?"text-white/90":"text-slate-500")+"\">"+d.rassDescs[i]+"</div></button>";}).join("");
+document.getElementById("delirium-chips").innerHTML=deliriumIds.map(function(id,i){ var active=bed.delirium.indexOf(id)>=0; return "<button type=\"button\" onclick=\"toggleDeliriumTag('"+id+"')\" class=\"px-3 py-2 rounded-xl border-2 "+(active?"border-medblue-600 bg-medblue-50 text-medblue-900":"border-slate-200 bg-white text-slate-700")+" font-bold text-xs text-left flex items-center justify-between gap-2 transition-all min-h-[44px]\"><span>"+d.delirium[i]+"</span><span class=\"font-black\">"+(active?"☑":"☐")+"</span></button>";}).join("");
+renderPreCheck();
+}
+function renderPreCheck(){
+var d=L(); var bed=curBed(); if(!bed.preCheck) bed.preCheck=[false,false,false,false,false,false,false];
+var done=bed.preCheck.filter(Boolean).length;
+var pill=document.getElementById("pre-progress-pill"); if(pill) pill.textContent=fmt(d.preProgress,{done:done});
+var grid=document.getElementById("pre-checklist-grid"); if(!grid) return;
+grid.innerHTML=d.preItems.map(function(label,i){ var checked=!!bed.preCheck[i]; return "<label class=\"flex items-start gap-2.5 p-3 rounded-xl border-2 cursor-pointer min-h-[44px] transition-all "+(checked?"border-medblue-600 bg-white shadow-xs":"border-slate-200 bg-white hover:border-medblue-400")+"\"><input type=\"checkbox\" "+(checked?"checked":"")+" onchange=\"togglePreCheck("+i+",this.checked)\" class=\"w-5 h-5 mt-0.5 accent-[#1D4ED8] shrink-0\"><span class=\"text-xs sm:text-sm font-bold leading-snug "+(checked?"text-medblue-900":"text-slate-700")+"\">"+(i+1)+". "+label+"</span></label>";}).join("");
+var comp=document.getElementById("pre-complete-banner"); if(comp) comp.classList.toggle("hidden",done!==7);
+var inc=document.getElementById("pre-incomplete-banner"); if(inc && done===7) inc.classList.add("hidden");
+try{ if(window.lucide) window.lucide.createIcons(); }catch(e){}
+}
+function getUncheckedPreLabels(bed){ var d=L(); var arr=[]; (bed.preCheck||[]).forEach(function(v,i){ if(!v) arr.push(d.preItems[i]); }); if(arr.length===0 && (!bed.preCheck || bed.preCheck.length<7)){ for(var j=(bed.preCheck||[]).length;j<7;j++) arr.push(d.preItems[j]); } return arr; }
+function togglePreCheck(idx,checked){
+var bed=curBed(); if(!bed.preCheck) bed.preCheck=[false,false,false,false,false,false,false];
+var wasAll=bed.preCheck.every(Boolean);
+bed.preCheck[idx]=!!checked;
+var isAll=bed.preCheck.every(Boolean);
+if(!isAll){ bed.preCheckLogged=false; }
+if(isAll && !wasAll && !bed.preCheckLogged){
+bed.preCheckLogged=true;
+var d=L(); var now=getNowTime(); var order=currentOrder();
+bed.notes.push({time:now,tagKey:"preCheck",textKey:"genPreCheck",vars:{order:order,now:now}});
+renderQuickEmrSection();
+showToast(d.toasts.preDoneTitle,fmt(d.toasts.preDoneMsg,{bed:bed.id,time:now}),false);
+playGentleChime("soft");
+}
+renderPreCheck(); saveState();
+}
+function setRass(v){ curBed().rass=v; renderStep1(); saveState();}
+function toggleDeliriumTag(id){ var bed=curBed(); var ix=bed.delirium.indexOf(id); if(ix>=0) bed.delirium.splice(ix,1); else bed.delirium.push(id); renderStep1(); saveState();}
+function renderStep2(){ var d=L(); document.getElementById("alternative-cards-grid").innerHTML=d.alts.map(function(m,i){ return "<div class=\"p-3.5 rounded-2xl bg-medblue-50/60 border border-medblue-200 flex flex-col justify-between gap-2.5\"><div><h3 class=\"font-black text-xs sm:text-sm text-medblue-900\">"+m.t+"</h3><p class=\"text-xs text-slate-600 font-medium mt-1 leading-relaxed\">"+m.d+"</p></div><button type=\"button\" onclick=\"adoptAlternative("+i+")\" class=\"w-full min-h-[44px] px-3 py-1.5 rounded-xl bg-medblue-600 hover:bg-medblue-700 text-white font-black text-xs shadow-xs transition-all\">"+d.altAdopt+"</button></div>";}).join("");}
+function renderStep3(){
+var d=L(); var bed=bedsData[activeBedId]; if(!bed) return;
+var order=PART_IDS;
+document.getElementById("part-buttons-grid").innerHTML=order.map(function(id){ var active=bed.draftParts.indexOf(id)>=0; return "<button type=\"button\" onclick=\"toggleBodyPart('"+id+"')\" class=\"min-h-[44px] px-2.5 py-1 rounded-xl border-2 "+(active?"border-medred-600 bg-medred-50 text-medred-700 font-black":"border-slate-200 bg-white text-slate-700 font-bold")+" text-xs flex items-center justify-between "+(id==="torso"?"col-span-2":"")+"\"><span>"+d.parts[id]+"</span><span class=\"w-2 h-2 rounded-full "+(active?"bg-medred-600":"bg-slate-300")+"\"></span></button>";}).join("");
+order.forEach(function(id){ var el=document.getElementById("svg-part-"+id); if(el) el.classList.toggle("body-part-selected",bed.draftParts.indexOf(id)>=0);});
+var f=focusTimerEntry(bed);
+var ring=document.getElementById("main-timer-ring"); var circ=2*Math.PI*46; var rem=f?f.t.remainingSec:0; var fstatus=f?f.t.status:"released"; var ratio=f?(rem/TWO_HOURS_SEC):0; ring.style.strokeDashoffset=circ*(1-Math.max(0,Math.min(1,ratio)));
+var isPre=(fstatus==="running"&&rem>0&&rem<=TEN_MINS_SEC); var isZero=(fstatus==="running"&&rem<=0); ring.style.stroke=(isPre||isZero)?"#DC2626":(fstatus==="paused"?"#64748B":"#2563EB");
+var bname=d.bedNames[bed.id];
+document.getElementById("active-bed-badge").textContent=bed.id+" "+bname;
+document.getElementById("active-parts-label").textContent=f?(partUi().focus+(d.parts[f.id]||f.id)):d.partsNone;
+document.getElementById("main-timer-text").textContent=f?formatHMS(rem):"00:00:00";
+var st=document.getElementById("timer-state-label"), pb=document.getElementById("btn-pause-resume");
+if(!f){ st.textContent=d.tReleased; st.className="text-[11px] font-black text-medblue-600"; pb.textContent=d.pauseBtn;}
+else if(fstatus==="paused"){ st.textContent=d.tPaused; st.className="text-[11px] font-black text-slate-600"; pb.textContent=d.resumeBtn;}
+else { st.textContent=isZero?zeroText().tDone:(isPre?d.tPrealert:d.tRunning); st.className=(isPre||isZero)?"text-[11px] font-black text-medred-600":"text-[11px] font-black text-medblue-600"; pb.textContent=d.pauseBtn;}
+var pre=f&&f.t.startStr!=="--:--"?addMinutesToTime(f.t.startStr,110):"--:--";
+document.getElementById("active-window-label").textContent=!f?d.windowReleased:fmt(d.windowTpl,{start:f.t.startStr,end:f.t.endStr,pre:pre});
+var listEl=document.getElementById("part-timers-list");
+if(listEl){ var ids=bedActivePartIds(bed); if(!ids.length){ listEl.innerHTML=""; } else { var html="<div class=\"text-[11px] font-black text-medblue-900 pt-1\">"+partUi().timersTitle+"</div>"; ids.forEach(function(pid){ var t=bed.partTimers[pid]; syncPartTimer(t); var pIsPre=(t.status==="running"&&t.remainingSec>0&&t.remainingSec<=TEN_MINS_SEC); var pIsZero=(t.status==="running"&&t.remainingSec<=0); var stateTxt=t.status==="paused"?d.tPaused:(pIsZero?zeroText().tDone:(pIsPre?d.tPrealert:d.tRunning)); var stateCls=(pIsPre||pIsZero)?"text-medred-700 bg-medred-50 border-medred-200":(t.status==="paused"?"text-slate-600 bg-slate-100 border-slate-200":"text-medblue-700 bg-medblue-50 border-medblue-200"); var isFocus=f&&f.id===pid; html+="<div class=\"p-2.5 rounded-xl border-2 "+(isFocus?"border-medblue-600 bg-medblue-50/60":"border-slate-200 bg-white")+" space-y-1.5\"><div class=\"flex items-center justify-between gap-2 flex-wrap\"><button type=\"button\" onclick=\"setFocusPart('"+pid+"')\" class=\"font-black text-xs sm:text-sm text-medblue-900 underline decoration-medblue-300 underline-offset-2\">"+(d.parts[pid]||pid)+"</button><span class=\"font-mono font-black text-sm "+((pIsPre||pIsZero)?"text-medred-700":"text-slate-900")+"\">"+formatHMS(t.remainingSec)+"</span></div><div class=\"flex items-center justify-between gap-2 flex-wrap\"><span class=\"text-[11px] font-bold text-slate-500\">"+partUi().startLbl+" "+t.startStr+" ～ "+t.endStr+"</span><span class=\"px-2 py-0.5 rounded-full border text-[11px] font-black "+stateCls+"\">"+stateTxt+"</span></div><div class=\"grid grid-cols-2 gap-1.5\"><button type=\"button\" onclick=\"togglePartPause('"+pid+"')\" class=\"min-h-[40px] px-2 py-1.5 rounded-lg "+(t.status==="paused"?"bg-medblue-600 text-white":"bg-slate-100 text-slate-800")+" font-black text-[11px]\">"+(t.status==="paused"?d.resumeBtn:d.pauseBtn)+"</button><button type=\"button\" onclick=\"openReleaseCheckModal('"+pid+"')\" class=\"min-h-[40px] px-2 py-1.5 rounded-lg bg-white text-medred-700 border-2 border-medred-500 font-black text-[11px]\">"+d.releaseBtn+"</button></div></div>"; }); listEl.innerHTML=html; } }
+var banner=document.getElementById("ten-min-prealert-banner");
+var alertEntry=null; bedActivePartIds(bed).forEach(function(pid){ var t=bed.partTimers[pid]; if(t.status==="running"&&t.remainingSec<=TEN_MINS_SEC){ if(!alertEntry||t.remainingSec<alertEntry.t.remainingSec) alertEntry={id:pid,t:t}; } });
+if(alertEntry){ banner.classList.remove("hidden"); bed.alertPartId=alertEntry.id; document.getElementById("prealert-title").textContent=alertEntry.t.remainingSec<=0?fmt(zeroText().zeroTitle,{bed:bed.id,name:bname+"・"+(d.parts[alertEntry.id]||alertEntry.id)}):fmt(d.prealertTitle,{bed:bed.id,name:bname+"・"+(d.parts[alertEntry.id]||alertEntry.id),time:formatHMS(alertEntry.t.remainingSec)}); } else { banner.classList.add("hidden"); bed.alertPartId=null; }
+saveState();
+}
+function setFocusPart(pid){ var bed=curBed(); if(bed.partTimers[pid]&&bed.partTimers[pid].status!=="released"){ bed.focusPartId=pid; renderStep3(); } }
+function noteSummary(n){ var d=L(); var v={}; Object.keys(n.vars||{}).forEach(function(k){ v[k]=n.vars[k];}); if(v.partsIds) v.parts=partsText(v.partsIds); if(v.oldIds) v.old=partsText(v.oldIds); if(v.nextId) v.next=d.parts[v.nextId]||v.nextId; if(v.consentKey) v.consent=d.consentTexts[v.consentKey]; if(v.altIdx!==undefined&&v.altIdx!==null) v.alt=d.alts[v.altIdx].t; if(v.chipIdxs){ v.chips=v.chipIdxs.length?v.chipIdxs.map(function(i){ return d.chips[i];}).join(currentLang==="zh"?"；":"; "):d.chipsDefault;} if(v.skinKey==="ok") v.skin=d.skinOkText; else if(v.skinListKeys){ v.skin=v.skinListKeys.length?fmt(d.skinAbnTpl,{list:v.skinListKeys.map(function(k){ return d.skinVals[k];}).join(currentLang==="zh"?"、":", ")}):fmt(d.skinAbnTpl,{list:d.skinAbnDefault});} if(v.partsIds&&v.partsIds.length===0) v.parts=d.partsNoneNote; return fmt(d.notes[n.textKey],v);}
+function renderQuickEmrSection(){
+var d=L(); var bed=bedsData[activeBedId]; var bname=d.bedNames[bed.id];
+document.getElementById("quick-note-chips").innerHTML=d.chips.map(function(c,i){ var active=bed.chips.indexOf(i)>=0; return "<button type=\"button\" onclick=\"toggleQuickChip("+i+")\" class=\"px-3 py-1.5 rounded-full text-xs font-extrabold border transition-all min-h-[36px] "+(active?"bg-medblue-600 text-white border-medblue-600":"bg-slate-50 text-slate-700 border-slate-300 hover:border-medblue-400")+"\">"+(active?"✓ ":"＋ ")+c+"</button>";}).join("");
+document.getElementById("emr-timeline-list").innerHTML=bed.notes.slice().reverse().map(function(n){ var tag=d.tags[n.tagKey]||n.tagKey; var isRed=(n.tagKey==="start"||n.tagKey==="resume"||n.tagKey==="rotate"); return "<div class=\"p-3.5 rounded-2xl border "+(isRed?"bg-medred-50/50 border-medred-200":"bg-medblue-50/40 border-medblue-200")+" space-y-1\"><div class=\"flex items-center justify-between gap-2 flex-wrap\"><div class=\"flex items-center gap-2 flex-wrap\"><span class=\"px-2 py-0.5 rounded bg-slate-800 text-white font-mono font-bold text-xs\">"+n.time+"</span><span class=\"px-2.5 py-0.5 rounded-full text-xs font-black "+(isRed?"bg-medred-600 text-white":"bg-medblue-600 text-white")+"\">"+tag+"</span></div><span class=\"text-xs font-bold text-slate-500\">"+bed.id+" "+bname+"</span></div><p class=\"text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed pt-1\">"+noteSummary(n)+"</p></div>";}).join("");
+}
+function currentConsentKey(){ var s=document.getElementById("quick-consent-mode"); return s?s.value:bedsData[activeBedId].consentKey;}
+function currentOrder(){ var v=document.getElementById("quick-order-id").value.trim(); return v||bedsData[activeBedId].orderNo;}
+function selectTargetBed(id){ activeBedId=id; var bed=bedsData[id]; document.getElementById("quick-order-id").value=bed.orderNo; renderConsentOptions(bed.consentKey); renderStep1(); renderStep3(); renderQuickEmrSection(); saveState(); }
+function toggleBodyPart(id){ var bed=curBed(); var ix=bed.draftParts.indexOf(id); if(ix>=0){ if(bed.draftParts.length>1) bed.draftParts.splice(ix,1); } else bed.draftParts.push(id); renderStep3(); }
+function adoptAlternative(idx){ var d=L(); var bed=bedsData[activeBedId]; var order=currentOrder(), ck=currentConsentKey(), now=getNowTime(); bed.orderNo=order; bed.consentKey=ck; Object.keys(bed.partTimers).forEach(function(pid){ var t=bed.partTimers[pid]; t.status="released"; t.endsAt=null; t.remainingSec=0; }); bed.notes.push({time:now,tagKey:"alt",textKey:"genAlt",vars:{order:order,consentKey:ck,altIdx:idx}}); playGentleChime("soft"); renderStep3(); renderQuickEmrSection(); showToast(d.toasts.altTitle,fmt(d.toasts.altMsg,{bed:bed.id,name:d.bedNames[bed.id]}),false); }
+function startTwoHourCountdown(){ var d=L(); var bed=bedsData[activeBedId]; var partsArr=bed.draftParts.slice(); if(!partsArr.length) partsArr=["right-wrist"]; var order=currentOrder(), ck=currentConsentKey(), now=getNowTime(), end=addMinutesToTime(now,120), pre=addMinutesToTime(now,110); bed.orderNo=order; bed.consentKey=ck; partsArr.forEach(function(pid){ var t=makePartTimer("running",TWO_HOURS_SEC,now,end); t.endsAt=Date.now()+TWO_HOURS_SEC*1000; bed.partTimers[pid]=t; }); bed.focusPartId=partsArr[0]; bed.notes.push({time:now,tagKey:"start",textKey:"genStart",vars:{order:order,consentKey:ck,partsIds:partsArr.slice(),rass:bed.rass,now:now,end:end,pre:pre}}); playGentleChime("alert"); renderStep3(); renderQuickEmrSection(); var unchecked=getUncheckedPreLabels(bed); if(unchecked.length){ var sep=currentLang==="zh"?"、":", "; var list=unchecked.join(sep); var banner=document.getElementById("pre-incomplete-banner"); if(banner){ banner.textContent="⚠️ "+fmt(d.preIncompleteTpl,{list:list}); banner.classList.remove("hidden"); } showToast(d.toasts.preIncompleteTitle,fmt(d.toasts.preIncompleteMsg,{list:list}),true); setTimeout(function(){ showToast(fmt(d.toasts.startTitle,{bed:bed.id,parts:partsText(partsArr)}),fmt(d.toasts.startMsg,{pre:pre}),true); },4200); } else { showToast(fmt(d.toasts.startTitle,{bed:bed.id,parts:partsText(partsArr)}),fmt(d.toasts.startMsg,{pre:pre}),true); } }
+function togglePauseResume(){ var bed=bedsData[activeBedId]; var f=focusTimerEntry(bed); if(!f) return; togglePartPause(f.id); }
+function togglePartPause(pid){ var d=L(); var bed=bedsData[activeBedId]; var t=bed.partTimers[pid]; if(!t||t.status==="released") return; var now=getNowTime(); if(t.status==="running"){ syncPartTimer(t); t.endsAt=null; t.status="paused"; bed.notes.push({time:now,tagKey:"pause",textKey:"genPause",vars:{order:bed.orderNo,partsIds:[pid],now:now}}); showToast(d.toasts.pauseTitle,d.toasts.pauseMsg,false); } else { t.status="running"; t.endsAt=t.remainingSec>0?(Date.now()+t.remainingSec*1000):null; bed.notes.push({time:now,tagKey:"resume",textKey:"genResume",vars:{order:bed.orderNo,partsIds:[pid],now:now}}); showToast(d.toasts.resumeTitle,d.toasts.resumeMsg,true); } bed.focusPartId=pid; renderStep3(); renderQuickEmrSection(); }
+function simulateTenMinPreAlert(){ var bed=bedsData[activeBedId]; var f=focusTimerEntry(bed); var pid=f?f.id:(bed.draftParts[0]||"right-wrist"); var t=bed.partTimers[pid]; var now=getNowTime(); if(!t){ t=makePartTimer("running",599,addMinutesToTime(now,-110),addMinutesToTime(now,10)); bed.partTimers[pid]=t; } t.status="running"; t.remainingSec=599; t.endsAt=Date.now()+599*1000; t.zeroAlerted=false; t.preAlertTriggered=false; bed.focusPartId=pid; renderStep3(); checkPartAlerts(bed,pid); saveState(); }
+function toggleQuickChip(i){ var bed=curBed(); var ix=bed.chips.indexOf(i); if(ix>=0) bed.chips.splice(ix,1); else bed.chips.push(i); renderQuickEmrSection(); saveState(); }
+function oneClickGenerateEmr(){ var d=L(); var bed=bedsData[activeBedId]; var order=currentOrder(), ck=currentConsentKey(), now=getNowTime(); bed.orderNo=order; bed.consentKey=ck; bed.notes.push({time:now,tagKey:"emr",textKey:"genEmr",vars:{order:order,consentKey:ck,rass:bed.rass,partsIds:bedActivePartIds(bed),chipIdxs:bed.chips.slice()}}); playGentleChime("soft"); renderQuickEmrSection(); showToast(d.toasts.emrTitle,d.toasts.emrMsg,false); }
+function copyLatestEmr(){ var d=L(); var bed=bedsData[activeBedId]; var text=bed.notes.map(function(n){ return "["+n.time+" "+(d.tags[n.tagKey]||"")+"] "+noteSummary(n);}).join("\n"); var ta=document.createElement("textarea"); ta.value="\n"+text; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy");}catch(e){} document.body.removeChild(ta); showToast(d.toasts.copyTitle,fmt(d.toasts.copyMsg,{bed:bed.id,name:d.bedNames[bed.id]}),false);}
+function openReleaseCheckModal(partId){ var bed=bedsData[activeBedId]; var pid=partId||bed.alertPartId||null; if(!pid||!bed.partTimers[pid]||bed.partTimers[pid].status==="released"){ var f=focusTimerEntry(bed); pid=f?f.id:null; } modalPartId=pid; document.getElementById("modal-eval-bed-title").textContent=fmt(L().modalTitleLong,{bed:bed.id,name:L().bedNames[bed.id]})+(pid?"｜"+(L().parts[pid]||pid):""); document.getElementById("eval-5p-ok").checked=true; document.getElementById("eval-skin-ok").checked=true; document.querySelectorAll(".skin-abn-item").forEach(function(c){ c.checked=false;}); document.getElementById("skin-abnormal-options").classList.add("hidden"); document.getElementById("eval-orient-ok").checked=false; document.getElementById("eval-no-risk").checked=false; document.getElementById("removal-advice-box").classList.add("hidden"); document.getElementById("modal-release-eval").classList.remove("hidden"); }
+function closeReleaseCheckModal(){ document.getElementById("modal-release-eval").classList.add("hidden");}
+function toggleSkinAbnormality(isOk){ document.getElementById("skin-abnormal-options").classList.toggle("hidden",isOk);}
+function updateRemovalAdvice(){ var a=document.getElementById("eval-orient-ok").checked, b=document.getElementById("eval-no-risk").checked; document.getElementById("removal-advice-box").classList.toggle("hidden",!(a&&b));}
+function submitEvalDecision(dec){ var d=L(); var bed=bedsData[activeBedId]; var now=getNowTime(), end=addMinutesToTime(now,120); var pid=modalPartId; if(!pid||!bed.partTimers[pid]||bed.partTimers[pid].status==="released"){ var f=focusTimerEntry(bed); pid=f?f.id:null; } var skinOk=document.getElementById("eval-skin-ok").checked; var abn=Array.from(document.querySelectorAll(".skin-abn-item:checked")).map(function(el){ return el.value;}); var skinVars=skinOk?{skinKey:"ok"}:{skinListKeys:abn}; if(pid){ var t=bed.partTimers[pid]; if(dec==="continue"){ t.status="running"; t.remainingSec=TWO_HOURS_SEC; t.endsAt=Date.now()+TWO_HOURS_SEC*1000; t.zeroAlerted=false; t.startStr=now; t.endStr=end; t.preAlertTriggered=false; bed.focusPartId=pid; var v1={order:bed.orderNo,partsIds:[pid],now:now,end:end}; Object.keys(skinVars).forEach(function(k){ v1[k]=skinVars[k];}); bed.notes.push({time:now,tagKey:"cont",textKey:"genCont",vars:v1}); showToast(d.toasts.contTitle,d.toasts.contMsg,false); } else if(dec==="rotate"){ var nextId=ROTATE_MAP[pid]||"right-wrist"; t.status="released"; t.endsAt=null; t.remainingSec=0; var nt=makePartTimer("running",TWO_HOURS_SEC,now,end); nt.endsAt=Date.now()+TWO_HOURS_SEC*1000; bed.partTimers[nextId]=nt; if(bed.draftParts.indexOf(nextId)<0) bed.draftParts.push(nextId); bed.focusPartId=nextId; var v2={order:bed.orderNo,oldIds:[pid],nextId:nextId,now:now,end:end}; Object.keys(skinVars).forEach(function(k){ v2[k]=skinVars[k];}); bed.notes.push({time:now,tagKey:"rotate",textKey:"genRotate",vars:v2}); playGentleChime("alert"); showToast(fmt(d.toasts.rotTitle,{next:d.parts[nextId]}),d.toasts.rotMsg,true); } else if(dec==="stop"){ t.status="released"; t.endsAt=null; t.remainingSec=0; var v3={order:bed.orderNo,partsIds:[pid]}; Object.keys(skinVars).forEach(function(k){ v3[k]=skinVars[k];}); bed.notes.push({time:now,tagKey:"stop",textKey:"genStop",vars:v3}); playGentleChime("soft"); showToast(d.toasts.stopTitle,d.toasts.stopMsg,false); } } closeReleaseCheckModal(); renderStep3(); renderQuickEmrSection(); }
+setInterval(function(){ var anyChange=false, activeChanged=false; Object.keys(bedsData).forEach(function(id){ var bed=bedsData[id]; Object.keys(bed.partTimers).forEach(function(pid){ var t=bed.partTimers[pid]; if(t&&t.status==="running"&&t.endsAt){ var nr=Math.max(0,Math.round((t.endsAt-Date.now())/1000)); if(nr!==t.remainingSec){ t.remainingSec=nr; anyChange=true; if(id===activeBedId) activeChanged=true; } checkPartAlerts(bed,pid); if(t.remainingSec<=0) anyChange=true; } }); }); if(activeChanged) renderStep3(); if(anyChange) saveState(); },1000);
+function safeIcons(){ try{ if(window.lucide) window.lucide.createIcons();}catch(e){}}
+window.addEventListener("DOMContentLoaded",function(){ loadState(); var ab=bedsData[activeBedId]; var ls=document.getElementById("lang-select"); if(ls) ls.value=currentLang; document.getElementById("quick-order-id").value=ab.orderNo; document.getElementById("quick-order-id").addEventListener("input",function(){ bedsData[activeBedId].orderNo=this.value.trim()||bedsData[activeBedId].orderNo; saveState(); }); document.getElementById("quick-consent-mode").addEventListener("change",function(){ bedsData[activeBedId].consentKey=this.value; saveState(); }); applyStaticI18n(); renderConsentOptions(ab.consentKey); renderStep1(); renderStep2(); renderStep3(); renderQuickEmrSection(); safeIcons(); Object.keys(bedsData).forEach(function(id){ checkBedAlerts(bedsData[id]); }); saveState(); });
+</script>
+</body>
+</html>
