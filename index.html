@@ -49,6 +49,13 @@ h2.dark{color:var(--ink)}
 select,input[type=text]{width:100%;min-width:0;min-height:48px;padding:9px 12px;border-radius:12px;border:2px solid var(--blue2);background:var(--blue-50);font-weight:800;color:var(--blue-dark);max-width:100%}
 input[type=text]{background:#fff;font-family:ui-monospace,Menlo,Consolas,monospace}
 .bed-select{font-size:15px}
+.add-bed-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:14px;padding-top:14px;border-top:1px dashed var(--blue-200)}
+.add-bed-btn{min-height:48px;padding:10px 18px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:900;font-size:14.5px}
+.add-bed-btn:active{background:var(--blue-dark)}
+.delete-bed-btn{min-height:48px;padding:10px 14px;border-radius:12px;background:#fff;border:2px solid var(--red-200);color:#b91c1c;font-weight:900;font-size:13.5px}
+.add-bed-hint{margin:9px 0 0;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.55}
+input.name-input{font-family:inherit}
+.custom-tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--blue-50);color:var(--blue);border:1.5px solid var(--blue-200);font-size:12px;font-weight:900}
 .nav3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #eef2f7}
 .nav3 a{display:flex;gap:9px;align-items:center;padding:11px;border-radius:16px;border:2px solid var(--blue-200);background:#fff;text-decoration:none;color:var(--ink);min-height:58px}
 .nav3 a.first{background:var(--blue-50);border-color:var(--blue2)}
@@ -281,6 +288,19 @@ input[type=text]{background:#fff;font-family:ui-monospace,Menlo,Consolas,monospa
 <select id="consent-select"></select>
 </div>
 </div>
+<div class="add-bed-row">
+<div class="field" style="flex:1 1 150px">
+<label for="new-bed-id" data-i18n="newBedId"></label>
+<input type="text" id="new-bed-id" autocomplete="off" maxlength="20">
+</div>
+<div class="field" style="flex:2 1 210px">
+<label for="new-bed-name" data-i18n="newBedName"></label>
+<input type="text" id="new-bed-name" class="name-input" autocomplete="off" maxlength="30">
+</div>
+<button type="button" class="add-bed-btn" id="btn-add-bed"></button>
+<button type="button" class="delete-bed-btn hidden" id="btn-delete-bed"></button>
+</div>
+<p class="add-bed-hint" data-i18n="addBedHint"></p>
 <div class="nav3" id="nav3"></div>
 </section>
 
@@ -468,7 +488,7 @@ var I18N={
 title:"鬆綁計時器智能 APP",badge:"紅藍白臨床引導版",subtitle:"一頁三步驟：譫妄評估 → 替代措施 → 2 小時倒數與 10 分鐘預警",
 soundAlert:"🔊 預警提示音（3 秒）",soundSoft:"🎵 柔和完成音（3 秒）",simulate:"🔔 模擬剩 10 分預警",emrJump:"📄 一鍵簡化病歷",reset:"↺ 重設示範資料",resetConfirm:"⚠ 再點一次確認重設",
 targetBed:"🛏 目標病床",orderNo:"24 小時醫囑單號",consent:"家屬知情同意方式",
-consentOpts:["🗣 口頭知情同意（待補簽）","🚨 緊急保護性約束（已電告）","📱 數位電子簽章（已完成）","✍ 紙本知情同意書（已親簽）"],
+consentOpts:["🗣 口頭知情同意（待補簽）","🚨 緊急保護性約束（已電告）","✍ 紙本知情同意書（已親簽）"],
 bedInfo:["68 歲男｜氣管內管／鼻胃管","81 歲女｜導尿管／急性譫妄","59 歲男｜CVC 導管／躁動"],
 nav:[["譫妄與躁動評估","RASS 0~+4 與 CAM-ICU"],["選擇替代措施","優先減壓與管路舒適"],["啟動 2 小時倒數","含剩 10 分鐘自動預警"]],
 step1Title:"譫妄與躁動程度評估",currentAssess:function(r,d){return "目前評估：RASS "+r+"（"+d+"）"},
@@ -529,7 +549,7 @@ en:{
 title:"Restraint Release Timer",badge:"Red-Blue-White Clinical Guide",subtitle:"One page, 3 steps: Assess → Alternatives → 2-hour countdown with 10-minute warning",
 soundAlert:"🔊 Warning sound (3s)",soundSoft:"🎵 Gentle done sound (3s)",simulate:"🔔 Simulate 10-min warning",emrJump:"📄 One-tap nursing note",reset:"↺ Reset demo data",resetConfirm:"⚠ Tap again to confirm reset",
 targetBed:"🛏 Target bed",orderNo:"24-hour order no.",consent:"Family informed consent",
-consentOpts:["🗣 Verbal consent (sign within 24h)","🚨 Emergency restraint (family phoned)","📱 Digital e-signature (done)","✍ Paper consent form (signed)"],
+consentOpts:["🗣 Verbal consent (sign within 24h)","🚨 Emergency restraint (family phoned)","✍ Paper consent form (signed)"],
 bedInfo:["68M｜Endotracheal / NG tube","81F｜Urinary catheter / acute delirium","59M｜CVC line / agitation"],
 nav:[["Delirium & agitation check","RASS 0 to +4 and CAM-ICU"],["Choose alternatives","Pressure relief & tube comfort first"],["Start 2-hour countdown","Auto warning at 10 min left"]],
 step1Title:"Delirium & agitation assessment",currentAssess:function(r,d){return "Now: RASS "+r+" ("+d+")"},
@@ -590,7 +610,7 @@ id:{
  title:"Timer Pelepasan Ikatan",badge:"Panduan Klinis Merah-Biru-Putih",subtitle:"Satu halaman, 3 langkah: Nilai → Alternatif → Hitung mundur 2 jam + peringatan 10 menit",
  soundAlert:"🔊 Suara peringatan (3 dtk)",soundSoft:"🎵 Suara selesai lembut (3 dtk)",simulate:"🔔 Simulasi peringatan 10 mnt",emrJump:"📄 Catatan sekali ketuk",reset:"↺ Atur ulang data demo",resetConfirm:"⚠ Ketuk lagi untuk konfirmasi",
  targetBed:"🛏 Tempat tidur tujuan",orderNo:"No. instruksi 24 jam",consent:"Persetujuan keluarga",
- consentOpts:["🗣 Persetujuan lisan (tanda tangan ≤24 jam)","🚨 Ikatan darurat (keluarga sudah ditelepon)","📱 Tanda tangan digital (selesai)","✍ Formulir kertas (sudah ditandatangani)"],
+ consentOpts:["🗣 Persetujuan lisan (tanda tangan ≤24 jam)","🚨 Ikatan darurat (keluarga sudah ditelepon)","✍ Formulir kertas (sudah ditandatangani)"],
  bedInfo:["Laki-laki 68 th｜Selang napas / selang hidung (NG)","Perempuan 81 th｜Kateter urine / delirium akut","Laki-laki 59 th｜Selang CVC / gelisah"],
  nav:[["Cek delirium & gelisah","RASS 0 sampai +4 dan CAM-ICU"],["Pilih alternatif","Utamakan redakan tekanan & kenyamanan selang"],["Mulai hitung mundur 2 jam","Peringatan otomatis sisa 10 menit"]],
  step1Title:"Penilaian delirium & gelisah",currentAssess:function(r,d){return "Sekarang: RASS "+r+" ("+d+")"},
@@ -651,7 +671,7 @@ vi:{
  title:"Đồng hồ tháo cố định",badge:"Hướng dẫn lâm sàng Đỏ-Xanh-Trắng",subtitle:"Một trang, 3 bước: Đánh giá → Biện pháp thay thế → Đếm ngược 2 giờ + cảnh báo 10 phút",
  soundAlert:"🔊 Âm cảnh báo (3 giây)",soundSoft:"🎵 Âm hoàn thành nhẹ (3 giây)",simulate:"🔔 Mô phỏng cảnh báo 10 phút",emrJump:"📄 Ghi chép một chạm",reset:"↺ Đặt lại dữ liệu mẫu",resetConfirm:"⚠ Chạm lại để xác nhận",
  targetBed:"🛏 Giường mục tiêu",orderNo:"Số y lệnh 24 giờ",consent:"Sự đồng ý của gia đình",
- consentOpts:["🗣 Đồng ý bằng lời (ký trong 24 giờ)","🚨 Cố định khẩn cấp (đã gọi gia đình)","📱 Chữ ký điện tử (đã xong)","✍ Phiếu giấy (đã ký)"],
+ consentOpts:["🗣 Đồng ý bằng lời (ký trong 24 giờ)","🚨 Cố định khẩn cấp (đã gọi gia đình)","✍ Phiếu giấy (đã ký)"],
  bedInfo:["Nam 68 tuổi｜Ống nội khí quản / ống mũi dạ dày","Nữ 81 tuổi｜Ống thông tiểu / mê sảng cấp","Nam 59 tuổi｜Ống CVC / kích động"],
  nav:[["Đánh giá mê sảng & kích động","RASS 0 đến +4 và CAM-ICU"],["Chọn biện pháp thay thế","Ưu tiên giảm áp & dễ chịu ống"],["Bắt đầu đếm ngược 2 giờ","Tự cảnh báo khi còn 10 phút"]],
  step1Title:"Đánh giá mê sảng & kích động",currentAssess:function(r,d){return "Hiện tại: RASS "+r+" ("+d+")"},
@@ -712,7 +732,7 @@ tl:{
  title:"Timer sa Pagluwag ng Tali",badge:"Gabay Klinikal Pula-Asul-Puti",subtitle:"Isang pahina, 3 hakbang: Suriin → Alternatibo → 2-oras countdown + 10-minutong babala",
  soundAlert:"🔊 Tunog ng babala (3 seg)",soundSoft:"🎵 Mahinahong tunog tapos (3 seg)",simulate:"🔔 Subukan babala 10 min",emrJump:"📄 Isang-tap na tala",reset:"↺ I-reset demo data",resetConfirm:"⚠ I-tap ulit para kumpirmahin",
  targetBed:"🛏 Target na kama",orderNo:"No. ng 24-oras na order",consent:"Pahintulot ng pamilya",
- consentOpts:["🗣 Pasalitang pahintulot (pirma ≤24 oras)","🚨 Emergency na tali (natawagan pamilya)","📱 Digital e-signature (tapos na)","✍ Papel na form (napirmahan na)"],
+ consentOpts:["🗣 Pasalitang pahintulot (pirma ≤24 oras)","🚨 Emergency na tali (natawagan pamilya)","✍ Papel na form (napirmahan na)"],
  bedInfo:["Lalaki 68 taong gulang｜Tubo sa paghinga / NG tube","Babae 81 taong gulang｜Catheter sa ihi / acute delirium","Lalaki 59 taong gulang｜CVC line / pagkabalisa"],
  nav:[["Suriin delirium & pagkabalisa","RASS 0 hanggang +4 at CAM-ICU"],["Pumili ng alternatibo","Unahin bawas-pressure & ginhawa ng tubo"],["Simulan 2-oras countdown","Awtomatikong babala sa 10 min"]],
  step1Title:"Pagsusuri ng delirium & pagkabalisa",currentAssess:function(r,d){return "Ngayon: RASS "+r+" ("+d+")"},
@@ -965,7 +985,7 @@ Object.keys(PART_I18N).forEach(function(k){Object.assign(I18N[k],PART_I18N[k])})
 /* Clinical-safety fix strings (merged into I18N) */
 var FIX_I18N={
 "zh-Hant":{
-demoTag:"示範資料",demoBanner:"⚠ 示範資料：本頁三位病患（陳大明、李美華、林志豪）、醫囑單號與紀錄皆為示範內容，不是真實病歷。請勿把示範資料當作臨床紀錄使用或上傳。",
+demoTag:"示範資料",demoBanner:"⚠ 示範資料：本頁三位病患（陳大明、李美華、林志豪）、醫囑單號與紀錄皆為示範內容，不是真實病歷。請勿把示範資料當作臨床紀錄使用或上傳。下方自行新增的床位為使用者輸入資料，請自行確認床號與內容正確。",
 emrDemo:"⚠ 示範病患・示範紀錄（非真實病歷）",menu:"☰ 語言／工具",menuClose:"✕ 收合",
 restoreSim:"↩ 結束模擬，還原真實計時",toastRestoredT:"已還原真實計時",toastRestoredM:function(bed){return bed+" 已回到模擬前的真實計時狀態（依原到期時間計算）。"},
 simGuardT:"模擬中，不能執行臨床操作",simGuardM:"請先按「結束模擬，還原真實計時」，再進行啟動、暫停、替代措施、評估或病歷生成，避免模擬混入真實紀錄。",
@@ -974,7 +994,7 @@ confirmAdopt:function(bed,state,remain,alt){return bed+" 目前狀態："+state+
 confirmGenerateTitle:"尚未勾選任何臨床項目",confirmGenerateOk:"確定生成（記錄未勾選）",
 confirmGenerate:function(bed){return bed+" 尚未勾選任何臨床項目。\n生成後病歷會如實寫「未勾選臨床項目」，不會寫成已評估正常。建議先完成評估再勾選。"},
 confirmResetTitle:"重設示範資料？",confirmResetOk:"確定重設，清除本機紀錄",
-confirmReset:"這會清除這台裝置瀏覽器中保存的三床計時、評估與全部病歷紀錄，回到初始示範狀態，無法復原。\n若有需要保留的紀錄，請先複製保存。",
+confirmReset:"這會清除這台裝置瀏覽器中保存的三床與自行新增床位的計時、評估與全部病歷紀錄，回到初始示範狀態，無法復原。\n若有需要保留的紀錄，請先複製保存。",
 stopReasonLabel:"終止約束理由（未符合撤除條件時必填）：",
 stopReasons:["醫師指示終止","家屬要求終止","改採免約束替代措施","其他（請填寫）"],
 stopReasonPlaceholder:"— 請選擇終止理由 —",stopOtherPlaceholder:"請填寫其他終止理由",
@@ -987,7 +1007,7 @@ skinBlock:"⚠ 受壓皮膚異常：不可用同一部位繼續或重計。請�
 shortParts:{"right-wrist":"右手腕","left-wrist":"左手腕","right-ankle":"右腳踝","left-ankle":"左腳踝","torso":"軀幹背心"}
 },
 en:{
-demoTag:"DEMO DATA",demoBanner:"⚠ DEMO DATA: The three patients, order numbers and notes on this page are demonstration content, not real medical records. Do not use or upload them as clinical records.",
+demoTag:"DEMO DATA",demoBanner:"⚠ DEMO DATA: The three patients, order numbers and notes on this page are demonstration content, not real medical records. Do not use or upload them as clinical records. Beds you add below are user-entered data; verify the bed number and content yourself.",
 emrDemo:"⚠ Demo patient · demo notes (not a real record)",menu:"☰ Language / tools",menuClose:"✕ Close",
 restoreSim:"↩ End simulation, restore real timer",toastRestoredT:"Real timer restored",toastRestoredM:function(bed){return bed+" is back to its real timer from before the simulation (original due time kept)."},
 simGuardT:"Simulation in progress — clinical actions blocked",simGuardM:"Tap “End simulation, restore real timer” first, then start/pause/adopt/assess/generate notes, so simulation never mixes into real records.",
@@ -996,7 +1016,7 @@ confirmAdopt:function(bed,state,remain,alt){return bed+" is now: "+state+" ("+re
 confirmGenerateTitle:"No clinical items ticked yet",confirmGenerateOk:"Generate anyway (record: none ticked)",
 confirmGenerate:function(bed){return bed+" has no clinical items ticked.\nThe note will truthfully say “no clinical items ticked”; it will not claim a normal assessment. Please assess and tick items first if possible."},
 confirmResetTitle:"Reset demo data?",confirmResetOk:"Yes, reset & clear local records",
-confirmReset:"This clears the three beds' timers, assessments and all notes saved in this browser, back to the demo start. It cannot be undone.\nCopy anything you need to keep first.",
+confirmReset:"This clears the timers, assessments and all notes of the three demo beds and any beds you added, saved in this browser, back to the demo start. It cannot be undone.\nCopy anything you need to keep first.",
 stopReasonLabel:"Reason for ending restraint (required if removal criteria are not met):",
 stopReasons:["Doctor instructed to end","Family requested to end","Switching to restraint-free alternatives","Other (please specify)"],
 stopReasonPlaceholder:"— Choose a reason —",stopOtherPlaceholder:"Specify the other reason",
@@ -1009,7 +1029,7 @@ skinBlock:"⚠ Pressed-skin abnormality: you cannot continue or restart on the s
 shortParts:{"right-wrist":"R wrist","left-wrist":"L wrist","right-ankle":"R ankle","left-ankle":"L ankle","torso":"Torso"}
 },
 id:{
-demoTag:"DATA DEMO",demoBanner:"⚠ DATA DEMO: Tiga pasien, nomor instruksi, dan catatan di halaman ini adalah contoh, bukan rekam medis asli. Jangan gunakan atau unggah sebagai catatan klinis.",
+demoTag:"DATA DEMO",demoBanner:"⚠ DATA DEMO: Tiga pasien, nomor instruksi, dan catatan di halaman ini adalah contoh, bukan rekam medis asli. Jangan gunakan atau unggah sebagai catatan klinis. Tempat tidur yang Anda tambah di bawah adalah data isian pengguna; cek sendiri nomor dan isinya.",
 emrDemo:"⚠ Pasien demo · catatan demo (bukan rekam asli)",menu:"☰ Bahasa / alat",menuClose:"✕ Tutup",
 restoreSim:"↩ Akhiri simulasi, pulihkan timer asli",toastRestoredT:"Timer asli dipulihkan",toastRestoredM:function(bed){return bed+" kembali ke timer asli sebelum simulasi (waktu selesai asli tetap)."},
 simGuardT:"Simulasi berjalan — tindakan klinis diblokir",simGuardM:"Ketuk “Akhiri simulasi, pulihkan timer asli” dulu, baru mulai/jeda/alternatif/nilai/buat catatan, agar simulasi tidak tercampur catatan asli.",
@@ -1018,7 +1038,7 @@ confirmAdopt:function(bed,state,remain,alt){return bed+" sekarang: "+state+" ("+
 confirmGenerateTitle:"Belum ada item klinis dicentang",confirmGenerateOk:"Tetap buat (catat: tidak ada dicentang)",
 confirmGenerate:function(bed){return bed+" belum mencentang item klinis apa pun.\nCatatan akan jujur menulis “tidak ada item klinis dicentang”; tidak mengklaim penilaian normal. Nilai dan centang dulu bila bisa."},
 confirmResetTitle:"Atur ulang data demo?",confirmResetOk:"Ya, atur ulang & hapus catatan lokal",
-confirmReset:"Ini menghapus timer tiga tempat tidur, penilaian, dan semua catatan tersimpan di browser ini, kembali ke awal demo. Tidak bisa dibatalkan.\nSalin dulu yang perlu disimpan.",
+confirmReset:"Ini menghapus timer, penilaian, dan semua catatan tiga tempat tidur demo dan tempat tidur yang Anda tambah, tersimpan di browser ini, kembali ke awal demo. Tidak bisa dibatalkan.\nSalin dulu yang perlu disimpan.",
 stopReasonLabel:"Alasan menghentikan ikatan (wajib bila syarat pelepasan belum terpenuhi):",
 stopReasons:["Instruksi dokter untuk menghentikan","Permintaan keluarga untuk menghentikan","Beralih ke alternatif tanpa ikatan","Lainnya (jelaskan)"],
 stopReasonPlaceholder:"— Pilih alasan —",stopOtherPlaceholder:"Jelaskan alasan lainnya",
@@ -1031,7 +1051,7 @@ skinBlock:"⚠ Kulit tertekan tidak normal: tidak boleh lanjut atau mulai ulang 
 shortParts:{"right-wrist":"Perg. kanan","left-wrist":"Perg. kiri","right-ankle":"Kaki kanan","left-ankle":"Kaki kiri","torso":"Rompi"}
 },
 vi:{
-demoTag:"DỮ LIỆU MẪU",demoBanner:"⚠ DỮ LIỆU MẪU: Ba bệnh nhân, số y lệnh và ghi chép trên trang này là nội dung mẫu, không phải hồ sơ thật. Đừng dùng hoặc tải lên như hồ sơ lâm sàng.",
+demoTag:"DỮ LIỆU MẪU",demoBanner:"⚠ DỮ LIỆU MẪU: Ba bệnh nhân, số y lệnh và ghi chép trên trang này là nội dung mẫu, không phải hồ sơ thật. Đừng dùng hoặc tải lên như hồ sơ lâm sàng. Giường bạn thêm bên dưới là dữ liệu người dùng nhập; hãy tự kiểm tra số giường và nội dung.",
 emrDemo:"⚠ Bệnh nhân mẫu · ghi chép mẫu (không phải hồ sơ thật)",menu:"☰ Ngôn ngữ / công cụ",menuClose:"✕ Đóng",
 restoreSim:"↩ Kết thúc mô phỏng, khôi phục đồng hồ thật",toastRestoredT:"Đã khôi phục đồng hồ thật",toastRestoredM:function(bed){return bed+" đã trở lại đồng hồ thật trước mô phỏng (giữ giờ hết gốc)."},
 simGuardT:"Đang mô phỏng — chặn thao tác lâm sàng",simGuardM:"Chạm “Kết thúc mô phỏng, khôi phục đồng hồ thật” trước, rồi mới bắt đầu/dừng/alternatif/đánh giá/tạo ghi chép, để mô phỏng không lẫn hồ sơ thật.",
@@ -1040,7 +1060,7 @@ confirmAdopt:function(bed,state,remain,alt){return bed+" hiện tại: "+state+"
 confirmGenerateTitle:"Chưa tích mục lâm sàng nào",confirmGenerateOk:"Vẫn tạo (ghi: chưa tích mục nào)",
 confirmGenerate:function(bed){return bed+" chưa tích mục lâm sàng nào.\nGhi chép sẽ ghi đúng “chưa tích mục lâm sàng nào”; không khẳng định đánh giá bình thường. Hãy đánh giá và tích trước nếu có thể."},
 confirmResetTitle:"Đặt lại dữ liệu mẫu?",confirmResetOk:"Đúng, đặt lại & xóa ghi chép cục bộ",
-confirmReset:"Việc này xóa đồng hồ ba giường, đánh giá và mọi ghi chép lưu trong trình duyệt này, về trạng thái mẫu ban đầu. Không thể hoàn tác.\nHãy sao chép thứ cần giữ trước.",
+confirmReset:"Việc này xóa đồng hồ, đánh giá và mọi ghi chép của ba giường mẫu và giường bạn đã thêm, lưu trong trình duyệt này, về trạng thái mẫu ban đầu. Không thể hoàn tác.\nHãy sao chép thứ cần giữ trước.",
 stopReasonLabel:"Lý do dừng cố định (bắt buộc nếu chưa đủ điều kiện tháo):",
 stopReasons:["Bác sĩ chỉ định dừng","Gia đình yêu cầu dừng","Chuyển sang biện pháp không cố định","Khác (ghi rõ)"],
 stopReasonPlaceholder:"— Chọn lý do —",stopOtherPlaceholder:"Ghi rõ lý do khác",
@@ -1053,7 +1073,7 @@ skinBlock:"⚠ Da bị đè bất thường: không được tiếp tục hoặc
 shortParts:{"right-wrist":"Cổ tay P","left-wrist":"Cổ tay T","right-ankle":"Cổ chân P","left-ankle":"Cổ chân T","torso":"Áo thân"}
 },
 tl:{
-demoTag:"DEMO DATA",demoBanner:"⚠ DEMO DATA: Ang tatlong pasyente, order numbers at tala sa pahinang ito ay demo lang, hindi totoong medical record. Huwag gamitin o i-upload bilang clinical record.",
+demoTag:"DEMO DATA",demoBanner:"⚠ DEMO DATA: Ang tatlong pasyente, order numbers at tala sa pahinang ito ay demo lang, hindi totoong medical record. Huwag gamitin o i-upload bilang clinical record. Ang kamang idinagdag mo sa ibaba ay user-entered data; i-check mo mismo bed number at nilalaman.",
 emrDemo:"⚠ Demo pasyente · demo tala (hindi totoong record)",menu:"☰ Wika / tools",menuClose:"✕ Isara",
 restoreSim:"↩ Tapusin simulation, ibalik totoong timer",toastRestoredT:"Naibalik totoong timer",toastRestoredM:function(bed){return bed+" bumalik sa totoong timer bago simulation (pareho orihinal na tapos)."},
 simGuardT:"May simulation — naka-block clinical actions",simGuardM:"I-tap muna “Tapusin simulation, ibalik totoong timer”, tapos mag-start/pause/alternative/suri/gawa tala, para hindi mahalo simulation sa totoong record.",
@@ -1062,7 +1082,7 @@ confirmAdopt:function(bed,state,remain,alt){return bed+" ngayon: "+state+" ("+re
 confirmGenerateTitle:"Wala pang clinical item na naka-check",confirmGenerateOk:"Gawin pa rin (itala: walang naka-check)",
 confirmGenerate:function(bed){return bed+" wala pang naka-check na clinical item.\nTapat na isusulat ng tala “walang naka-check na clinical item”; hindi sasabihing normal assessment. Suriin at i-check muna kung kaya."},
 confirmResetTitle:"I-reset demo data?",confirmResetOk:"Oo, i-reset & burahin local records",
-confirmReset:"Buburahin nito timers ng tatlong kama, assessments at lahat ng tala na naka-save sa browser na ito, balik demo simula. Hindi na maibabalik.\nKopyahin muna kailangang itago.",
+confirmReset:"Buburahin nito timers, assessments at lahat ng tala ng tatlong demo kama at mga kamang idinagdag mo, naka-save sa browser na ito, balik demo simula. Hindi na maibabalik.\nKopyahin muna kailangang itago.",
 stopReasonLabel:"Dahilan pagtapos tali (kailangan kung hindi pa pasok removal criteria):",
 stopReasons:["Utos doktor tapusin","Hiling pamilya tapusin","Lilipat sa walang-taling alternative","Iba pa (tukuyin)"],
 stopReasonPlaceholder:"— Pumili dahilan —",stopOtherPlaceholder:"Tukuyin ibang dahilan",
@@ -1076,11 +1096,81 @@ shortParts:{"right-wrist":"Kanang pulso","left-wrist":"Kaliwang pulso","right-an
 }
 };
 Object.keys(FIX_I18N).forEach(function(k){Object.assign(I18N[k],FIX_I18N[k])});
+/* Add-your-own-bed strings (merged into I18N) */
+var BED_I18N={
+"zh-Hant":{
+newBedId:"＋ 新增床號",newBedName:"病患代稱（可留空）",newBedIdPh:"例：12A",newBedNamePh:"例：王小明（或留空）",addBed:"＋ 新增並切換到此床",
+addBedHint:"原本三床保留不變；新增的床位會加入上方「目標病床」選單，可各自計時與記錄，並保存在此裝置瀏覽器。請勿輸入不必要的個資，代稱可留空。",
+customTag:"自訂床位",customEmr:"自訂床位・自行輸入資料（請確認床號正確）",orderPh:"例：ORD-20261216-12",
+deleteBed:function(bed){return "🗑 刪除自訂床位 "+bed},confirmDeleteTitle:"刪除這個自訂床位？",confirmDeleteOk:"確定刪除此床",
+confirmDelete:function(bed){return bed+" 的計時狀態、評估與全部紀錄將從此裝置瀏覽器刪除，無法復原。\n若有需要保留的紀錄，請先複製保存。"},
+toastBedAddedT:"已新增床位",toastBedAddedM:function(bed){return "已切換到 "+bed+"。請填醫囑單號、選同意方式，再依三步驟操作。"},
+toastBedExistsT:"此床位已存在",toastBedExistsM:function(bed){return "已切換到既有的 "+bed+"，未重複新增。"},
+toastBedNeedIdT:"請先輸入床號",toastBedNeedIdM:"在「新增床號」欄位輸入床號（例：12A），再按新增。",
+toastBedDeletedT:"已刪除自訂床位",toastBedDeletedM:function(bed){return bed+" 已刪除，已切換回原本的示範床位。"},
+toastDeleteBlockedT:"計時進行中，不能刪除此床",toastDeleteBlockedM:"請先完成鬆綁評估並終止約束（或結束模擬），再刪除自訂床位，避免遺失到期提醒。",
+toastNeedOrderT:"請先填寫 24 小時醫囑單號",toastNeedOrderM:"在上方填好醫囑單號，再啟動 2 小時倒數，病歷紀錄才會完整。"
+},
+en:{
+newBedId:"＋ Add bed no.",newBedName:"Patient label (optional)",newBedIdPh:"e.g. 12A",newBedNamePh:"e.g. Mr. Wang (or leave blank)",addBed:"＋ Add & switch to this bed",
+addBedHint:"The original three beds stay. Added beds join the Target bed menu above, each with its own timer and notes, saved in this browser. Avoid unnecessary personal data — the label can stay blank.",
+customTag:"Custom bed",customEmr:"Custom bed · user-entered data (verify bed number)",orderPh:"e.g. ORD-20261216-12",
+deleteBed:function(bed){return "🗑 Delete custom bed "+bed},confirmDeleteTitle:"Delete this custom bed?",confirmDeleteOk:"Yes, delete this bed",
+confirmDelete:function(bed){return bed+"'s timer state, assessments and all notes will be deleted from this browser. This cannot be undone.\nCopy anything you need to keep first."},
+toastBedAddedT:"Bed added",toastBedAddedM:function(bed){return "Switched to "+bed+". Enter the order no., choose consent, then follow the 3 steps."},
+toastBedExistsT:"Bed already exists",toastBedExistsM:function(bed){return "Switched to the existing "+bed+"; no duplicate added."},
+toastBedNeedIdT:"Enter a bed number first",toastBedNeedIdM:"Type a bed number (e.g. 12A) in the Add bed field, then tap Add.",
+toastBedDeletedT:"Custom bed deleted",toastBedDeletedM:function(bed){return bed+" deleted; switched back to the original demo bed."},
+toastDeleteBlockedT:"Timer active — cannot delete this bed",toastDeleteBlockedM:"Finish the release assessment and end restraint (or end the simulation) first, so no due-time warning is lost.",
+toastNeedOrderT:"Enter the 24-hour order no. first",toastNeedOrderM:"Fill in the order number at the top before starting the 2-hour countdown, so the note is complete."
+},
+id:{
+newBedId:"＋ Tambah no. tempat tidur",newBedName:"Label pasien (boleh kosong)",newBedIdPh:"mis. 12A",newBedNamePh:"mis. Tn. Wang (atau kosongkan)",addBed:"＋ Tambah & pindah ke tempat tidur ini",
+addBedHint:"Tiga tempat tidur asli tetap ada. Tempat tidur tambahan masuk menu Tempat tidur tujuan di atas, masing-masing dengan timer & catatan sendiri, tersimpan di browser ini. Hindari data pribadi yang tidak perlu — label boleh kosong.",
+customTag:"Tempat tidur kustom",customEmr:"Tempat tidur kustom · data isian pengguna (cek nomornya)",orderPh:"mis. ORD-20261216-12",
+deleteBed:function(bed){return "🗑 Hapus tempat tidur kustom "+bed},confirmDeleteTitle:"Hapus tempat tidur kustom ini?",confirmDeleteOk:"Ya, hapus tempat tidur ini",
+confirmDelete:function(bed){return "Status timer, penilaian, dan semua catatan "+bed+" akan dihapus dari browser ini. Tidak bisa dibatalkan.\nSalin dulu yang perlu disimpan."},
+toastBedAddedT:"Tempat tidur ditambahkan",toastBedAddedM:function(bed){return "Pindah ke "+bed+". Isi no. instruksi, pilih persetujuan, lalu ikuti 3 langkah."},
+toastBedExistsT:"Tempat tidur sudah ada",toastBedExistsM:function(bed){return "Pindah ke "+bed+" yang sudah ada; tidak ditambah duplikat."},
+toastBedNeedIdT:"Isi nomor tempat tidur dulu",toastBedNeedIdM:"Ketik nomor tempat tidur (mis. 12A) di kolom tambah, lalu ketuk Tambah.",
+toastBedDeletedT:"Tempat tidur kustom dihapus",toastBedDeletedM:function(bed){return bed+" dihapus; kembali ke tempat tidur demo asli."},
+toastDeleteBlockedT:"Timer aktif — tidak bisa hapus",toastDeleteBlockedM:"Selesaikan penilaian pelepasan dan hentikan ikatan (atau akhiri simulasi) dulu, agar peringatan waktu tidak hilang.",
+toastNeedOrderT:"Isi no. instruksi 24 jam dulu",toastNeedOrderM:"Isi nomor instruksi di atas sebelum mulai hitung mundur 2 jam, agar catatan lengkap."
+},
+vi:{
+newBedId:"＋ Thêm số giường",newBedName:"Nhãn bệnh nhân (có thể để trống)",newBedIdPh:"vd. 12A",newBedNamePh:"vd. Ông Vương (hoặc để trống)",addBed:"＋ Thêm & chuyển đến giường này",
+addBedHint:"Ba giường gốc vẫn giữ nguyên. Giường thêm vào sẽ nằm trong menu Giường mục tiêu phía trên, mỗi giường có đồng hồ & ghi chép riêng, lưu trong trình duyệt này. Tránh dữ liệu cá nhân không cần thiết — nhãn có thể để trống.",
+customTag:"Giường tự thêm",customEmr:"Giường tự thêm · dữ liệu người dùng nhập (kiểm tra số giường)",orderPh:"vd. ORD-20261216-12",
+deleteBed:function(bed){return "🗑 Xóa giường tự thêm "+bed},confirmDeleteTitle:"Xóa giường tự thêm này?",confirmDeleteOk:"Đúng, xóa giường này",
+confirmDelete:function(bed){return "Trạng thái đồng hồ, đánh giá và mọi ghi chép của "+bed+" sẽ bị xóa khỏi trình duyệt này. Không thể hoàn tác.\nHãy sao chép thứ cần giữ trước."},
+toastBedAddedT:"Đã thêm giường",toastBedAddedM:function(bed){return "Đã chuyển đến "+bed+". Nhập số y lệnh, chọn đồng ý, rồi làm theo 3 bước."},
+toastBedExistsT:"Giường đã tồn tại",toastBedExistsM:function(bed){return "Đã chuyển đến "+bed+" đã có; không thêm trùng."},
+toastBedNeedIdT:"Nhập số giường trước",toastBedNeedIdM:"Gõ số giường (vd. 12A) vào ô thêm giường, rồi chạm Thêm.",
+toastBedDeletedT:"Đã xóa giường tự thêm",toastBedDeletedM:function(bed){return bed+" đã xóa; trở lại giường mẫu gốc."},
+toastDeleteBlockedT:"Đồng hồ đang chạy — không xóa được",toastDeleteBlockedM:"Hoàn thành đánh giá tháo và dừng cố định (hoặc kết thúc mô phỏng) trước, để không mất cảnh báo hết giờ.",
+toastNeedOrderT:"Nhập số y lệnh 24 giờ trước",toastNeedOrderM:"Điền số y lệnh phía trên trước khi bắt đầu đếm ngược 2 giờ, để ghi chép đầy đủ."
+},
+tl:{
+newBedId:"＋ Magdagdag bed no.",newBedName:"Label pasyente (pwedeng blanko)",newBedIdPh:"hal. 12A",newBedNamePh:"hal. Mr. Wang (o iwanang blanko)",addBed:"＋ Idagdag & lumipat sa kamang ito",
+addBedHint:"Mananatili ang orihinal na tatlong kama. Ang idinagdag na kama ay sasama sa Target na kama menu sa itaas, bawat isa may sariling timer & tala, naka-save sa browser na ito. Iwasan hindi kailangang personal data — pwedeng blanko ang label.",
+customTag:"Custom na kama",customEmr:"Custom na kama · user-entered data (i-check bed number)",orderPh:"hal. ORD-20261216-12",
+deleteBed:function(bed){return "🗑 Burahin custom na kama "+bed},confirmDeleteTitle:"Burahin custom na kamang ito?",confirmDeleteOk:"Oo, burahin kamang ito",
+confirmDelete:function(bed){return "Buburahin sa browser na ito ang timer state, assessments at lahat ng tala ng "+bed+". Hindi na maibabalik.\nKopyahin muna kailangang itago."},
+toastBedAddedT:"Naidagdag kama",toastBedAddedM:function(bed){return "Lumipat sa "+bed+". Ilagay order no., piliin pahintulot, tapos sundin 3 hakbang."},
+toastBedExistsT:"May ganitong kama na",toastBedExistsM:function(bed){return "Lumipat sa existing "+bed+"; walang duplicate na idinagdag."},
+toastBedNeedIdT:"Ilagay muna bed number",toastBedNeedIdM:"I-type bed number (hal. 12A) sa add bed field, tapos i-tap Add.",
+toastBedDeletedT:"Nabura custom na kama",toastBedDeletedM:function(bed){return "Nabura "+bed+"; bumalik sa orihinal na demo kama."},
+toastDeleteBlockedT:"Aktibo timer — hindi mabura",toastDeleteBlockedM:"Tapusin muna release assessment at tapusin tali (o tapusin simulation), para hindi mawala due-time warning.",
+toastNeedOrderT:"Ilagay muna 24-oras order no.",toastNeedOrderM:"Punan order number sa itaas bago simulan 2-oras countdown, para kumpleto tala."
+}
+};
+Object.keys(BED_I18N).forEach(function(k){Object.assign(I18N[k],BED_I18N[k])});
+
 
 /* Bilingual EMR vocabulary (always zh + en, independent of UI language) */
 var EMR={
- consentZh:["口頭知情同意（電話/床邊說明，24h內補簽）","緊急保護性約束（先行啟動並已電告家屬）","數位電子簽章（家屬線上簽署完成）","紙本知情同意書（家屬床邊親簽歸檔）"],
- consentEn:["Verbal informed consent (phone/bedside explanation; sign within 24h)","Emergency protective restraint (started first; family phoned)","Digital e-signature (family signed online)","Paper consent form (family signed at bedside, filed)"],
+ consentZh:["口頭知情同意（電話/床邊說明，24h內補簽）","緊急保護性約束（先行啟動並已電告家屬）","紙本知情同意書（家屬床邊親簽歸檔）"],
+ consentEn:["Verbal informed consent (phone/bedside explanation; sign within 24h)","Emergency protective restraint (started first; family phoned)","Paper consent form (family signed at bedside, filed)"],
  partsZh:{"right-wrist":"右手腕","left-wrist":"左手腕","right-ankle":"右腳踝","left-ankle":"左腳踝","torso":"軀幹背心"},
  partsEn:{"right-wrist":"right wrist","left-wrist":"left wrist","right-ankle":"right ankle","left-ankle":"left ankle","torso":"torso vest"},
  altZh:["鼻胃管/氣管內管搔癢防護","導尿管/靜脈針緩衝隱藏","30度側臥減壓楔形枕位","譫妄定向與家屬鄉音安撫"],
@@ -1119,7 +1209,7 @@ if(isPausedLong(bed))return "paused-long";
 return null;
 }
 function rassLabel(v){return v===0?"0":"+"+v}
-function bedLabel(bed){return bed.id+" "+bed.name}
+function bedLabel(bed){return bed.name?bed.id+" "+bed.name:bed.id}
 function partsText(ids,dict){return ids.map(function(id){return dict[id]||id}).join("、")}
 function partsTextEn(ids){return ids.map(function(id){return EMR.partsEn[id]||id}).join(", ")}
 function sameParts(a,b){return a.length===b.length&&a.every(function(id){return b.indexOf(id)>=0})}
@@ -1145,7 +1235,7 @@ b["01A"]=bed("01A","陳大明",0,"ORD-20261209-01",0,["right-wrist"],"running",4
 {ts:now-38*60000,tagZh:"啟動 2 小時倒數",tagEn:"2-hour countdown started",red:true,
 zh:"[醫囑 ORD-20261209-01] RASS +2 分（CAM-ICU 陽性），口頭知情同意已向長子說明並留存雙人見證（24h內補簽紙本）。啟動「右手腕」保護性約束 2 小時，設定到期前 10 分鐘鬆綁預警。",
 en:"[Order ORD-20261209-01] RASS +2 (CAM-ICU positive). Verbal informed consent explained to eldest son with two witnesses (paper signature within 24h). Protective restraint [right wrist] started for 2 hours; 10-minute pre-release warning set."}]);
-b["05B"]=bed("05B","李美華",1,"ORD-20261209-05",3,["left-wrist"],"paused",2100,1,[0,1],[
+b["05B"]=bed("05B","李美華",1,"ORD-20261209-05",2,["left-wrist"],"paused",2100,1,[0,1],[
 {ts:now-25*60000,tagZh:"暫停鬆綁觀察中",tagEn:"Paused for release observation",red:false,
 zh:"[醫囑 ORD-20261209-05] 暫停「左手腕」約束計時，檢視受壓皮膚完整無發紅，協助關節活動與導尿管 U 型減壓固定，觀察病人情緒平穩度。",
 en:"[Order ORD-20261209-05] [Left wrist] restraint timer paused. Pressed skin intact without redness; joint movement assisted and urinary catheter secured with U-shaped slack; calmness observed."}]);
@@ -1170,6 +1260,15 @@ if(b.simulated===undefined)b.simulated=false;
 if(b.simBackup===undefined)b.simBackup=null;
 if(!Array.isArray(b.quick))b.quick=[];
 if(!Array.isArray(b.notes))b.notes=[];
+if(!Array.isArray(b.parts))b.parts=[];
+if(!Array.isArray(b.selectedParts))b.selectedParts=b.parts.slice();
+if(!Array.isArray(b.cam))b.cam=[];
+if(b.custom===undefined)b.custom=false;
+/* digital e-signature option removed: old paper (3) is now 2;
+   old digital (2) falls back to verbal/to-be-signed (0) so no
+   record ever claims a signature that was not given */
+if(b.consentIdx===3)b.consentIdx=2;
+else if(b.consentIdx!==0&&b.consentIdx!==1&&b.consentIdx!==2)b.consentIdx=0;
 /* one-time migration: old default quick-chip selections were pre-ticked
    defaults, not assessments — clear selections only, keep all records */
 if(d.fixVersion!==1)b.quick=[];
@@ -1301,7 +1400,6 @@ btn.innerHTML=esc(L.decisions[i][0])+"<small>"+esc(L.decisions[i][1])+"</small>"
 });
 document.getElementById("global-alerts-title").textContent=L.globalAlertTitle;
 document.getElementById("demo-banner").textContent=L.demoBanner;
-document.getElementById("emr-demo-tag").textContent=L.emrDemo;
 var ht=document.getElementById("header-toggle");
 ht.textContent=document.getElementById("header-collapsible").classList.contains("open")?L.menuClose:L.menu;
 document.getElementById("toast-close").setAttribute("aria-label",L.menuClose);
@@ -1324,6 +1422,16 @@ return '<option value="'+id+'"'+(id===activeBedId?" selected":"")+">"+esc(bedOpt
 }).join("");
 var oi=document.getElementById("order-id");
 if(document.activeElement!==oi)oi.value=bed.orderNo;
+oi.placeholder=L.orderPh;
+document.getElementById("new-bed-id").placeholder=L.newBedIdPh;
+document.getElementById("new-bed-name").placeholder=L.newBedNamePh;
+document.getElementById("btn-add-bed").textContent=L.addBed;
+var delBtn=document.getElementById("btn-delete-bed");
+delBtn.classList.toggle("hidden",!bed.custom);
+if(bed.custom)delBtn.textContent=L.deleteBed(bedLabel(bed));
+var emrTag=document.getElementById("emr-demo-tag");
+emrTag.textContent=bed.custom?L.customEmr:L.emrDemo;
+emrTag.className=bed.custom?"custom-tag":"demo-tag";
 document.getElementById("consent-select").innerHTML=L.consentOpts.map(function(c,i){
 return '<option value="'+i+'"'+(i===bed.consentIdx?" selected":"")+">"+esc(c)+"</option>";
 }).join("");
@@ -1337,7 +1445,7 @@ if(bed.status==="paused")return "⏸ ";
 if(bed.status==="running")return "▶ ";
 return "";
 }
-function bedOptionText(bed){var L=t();return bedMarker(bed)+bed.id+"｜"+bed.name+"（"+L.demoTag+"｜"+L.bedInfo[bed.infoIdx]+"）"}
+function bedOptionText(bed){var L=t();if(bed.custom)return bedMarker(bed)+bed.id+(bed.name?"｜"+bed.name:"")+"（"+L.customTag+"）";return bedMarker(bed)+bed.id+"｜"+bed.name+"（"+L.demoTag+"｜"+L.bedInfo[bed.infoIdx]+"）"}
 function updateBedSelectMarkers(){
 var sel=document.getElementById("bed-select");if(!sel)return;
 Array.prototype.forEach.call(sel.options,function(opt){
@@ -1527,12 +1635,48 @@ save();renderEmr();
 });
 var notes=bed.notes.filter(function(n){return !isSimNote(n)}).slice().reverse();
 document.getElementById("emr-timeline").innerHTML=notes.map(function(n){
-return '<article class="note'+(n.red?" red-note":"")+'"><div class="note-meta"><span class="note-time">'+esc(fmtClock(n.ts))+'</span><span class="note-tag">'+esc(n.tagZh)+" / "+esc(n.tagEn)+'</span><span class="note-bed">'+esc(bedLabel(bed)+'｜'+L.demoTag)+'</span></div>'
+return '<article class="note'+(n.red?" red-note":"")+'"><div class="note-meta"><span class="note-time">'+esc(fmtClock(n.ts))+'</span><span class="note-tag">'+esc(n.tagZh)+" / "+esc(n.tagEn)+'</span><span class="note-bed">'+esc(bedLabel(bed)+'｜'+(bed.custom?L.customTag:L.demoTag))+'</span></div>'
 +'<p><span class="lang-tag zh">中文</span>'+esc(n.zh)+'</p><p class="en"><span class="lang-tag en">EN</span>'+esc(n.en)+"</p></article>";
 }).join("");
 }
 function renderAll(){renderLangBar();renderStatic();renderBedControls();renderStep1();renderStep2();renderStep3();renderEmr();renderGlobalAlerts();updateWakeLock()}
 /* ================= Actions ================= */
+function makeCustomBed(id,name){
+return{id:id,name:name,custom:true,infoIdx:-1,orderNo:"",consentIdx:0,parts:[],selectedParts:[],
+status:"released",endAt:null,startAt:null,pausedRemaining:0,pausedAt:null,pausedAlertLevel:0,totalPausedSec:0,
+simulated:false,simBackup:null,rass:0,cam:[],quick:[],preAlertTriggered:false,expiredTriggered:false,notes:[]};
+}
+function addBed(){
+var L=t();
+var idEl=document.getElementById("new-bed-id"),nameEl=document.getElementById("new-bed-name");
+var id=idEl.value.trim().replace(/\s+/g," ").toUpperCase();
+var name=nameEl.value.trim().replace(/\s+/g," ");
+if(!id){showToast(L.toastBedNeedIdT,L.toastBedNeedIdM,true);idEl.focus();return}
+syncOrderConsent();
+var existingId=null;
+Object.keys(beds).forEach(function(k){if(k.toUpperCase()===id)existingId=k});
+if(existingId){
+activeBedId=existingId;idEl.value="";nameEl.value="";
+save();renderAll();
+showToast(L.toastBedExistsT,L.toastBedExistsM(bedLabel(beds[existingId])),false);
+return;
+}
+beds[id]=makeCustomBed(id,name);
+activeBedId=id;idEl.value="";nameEl.value="";
+save();renderAll();
+showToast(L.toastBedAddedT,L.toastBedAddedM(bedLabel(beds[id])),false);
+}
+function deleteCustomBed(){
+var L=t(),bed=activeBed();
+if(!bed||!bed.custom)return;
+if(bed.status!=="released"||bed.simulated){showToast(L.toastDeleteBlockedT,L.toastDeleteBlockedM,true);return}
+openConfirm(function(){return t().confirmDelete(bedLabel(bed))},function(){
+var label=bedLabel(bed);
+delete beds[bed.id];activeBedId="01A";globalAlertSig="";
+save();renderAll();
+showToast(t().toastBedDeletedT,t().toastBedDeletedM(label),false);
+},{title:function(){return t().confirmDeleteTitle},ok:function(){return t().confirmDeleteOk}});
+}
 function syncOrderConsent(){
 var bed=activeBed();
 bed.orderNo=document.getElementById("order-id").value.trim()||bed.orderNo;
@@ -1617,6 +1761,7 @@ showToast(L.toastAdoptedT,L.toastAdoptedM(bedLabel(bed)),false);
 }
 function doStartCountdown(){
 var L=t(),bed=activeBed();syncOrderConsent();
+if(!bed.orderNo){showToast(L.toastNeedOrderT,L.toastNeedOrderM,true);document.getElementById("order-id").focus();return}
 if(!bed.selectedParts.length){showToast(L.toastNeedPartT,L.toastNeedPartM,true);return}
 var now=Date.now();
 bed.parts=bed.selectedParts.slice();bed.status="running";
@@ -1726,7 +1871,7 @@ save();playChime("soft");renderAll();showToast(L.toastGeneratedT,L.toastGenerate
 }
 function copyEmr(){
 var L=t(),bed=activeBed();
-var text="["+bedLabel(bed)+"｜示範病患 / DEMO PATIENT — 示範紀錄，非真實病歷 / Demo notes, not a real record]\n"+bed.notes.filter(function(n){return !isSimNote(n)}).map(function(n){
+var text=(bed.custom?"["+bedLabel(bed)+"｜自訂床位 / Custom bed — 自行輸入資料，請確認床號正確 / User-entered data; verify bed number]\n":"["+bedLabel(bed)+"｜示範病患 / DEMO PATIENT — 示範紀錄，非真實病歷 / Demo notes, not a real record]\n")+bed.notes.filter(function(n){return !isSimNote(n)}).map(function(n){
 return "["+fmtClock(n.ts)+" "+n.tagZh+" / "+n.tagEn+"]\n中文："+n.zh+"\nEN: "+n.en;
 }).join("\n\n");
 function done(){showToast(L.toastCopiedT,L.toastCopiedM(bedLabel(bed)),false)}
@@ -2080,6 +2225,11 @@ this.textContent=open?t().menuClose:t().menu;
 document.getElementById("btn-restore-sim").addEventListener("click",restoreSimulation);
 document.getElementById("toast-close").addEventListener("click",function(){document.getElementById("toast").classList.remove("show")});
 document.getElementById("bed-select").addEventListener("change",function(){syncOrderConsent();activeBedId=this.value;save();renderAll()});
+document.getElementById("btn-add-bed").addEventListener("click",addBed);
+document.getElementById("btn-delete-bed").addEventListener("click",deleteCustomBed);
+["new-bed-id","new-bed-name"].forEach(function(id){
+document.getElementById(id).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addBed()}});
+});
 document.getElementById("order-id").addEventListener("change",function(){syncOrderConsent();save()});
 document.getElementById("order-id").addEventListener("input",function(){activeBed().orderNo=this.value;save()});
 document.getElementById("consent-select").addEventListener("change",function(){syncOrderConsent();save()});
