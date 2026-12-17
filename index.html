@@ -154,9 +154,6 @@ input.name-input{font-family:inherit}
 .note-bed{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--muted)}
 .note p{margin:4px 0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
 .note>p.en{color:#3d4f68;font-weight:500}
-.lang-tag{display:inline-block;font-size:11px;font-weight:900;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px}
-.lang-tag.zh{background:var(--blue-100);color:var(--blue-dark)}
-.lang-tag.en{background:#e2e8f0;color:#334155}
 .emr-note{font-size:13px;color:var(--muted);font-weight:600;margin:0}
 .modal-back{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center;padding:12px;overflow-y:auto}
 .modal{background:#fff;width:100%;max-width:620px;border-radius:24px;border:2.5px solid var(--blue2);padding:20px;margin:auto;max-height:94vh;overflow-y:auto}
@@ -487,6 +484,7 @@ main{padding:0;max-width:none}
 <p class="emr-note" data-i18n="emrSub"></p><p style="margin:7px 0 0"><span class="demo-tag" id="emr-demo-tag"></span></p>
 </div>
 <div class="emr-actions">
+<button type="button" class="tool-btn" id="btn-note-lang" aria-pressed="false" style="min-height:50px;font-size:14px"></button>
 <button type="button" class="tool-btn solid-blue" id="btn-generate" style="min-height:50px;font-size:14px"></button>
 <button type="button" class="tool-btn" id="btn-copy" style="min-height:50px;font-size:14px"></button>
 </div>
@@ -665,8 +663,8 @@ prealertLine:"預警線 00:10:00",releasedParts:"已免除約束",
 windowLabel:function(s,p,e){return "本輪："+s+" 開始 → "+p+" 預警 → "+e+" 到期"},
 releasedWindow:"目前狀態：已解除約束，改採非約束安全照護",
 pause:"⏸ 暫停觀察",resume:"▶ 繼續倒數",evalBtn:"📋 鬆綁與撤除評估",
-emrTitle:"📄 一鍵簡化護理與醫囑紀錄",emrSub:"病歷永遠同時顯示繁體中文＋English，方便與電子病歷同步。點選下方項目，再按「一鍵生成」。",
-generate:"✨ 一鍵生成並寫入病歷",copy:"⧉ 複製中英雙語紀錄",
+emrTitle:"📄 一鍵簡化護理與醫囑紀錄",emrSub:"紀錄預設中文；點「翻譯成英文」整筆翻成英文。點選下方項目，再按「一鍵生成」。",
+generate:"✨ 一鍵生成並寫入病歷",copy:"⧉ 複製紀錄",
 quickChips:["5P 末梢循環紅潤溫暖","受壓皮膚完整無紅斑破皮","已執行減壓枕位擺位","已向家屬說明並留存同意紀錄","意識轉清可配合指令，擬評估撤除"],
 modalTag:"鬆綁 10–15 分鐘評估・撤除時機檢核",
 modalTitle:function(bed){return bed+"｜鬆綁與撤除評估"},
@@ -680,14 +678,14 @@ orientTitle:"意識與合作度良好",orientDesc:"與病人溝通，定向感�
 noRiskTitle:"無自拔管路／跌倒風險",noRiskDesc:"意識轉清、情緒平穩，能理解指令，不再拉扯管路或衝動下床。",
 removalAdvice:"✅ 符合撤除時機：應直接終止約束（並通知醫師開立停止醫囑），不需再綁回！",
 decisions:[["🔁 續計時 2 小時","含剩 10 分預警"],["🔄 輪替對側部位","重計時 2 小時"],["✅ 直接終止約束","通知停醫囑・不綁回"]],
-toastAdoptedT:"已採用免約束替代措施",toastAdoptedM:function(bed){return bed+" 已免除約束，並寫入中英雙語病歷。"},
+toastAdoptedT:"已採用免約束替代措施",toastAdoptedM:function(bed){return bed+" 已免除約束，並寫入護理紀錄。"},
 toastStartedT:function(bed,parts){return "已啟動 "+bed+"「"+parts+"」2 小時倒數"},toastStartedM:function(p){return "將於 "+p+"（剩 10 分鐘）自動發出柔和預警。"},
 toastPausedT:"計時已暫停",toastPausedM:"可進行床邊鬆綁與舒適照護，隨時可按「繼續倒數」。",
 toastResumedT:"已恢復倒數計時",toastResumedM:"繼續監測，保留剩 10 分鐘預警。",
 toastPrealertT:function(bed){return "🔔 鬆綁前 10 分鐘預警（"+bed+"）"},toastPrealertM:"距離 2 小時鬆綁評估剩 10 分鐘，請準備前往床邊！",
 toastExpiredT:function(bed){return "🚨 已到期（"+bed+"）"},toastExpiredM:"已滿 2 小時，請立即到床邊鬆綁並完成評估！",
-toastGeneratedT:"一鍵紀錄已寫入病歷",toastGeneratedM:"已整合醫囑單號、知情同意與勾選項目（中英雙語）。",
-toastCopiedT:"已複製病歷紀錄",toastCopiedM:function(bed){return bed+" 的中英雙語紀錄已複製，可貼入電子病歷。"},
+toastGeneratedT:"一鍵紀錄已寫入病歷",toastGeneratedM:"已整合醫囑單號、知情同意與評估項目。",
+toastCopiedT:"已複製病歷紀錄",toastCopiedM:function(bed){return bed+" 紀錄已複製，可貼入電子病歷。"},
 toastCopyFailT:"複製失敗",toastCopyFailM:"請長按紀錄文字手動複製。",
 toastNeedPartT:"請先選擇約束部位",toastNeedPartM:"至少點選一個部位，才能啟動 2 小時倒數。",
 toastResetT:"示範資料已重設",toastResetM:"三床計時、評估與病歷已回到初始示範狀態。",
@@ -726,8 +724,8 @@ prealertLine:"Warning at 00:10:00",releasedParts:"No restraint",
 windowLabel:function(s,p,e){return "This round: start "+s+" → warning "+p+" → due "+e},
 releasedWindow:"Now: restraint removed; use restraint-free safety care",
 pause:"⏸ Pause & observe",resume:"▶ Resume countdown",evalBtn:"📋 Release & removal check",
-emrTitle:"📄 One-tap nursing & order note",emrSub:"Notes always show Chinese + English for the electronic record. Tap items below, then tap Generate.",
-generate:"✨ Generate & save note",copy:"⧉ Copy bilingual note",
+emrTitle:"📄 One-tap nursing & order note",emrSub:"Records are Chinese by default; tap Translate for the whole record in English. Tap items below, then Generate.",
+generate:"✨ Generate & save note",copy:"⧉ Copy records",
 quickChips:["5P circulation pink & warm","Pressed skin intact, no redness or break","Pressure-relief pillow positioning done","Family informed; consent record kept","Awake, follows commands; consider removal"],
 modalTag:"10–15 min release check · removal timing",
 modalTitle:function(bed){return bed+" | Release & removal assessment"},
@@ -741,14 +739,14 @@ orientTitle:"Awareness & cooperation good",orientDesc:"Talks with staff; orienta
 noRiskTitle:"No tube-pulling / fall risk",noRiskDesc:"Clearer, calm, understands instructions; no longer pulls tubes or tries to get up impulsively.",
 removalAdvice:"✅ Ready to remove: end restraint now (notify doctor to stop the order). Do not tie back!",
 decisions:[["🔁 Continue 2 more hours","With 10-min warning"],["🔄 Switch to opposite side","Restart 2 hours"],["✅ End restraint now","Notify doctor · do not re-tie"]],
-toastAdoptedT:"Restraint-free option adopted",toastAdoptedM:function(bed){return bed+" is now restraint-free; bilingual note saved."},
+toastAdoptedT:"Restraint-free option adopted",toastAdoptedM:function(bed){return bed+" is now restraint-free; nursing note saved."},
 toastStartedT:function(bed,parts){return "Started "+bed+" ["+parts+"] 2-hour countdown"},toastStartedM:function(p){return "Gentle warning will sound at "+p+" (10 min left)."},
 toastPausedT:"Timer paused",toastPausedM:"Release and comfort care at the bedside; tap Resume any time.",
 toastResumedT:"Countdown resumed",toastResumedM:"Monitoring continues with the 10-minute warning.",
 toastPrealertT:function(bed){return "🔔 10-minute warning ("+bed+")"},toastPrealertM:"10 minutes to the 2-hour release check. Please go to the bedside!",
 toastExpiredT:function(bed){return "🚨 Time up ("+bed+")"},toastExpiredM:"2 hours reached. Release at the bedside and assess now!",
-toastGeneratedT:"Note saved",toastGeneratedM:"Order no., consent and ticked items combined (Chinese + English).",
-toastCopiedT:"Note copied",toastCopiedM:function(bed){return bed+" bilingual note copied; paste it into the electronic record."},
+toastGeneratedT:"Note saved",toastGeneratedM:"Order no., consent and ticked items combined.",
+toastCopiedT:"Note copied",toastCopiedM:function(bed){return bed+" records copied; paste it into the electronic record."},
 toastCopyFailT:"Copy failed",toastCopyFailM:"Please long-press the note text to copy manually.",
 toastNeedPartT:"Choose a restraint site first",toastNeedPartM:"Tap at least one site before starting the 2-hour countdown.",
 toastResetT:"Demo data reset",toastResetM:"All three beds, assessments and notes are back to the demo start.",
@@ -787,8 +785,8 @@ id:{
  windowLabel:function(s,p,e){return "Putaran ini: mulai "+s+" → peringatan "+p+" → selesai "+e},
  releasedWindow:"Sekarang: ikatan dilepas; pakai perawatan aman tanpa ikatan",
  pause:"⏸ Jeda & observasi",resume:"▶ Lanjut hitung mundur",evalBtn:"📋 Cek lepas & hentikan ikatan",
- emrTitle:"📄 Catatan keperawatan sekali ketuk",emrSub:"Catatan selalu tampil Bahasa Mandarin + English untuk rekam medis elektronik. Ketuk item di bawah, lalu ketuk Buat catatan.",
- generate:"✨ Buat & simpan catatan",copy:"⧉ Salin catatan dua bahasa",
+ emrTitle:"📄 Catatan keperawatan sekali ketuk",emrSub:"Catatan bawaan Bahasa Mandarin; ketuk Terjemahkan untuk English. Ketuk item di bawah, lalu Buat catatan.",
+ generate:"✨ Buat & simpan catatan",copy:"⧉ Salin catatan",
  quickChips:["Sirkulasi 5P merah muda & hangat","Kulit tertekan utuh, tanpa kemerahan/luka","Posisi bantal anti-tekanan sudah dilakukan","Keluarga sudah dijelaskan; persetujuan disimpan","Sadar, mengikuti perintah; pertimbangkan lepas"],
  modalTag:"Cek lepas 10–15 mnt · waktu menghentikan",
  modalTitle:function(bed){return bed+" | Penilaian lepas & hentikan ikatan"},
@@ -802,14 +800,14 @@ id:{
  noRiskTitle:"Tidak menarik selang / tidak berisiko jatuh",noRiskDesc:"Lebih sadar, tenang, paham perintah; tidak lagi menarik selang atau bangun tiba-tiba.",
  removalAdvice:"✅ Siap dilepas: hentikan ikatan sekarang (beri tahu dokter untuk menghentikan instruksi). Jangan ikat lagi!",
  decisions:[["🔁 Lanjut 2 jam lagi","Dengan peringatan 10 mnt"],["🔄 Pindah ke sisi seberang","Mulai ulang 2 jam"],["✅ Hentikan ikatan sekarang","Beri tahu dokter · jangan ikat lagi"]],
- toastAdoptedT:"Cara tanpa ikatan dipakai",toastAdoptedM:function(bed){return bed+" sekarang tanpa ikatan; catatan dua bahasa tersimpan."},
+ toastAdoptedT:"Cara tanpa ikatan dipakai",toastAdoptedM:function(bed){return bed+" sekarang tanpa ikatan; catatan keperawatan tersimpan."},
  toastStartedT:function(bed,parts){return "Mulai "+bed+" ["+parts+"] hitung mundur 2 jam"},toastStartedM:function(p){return "Peringatan lembut berbunyi pukul "+p+" (sisa 10 menit)."},
  toastPausedT:"Timer dijeda",toastPausedM:"Lepas ikatan & rawat kenyamanan di sisi tempat tidur; ketuk Lanjut kapan saja.",
  toastResumedT:"Hitung mundur dilanjutkan",toastResumedM:"Pemantauan lanjut dengan peringatan 10 menit.",
  toastPrealertT:function(bed){return "🔔 Peringatan 10 menit ("+bed+")"},toastPrealertM:"10 menit lagi cek pelepasan 2 jam. Segera ke sisi tempat tidur!",
  toastExpiredT:function(bed){return "🚨 Waktu habis ("+bed+")"},toastExpiredM:"Sudah 2 jam. Lepas di sisi tempat tidur dan nilai sekarang!",
- toastGeneratedT:"Catatan tersimpan",toastGeneratedM:"No. instruksi, persetujuan & item terpilih digabung (Mandarin + English).",
- toastCopiedT:"Catatan tersalin",toastCopiedM:function(bed){return "Catatan dua bahasa "+bed+" tersalin; tempel ke rekam medis elektronik."},
+ toastGeneratedT:"Catatan tersimpan",toastGeneratedM:"No. instruksi, persetujuan & item terpilih digabung.",
+ toastCopiedT:"Catatan tersalin",toastCopiedM:function(bed){return "Catatan "+bed+" tersalin; tempel ke rekam medis elektronik."},
  toastCopyFailT:"Gagal menyalin",toastCopyFailM:"Tekan lama teks catatan untuk menyalin manual.",
  toastNeedPartT:"Pilih lokasi ikatan dulu",toastNeedPartM:"Ketuk minimal satu lokasi sebelum mulai hitung mundur 2 jam.",
  toastResetT:"Data demo diatur ulang",toastResetM:"Ketiga tempat tidur, penilaian & catatan kembali ke awal demo.",
@@ -848,8 +846,8 @@ vi:{
  windowLabel:function(s,p,e){return "Lượt này: bắt đầu "+s+" → cảnh báo "+p+" → hết giờ "+e},
  releasedWindow:"Hiện tại: đã tháo cố định; chăm sóc an toàn không cố định",
  pause:"⏸ Tạm dừng & quan sát",resume:"▶ Tiếp tục đếm ngược",evalBtn:"📋 Kiểm tra tháo & dừng cố định",
- emrTitle:"📄 Ghi chép điều dưỡng một chạm",emrSub:"Hồ sơ luôn hiển thị tiếng Trung + English để đồng bộ bệnh án điện tử. Chạm các mục dưới, rồi chạm Tạo ghi chép.",
- generate:"✨ Tạo & lưu ghi chép",copy:"⧉ Sao chép ghi chép song ngữ",
+ emrTitle:"📄 Ghi chép điều dưỡng một chạm",emrSub:"Ghi chép mặc định tiếng Trung; chạm Dịch để xem English. Chạm các mục dưới, rồi Tạo ghi chép.",
+ generate:"✨ Tạo & lưu ghi chép",copy:"⧉ Sao chép ghi chép",
  quickChips:["Tuần hoàn 5P hồng & ấm","Da bị ép nguyên vẹn, không đỏ/rách","Đã kê gối giảm áp","Đã giải thích gia đình; lưu đồng ý","Tỉnh, làm theo lệnh; cân nhắc tháo"],
  modalTag:"Kiểm tra tháo 10–15 phút · thời điểm dừng",
  modalTitle:function(bed){return bed+" | Đánh giá tháo & dừng cố định"},
@@ -863,14 +861,14 @@ vi:{
  noRiskTitle:"Không kéo ống / không nguy cơ ngã",noRiskDesc:"Tỉnh hơn, yên, hiểu lệnh; không còn kéo ống hoặc ngồi dậy đột ngột.",
  removalAdvice:"✅ Đủ điều kiện tháo: dừng cố định ngay (báo bác sĩ dừng y lệnh). Không buộc lại!",
  decisions:[["🔁 Tiếp tục 2 giờ nữa","Kèm cảnh báo 10 phút"],["🔄 Chuyển sang bên đối diện","Đếm lại 2 giờ"],["✅ Dừng cố định ngay","Báo bác sĩ · không buộc lại"]],
- toastAdoptedT:"Đã dùng biện pháp không cố định",toastAdoptedM:function(bed){return bed+" nay không cố định; đã lưu ghi chép song ngữ."},
+ toastAdoptedT:"Đã dùng biện pháp không cố định",toastAdoptedM:function(bed){return bed+" nay không cố định; đã lưu ghi chép điều dưỡng."},
  toastStartedT:function(bed,parts){return "Đã bắt đầu "+bed+" ["+parts+"] đếm ngược 2 giờ"},toastStartedM:function(p){return "Cảnh báo nhẹ sẽ kêu lúc "+p+" (còn 10 phút)."},
  toastPausedT:"Đã tạm dừng",toastPausedM:"Tháo & chăm sóc dễ chịu bên giường; chạm Tiếp tục bất cứ lúc nào.",
  toastResumedT:"Đã tiếp tục đếm ngược",toastResumedM:"Tiếp tục theo dõi kèm cảnh báo 10 phút.",
  toastPrealertT:function(bed){return "🔔 Cảnh báo 10 phút ("+bed+")"},toastPrealertM:"Còn 10 phút đến kiểm tra tháo 2 giờ. Hãy đến bên giường!",
  toastExpiredT:function(bed){return "🚨 Hết giờ ("+bed+")"},toastExpiredM:"Đã đủ 2 giờ. Tháo bên giường và đánh giá ngay!",
  toastGeneratedT:"Đã lưu ghi chép",toastGeneratedM:"Đã gộp số y lệnh, đồng ý & mục đã chọn (Trung + English).",
- toastCopiedT:"Đã sao chép ghi chép",toastCopiedM:function(bed){return "Đã sao chép ghi chép song ngữ "+bed+"; dán vào bệnh án điện tử."},
+ toastCopiedT:"Đã sao chép ghi chép",toastCopiedM:function(bed){return "Đã sao chép ghi chép "+bed+"; dán vào bệnh án điện tử."},
  toastCopyFailT:"Sao chép thất bại",toastCopyFailM:"Nhấn giữ văn bản ghi chép để sao chép thủ công.",
  toastNeedPartT:"Chọn vị trí cố định trước",toastNeedPartM:"Chạm ít nhất một vị trí trước khi đếm ngược 2 giờ.",
  toastResetT:"Đã đặt lại dữ liệu mẫu",toastResetM:"Ba giường, đánh giá & ghi chép đã về trạng thái mẫu ban đầu.",
@@ -909,8 +907,8 @@ tl:{
  windowLabel:function(s,p,e){return "Round na ito: simula "+s+" → babala "+p+" → tapos "+e},
  releasedWindow:"Ngayon: tinanggal tali; ligtas na alagang walang tali",
  pause:"⏸ Pause & obserba",resume:"▶ Ituloy countdown",evalBtn:"📋 Suriin pagluwag & pagtanggal",
- emrTitle:"📄 Isang-tap nursing & order note",emrSub:"Laging Chinese + English ang tala para sa electronic record. I-tap items sa ibaba, tapos i-tap Gawin tala.",
- generate:"✨ Gawin & i-save tala",copy:"⧉ Kopyahin bilingual tala",
+ emrTitle:"📄 Isang-tap nursing & order note",emrSub:"Chinese ang tala bilang default; i-tap Translate para English. I-tap items sa ibaba, tapos Gawin tala.",
+ generate:"✨ Gawin & i-save tala",copy:"⧉ Kopyahin tala",
  quickChips:["5P circulation pink & mainit","Balat naipit buo, walang pamumula/sugat","Nagawa pressure-relief pillow positioning","Naipaliwanag sa pamilya; naitago pahintulot","Gising, sumusunod utos; isaalang-alang tanggalin"],
  modalTag:"10–15 min release check · oras pagtanggal",
  modalTitle:function(bed){return bed+" | Suriin pagluwag & pagtanggal"},
@@ -924,14 +922,14 @@ tl:{
  noRiskTitle:"Walang hila-tubo / panganib mahulog",noRiskDesc:"Mas malinaw, kalmado, nakakaintindi utos; hindi na hinihila tubo o biglang bumabangon.",
  removalAdvice:"✅ Pwede nang tanggalin: tapusin tali ngayon (abisuhan doktor ihinto order). Huwag itali ulit!",
  decisions:[["🔁 Ituloy 2 oras pa","May babala 10 min"],["🔄 Lipat kabilang side","Simulan ulit 2 oras"],["✅ Tapusin tali ngayon","Abisuhan doktor · huwag itali ulit"]],
- toastAdoptedT:"Ginamit alternatibong walang tali",toastAdoptedM:function(bed){return bed+" wala nang tali; na-save bilingual tala."},
+ toastAdoptedT:"Ginamit alternatibong walang tali",toastAdoptedM:function(bed){return bed+" wala nang tali; na-save nursing note."},
  toastStartedT:function(bed,parts){return "Sinimulan "+bed+" ["+parts+"] 2-oras countdown"},toastStartedM:function(p){return "Tutunog mahinahong babala "+p+" (10 min na lang)."},
  toastPausedT:"Naka-pause timer",toastPausedM:"Luwagan & alaga ginhawa sa tabi kama; i-tap Ituloy kahit kailan.",
  toastResumedT:"Itinuloy countdown",toastResumedM:"Tuloy monitoring may 10-minutong babala.",
  toastPrealertT:function(bed){return "🔔 Babala 10 minuto ("+bed+")"},toastPrealertM:"10 minuto bago 2-oras release check. Pumunta sa tabi ng kama!",
  toastExpiredT:function(bed){return "🚨 Tapos na oras ("+bed+")"},toastExpiredM:"Umabot 2 oras. Luwagan sa tabi kama at suriin ngayon!",
- toastGeneratedT:"Na-save tala",toastGeneratedM:"Pinagsama order no., pahintulot & checked items (Chinese + English).",
- toastCopiedT:"Nakopya tala",toastCopiedM:function(bed){return "Nakopya bilingual tala "+bed+"; i-paste sa electronic record."},
+ toastGeneratedT:"Na-save tala",toastGeneratedM:"Pinagsama order no., pahintulot & assessment items.",
+ toastCopiedT:"Nakopya tala",toastCopiedM:function(bed){return "Nakopya tala ng "+bed+"; i-paste sa electronic record."},
  toastCopyFailT:"Hindi nakopya",toastCopyFailM:"I-long-press teksto ng tala para manual kopyahin.",
  toastNeedPartT:"Pumili muna lugar ng tali",toastNeedPartM:"I-tap kahit isang lugar bago simulan 2-oras countdown.",
  toastResetT:"Na-reset demo data",toastResetM:"Tatlong kama, assessments & tala balik sa demo simula.",
@@ -1148,7 +1146,7 @@ simGuardT:"模擬中，不能執行臨床操作",simGuardM:"請先按「結束�
 confirmAdoptTitle:"採用替代措施並結束目前計時？",confirmAdoptOk:"確定採用，結束計時",
 confirmAdopt:function(bed,state,remain,alt){return bed+" 目前狀態："+state+"（"+remain+"）。\n採用「"+alt+"」會結束目前約束計時並寫入病歷（記錄已採用與待觀察，不會自動宣稱躁動已緩解）。"},
 confirmGenerateTitle:"尚未勾選任何臨床項目",confirmGenerateOk:"確定生成（記錄未勾選）",
-confirmGenerate:function(bed){return bed+" 尚未勾選任何臨床項目。\n生成後病歷會如實寫「未勾選臨床項目」，不會寫成已評估正常。建議先完成評估再勾選。"},
+confirmGenerate:function(bed){return bed+" 尚未勾選任何臨床項目。\n生成後病歷會如實寫「未記錄臨床評估項目」，不會寫成已評估正常。建議先完成評估再勾選。"},
 confirmResetTitle:"重設示範資料？",confirmResetOk:"確定重設，清除本機紀錄",
 confirmReset:"這會清除這台裝置瀏覽器中保存的三床與自行新增床位的計時、評估與全部病歷紀錄，回到初始示範狀態，無法復原。\n若有需要保留的紀錄，請先複製保存。",
 stopReasonLabel:"終止約束理由（未符合撤除條件時必填）：",
@@ -1156,7 +1154,7 @@ stopReasons:["醫師指示終止","家屬要求終止","改採免約束替代措
 stopReasonPlaceholder:"— 請選擇終止理由 —",stopOtherPlaceholder:"請填寫其他終止理由",
 stopReasonError:"⚠ 未符合撤除條件時，必須選擇終止理由（選「其他」須填寫）才能終止。",
 confirmStopTitle:"未符合撤除條件，確定終止？",confirmStopOk:"確定終止並如實記錄",
-confirmStop:function(bed,missing,reason){return bed+" 尚未勾選確認："+missing+"。\n因此不符合「符合撤除時機」條件。病歷將如實記錄未勾選項目與終止理由「"+reason+"」，不會寫成意識轉清、無拉管或符合撤除。"},
+confirmStop:function(bed,missing,reason){return bed+" 尚未確認："+missing+"。\n因此不符合「符合撤除時機」條件。病歷將如實記錄未確認項目與終止理由「"+reason+"」，不會寫成意識轉清、無拉管或符合撤除。"},
 missingOrient:"意識與合作度良好",missingNoRisk:"無自拔管路／跌倒風險",
 fivePBlock:"⚠ 5P 異常：不可用同一部位繼續或重計。請改選不同部位（不含原部位）或直接終止，並立即通知護理師／醫師。",
 skinBlock:"⚠ 受壓皮膚異常：不可用同一部位繼續或重計。請改選不同部位（不含原部位）或直接終止，並通知護理師／醫師處理皮膚。",
@@ -1170,7 +1168,7 @@ simGuardT:"Simulation in progress — clinical actions blocked",simGuardM:"Tap �
 confirmAdoptTitle:"Adopt alternative and end current timer?",confirmAdoptOk:"Yes, adopt & end timer",
 confirmAdopt:function(bed,state,remain,alt){return bed+" is now: "+state+" ("+remain+").\nAdopting \""+alt+"\" ends the current restraint timer and writes a note (adopted + to be observed; it will not claim agitation has eased)."},
 confirmGenerateTitle:"No clinical items ticked yet",confirmGenerateOk:"Generate anyway (record: none ticked)",
-confirmGenerate:function(bed){return bed+" has no clinical items ticked.\nThe note will truthfully say “no clinical items ticked”; it will not claim a normal assessment. Please assess and tick items first if possible."},
+confirmGenerate:function(bed){return bed+" has no clinical items ticked.\nThe note will truthfully say “no clinical findings recorded”; it will not claim a normal assessment. Please assess and tick items first if possible."},
 confirmResetTitle:"Reset demo data?",confirmResetOk:"Yes, reset & clear local records",
 confirmReset:"This clears the timers, assessments and all notes of the three demo beds and any beds you added, saved in this browser, back to the demo start. It cannot be undone.\nCopy anything you need to keep first.",
 stopReasonLabel:"Reason for ending restraint (required if removal criteria are not met):",
@@ -1178,7 +1176,7 @@ stopReasons:["Doctor instructed to end","Family requested to end","Switching to 
 stopReasonPlaceholder:"— Choose a reason —",stopOtherPlaceholder:"Specify the other reason",
 stopReasonError:"⚠ Removal criteria are not met: choose a reason for ending (specify if “Other”) before ending.",
 confirmStopTitle:"Criteria not met — end anyway?",confirmStopOk:"Yes, end & record truthfully",
-confirmStop:function(bed,missing,reason){return bed+" has not ticked/confirmed: "+missing+".\nSo removal criteria are NOT met. The note will truthfully record the unticked items and the reason \""+reason+"\"; it will not claim the patient is clear/calm, not pulling tubes, or ready for removal."},
+confirmStop:function(bed,missing,reason){return bed+" has not confirmed: "+missing+".\nSo removal criteria are NOT met. The note will truthfully record the unconfirmed items and the reason \""+reason+"\"; it will not claim the patient is clear/calm, not pulling tubes, or ready for removal."},
 missingOrient:"awareness & cooperation good",missingNoRisk:"no tube-pulling / fall risk",
 fivePBlock:"⚠ Abnormal 5P: you cannot continue or restart on the same site. Choose a different site (excluding the current site) or end restraint, and notify the nurse/doctor at once.",
 skinBlock:"⚠ Pressed-skin abnormality: you cannot continue or restart on the same site. Choose a different site (excluding the current site) or end restraint, and notify the nurse/doctor about the skin.",
@@ -1192,7 +1190,7 @@ simGuardT:"Simulasi berjalan — tindakan klinis diblokir",simGuardM:"Ketuk “A
 confirmAdoptTitle:"Pakai alternatif & akhiri timer sekarang?",confirmAdoptOk:"Ya, pakai & akhiri timer",
 confirmAdopt:function(bed,state,remain,alt){return bed+" sekarang: "+state+" ("+remain+").\nMemakai \""+alt+"\" mengakhiri timer ikatan sekarang dan menulis catatan (sudah dipakai + perlu diobservasi; tidak mengklaim gelisah sudah reda)."},
 confirmGenerateTitle:"Belum ada item klinis dicentang",confirmGenerateOk:"Tetap buat (catat: tidak ada dicentang)",
-confirmGenerate:function(bed){return bed+" belum mencentang item klinis apa pun.\nCatatan akan jujur menulis “tidak ada item klinis dicentang”; tidak mengklaim penilaian normal. Nilai dan centang dulu bila bisa."},
+confirmGenerate:function(bed){return bed+" belum mencentang item klinis apa pun.\nCatatan akan jujur menulis “tidak ada temuan klinis tercatat”; tidak mengklaim penilaian normal. Nilai dan centang dulu bila bisa."},
 confirmResetTitle:"Atur ulang data demo?",confirmResetOk:"Ya, atur ulang & hapus catatan lokal",
 confirmReset:"Ini menghapus timer, penilaian, dan semua catatan tiga tempat tidur demo dan tempat tidur yang Anda tambah, tersimpan di browser ini, kembali ke awal demo. Tidak bisa dibatalkan.\nSalin dulu yang perlu disimpan.",
 stopReasonLabel:"Alasan menghentikan ikatan (wajib bila syarat pelepasan belum terpenuhi):",
@@ -1200,7 +1198,7 @@ stopReasons:["Instruksi dokter untuk menghentikan","Permintaan keluarga untuk me
 stopReasonPlaceholder:"— Pilih alasan —",stopOtherPlaceholder:"Jelaskan alasan lainnya",
 stopReasonError:"⚠ Syarat pelepasan belum terpenuhi: pilih alasan menghentikan (jelaskan bila “Lainnya”) sebelum menghentikan.",
 confirmStopTitle:"Syarat belum terpenuhi — tetap hentikan?",confirmStopOk:"Ya, hentikan & catat jujur",
-confirmStop:function(bed,missing,reason){return bed+" belum mencentang/mengonfirmasi: "+missing+".\nJadi syarat pelepasan BELUM terpenuhi. Catatan akan jujur mencatat item belum dicentang dan alasan \""+reason+"\"; tidak mengklaim pasien sadar/tenang, tidak menarik selang, atau siap dilepas."},
+confirmStop:function(bed,missing,reason){return bed+" belum mengonfirmasi: "+missing+".\nJadi syarat pelepasan BELUM terpenuhi. Catatan akan jujur mencatat item belum dikonfirmasi dan alasan \""+reason+"\"; tidak mengklaim pasien sadar/tenang, tidak menarik selang, atau siap dilepas."},
 missingOrient:"kesadaran & kerja sama baik",missingNoRisk:"tidak menarik selang / tidak berisiko jatuh",
 fivePBlock:"⚠ 5P tidak normal: tidak boleh lanjut atau mulai ulang di lokasi yang sama. Pilih lokasi berbeda (tanpa lokasi sekarang) atau hentikan ikatan, dan segera beri tahu perawat/dokter.",
 skinBlock:"⚠ Kulit tertekan tidak normal: tidak boleh lanjut atau mulai ulang di lokasi yang sama. Pilih lokasi berbeda (tanpa lokasi sekarang) atau hentikan ikatan, dan beri tahu perawat/dokter soal kulit.",
@@ -1214,7 +1212,7 @@ simGuardT:"Đang mô phỏng — chặn thao tác lâm sàng",simGuardM:"Chạm 
 confirmAdoptTitle:"Dùng biện pháp thay thế & kết thúc đồng hồ hiện tại?",confirmAdoptOk:"Đúng, dùng & kết thúc đồng hồ",
 confirmAdopt:function(bed,state,remain,alt){return bed+" hiện tại: "+state+" ("+remain+").\nDùng \""+alt+"\" sẽ kết thúc đồng hồ cố định hiện tại và ghi chép (đã dùng + cần theo dõi; không khẳng định đã hết kích động)."},
 confirmGenerateTitle:"Chưa tích mục lâm sàng nào",confirmGenerateOk:"Vẫn tạo (ghi: chưa tích mục nào)",
-confirmGenerate:function(bed){return bed+" chưa tích mục lâm sàng nào.\nGhi chép sẽ ghi đúng “chưa tích mục lâm sàng nào”; không khẳng định đánh giá bình thường. Hãy đánh giá và tích trước nếu có thể."},
+confirmGenerate:function(bed){return bed+" chưa tích mục lâm sàng nào.\nGhi chép sẽ ghi đúng “chưa ghi nhận đánh giá lâm sàng”; không khẳng định đánh giá bình thường. Hãy đánh giá và tích trước nếu có thể."},
 confirmResetTitle:"Đặt lại dữ liệu mẫu?",confirmResetOk:"Đúng, đặt lại & xóa ghi chép cục bộ",
 confirmReset:"Việc này xóa đồng hồ, đánh giá và mọi ghi chép của ba giường mẫu và giường bạn đã thêm, lưu trong trình duyệt này, về trạng thái mẫu ban đầu. Không thể hoàn tác.\nHãy sao chép thứ cần giữ trước.",
 stopReasonLabel:"Lý do dừng cố định (bắt buộc nếu chưa đủ điều kiện tháo):",
@@ -1222,7 +1220,7 @@ stopReasons:["Bác sĩ chỉ định dừng","Gia đình yêu cầu dừng","Chu
 stopReasonPlaceholder:"— Chọn lý do —",stopOtherPlaceholder:"Ghi rõ lý do khác",
 stopReasonError:"⚠ Chưa đủ điều kiện tháo: chọn lý do dừng (ghi rõ nếu “Khác”) trước khi dừng.",
 confirmStopTitle:"Chưa đủ điều kiện — vẫn dừng?",confirmStopOk:"Đúng, dừng & ghi đúng sự thật",
-confirmStop:function(bed,missing,reason){return bed+" chưa tích/xác nhận: "+missing+".\nVậy CHƯA đủ điều kiện tháo. Ghi chép sẽ ghi đúng mục chưa tích và lý do \""+reason+"\"; không khẳng định bệnh nhân tỉnh/yên, không kéo ống, hay đủ điều kiện tháo."},
+confirmStop:function(bed,missing,reason){return bed+" chưa xác nhận: "+missing+".\nVậy CHƯA đủ điều kiện tháo. Ghi chép sẽ ghi đúng mục chưa xác nhận và lý do \""+reason+"\"; không khẳng định bệnh nhân tỉnh/yên, không kéo ống, hay đủ điều kiện tháo."},
 missingOrient:"ý thức & hợp tác tốt",missingNoRisk:"không kéo ống / không nguy cơ ngã",
 fivePBlock:"⚠ 5P bất thường: không được tiếp tục hoặc đếm lại ở cùng vị trí. Chọn vị trí khác (không gồm vị trí hiện tại) hoặc dừng cố định, và báo điều dưỡng/bác sĩ ngay.",
 skinBlock:"⚠ Da bị đè bất thường: không được tiếp tục hoặc đếm lại ở cùng vị trí. Chọn vị trí khác (không gồm vị trí hiện tại) hoặc dừng cố định, và báo điều dưỡng/bác sĩ về da.",
@@ -1236,7 +1234,7 @@ simGuardT:"May simulation — naka-block clinical actions",simGuardM:"I-tap muna
 confirmAdoptTitle:"Gamitin alternative & tapusin kasalukuyang timer?",confirmAdoptOk:"Oo, gamitin & tapusin timer",
 confirmAdopt:function(bed,state,remain,alt){return bed+" ngayon: "+state+" ("+remain+").\nPaggamit ng \""+alt+"\" ay tatapusin kasalukuyang timer ng tali at magsusulat tala (ginamit + oobserbahan; hindi sasabihing humupa na pagkabalisa)."},
 confirmGenerateTitle:"Wala pang clinical item na naka-check",confirmGenerateOk:"Gawin pa rin (itala: walang naka-check)",
-confirmGenerate:function(bed){return bed+" wala pang naka-check na clinical item.\nTapat na isusulat ng tala “walang naka-check na clinical item”; hindi sasabihing normal assessment. Suriin at i-check muna kung kaya."},
+confirmGenerate:function(bed){return bed+" wala pang naka-check na clinical item.\nTapat na isusulat ng tala “walang naitalang clinical findings”; hindi sasabihing normal assessment. Suriin at i-check muna kung kaya."},
 confirmResetTitle:"I-reset demo data?",confirmResetOk:"Oo, i-reset & burahin local records",
 confirmReset:"Buburahin nito timers, assessments at lahat ng tala ng tatlong demo kama at mga kamang idinagdag mo, naka-save sa browser na ito, balik demo simula. Hindi na maibabalik.\nKopyahin muna kailangang itago.",
 stopReasonLabel:"Dahilan pagtapos tali (kailangan kung hindi pa pasok removal criteria):",
@@ -1244,7 +1242,7 @@ stopReasons:["Utos doktor tapusin","Hiling pamilya tapusin","Lilipat sa walang-t
 stopReasonPlaceholder:"— Pumili dahilan —",stopOtherPlaceholder:"Tukuyin ibang dahilan",
 stopReasonError:"⚠ Hindi pa pasok removal criteria: pumili dahilan pagtapos (tukuyin kung “Iba pa”) bago tapusin.",
 confirmStopTitle:"Hindi pa pasok criteria — tapusin pa rin?",confirmStopOk:"Oo, tapusin & itala nang tapat",
-confirmStop:function(bed,missing,reason){return bed+" hindi pa naka-check/kumpirma: "+missing+".\nKaya HINDI pa pasok removal criteria. Tapat na itatala ang hindi naka-check at dahilan \""+reason+"\"; hindi sasabihing malinaw/kalmado pasyente, hindi hinihila tubo, o pwede nang tanggalin."},
+confirmStop:function(bed,missing,reason){return bed+" hindi pa nakumpirma: "+missing+".\nKaya HINDI pa pasok removal criteria. Tapat na itatala ang hindi nakumpirma at dahilan \""+reason+"\"; hindi sasabihing malinaw/kalmado pasyente, hindi hinihila tubo, o pwede nang tanggalin."},
 missingOrient:"mabuti kamalayan & kooperasyon",missingNoRisk:"walang hila-tubo / panganib mahulog",
 fivePBlock:"⚠ Hindi normal 5P: hindi pwede ituloy o simulan ulit parehong lugar. Pumili ibang lugar (hindi kasama kasalukuyan) o tapusin tali, at abisuhan nurse/doktor agad.",
 skinBlock:"⚠ Hindi normal balat naipit: hindi pwede ituloy o simulan ulit parehong lugar. Pumili ibang lugar (hindi kasama kasalukuyan) o tapusin tali, at abisuhan nurse/doktor tungkol balat.",
@@ -1506,7 +1504,7 @@ orderWarnLine:function(issued,expires,remain){return "⏳⚠ 醫囑即將到期�
 orderExpiredLine:function(expires,over){return "⏳🚨 醫囑已到期未續開：已於 "+expires+" 到期（逾期 "+over+"）。請立即通知醫師重新親自評估並續開醫囑，或終止約束；不可用長期醫囑延續。"},
 renewOrderBtn:"🩺 醫師已重新評估・續開醫囑",
 confirmRenewTitle:"確認醫師已續開醫囑？",confirmRenewOk:"確定，續開 24 小時",
-confirmRenewOrder:function(bed,state){return bed+" 目前醫囑狀態："+state+"。\n請確認醫師已重新親自評估病人並續開約束醫囑。確認後，醫囑效期將自現在起重新計算 24 小時，並寫入一筆中英雙語護理紀錄。"},
+confirmRenewOrder:function(bed,state){return bed+" 目前醫囑狀態："+state+"。\n請確認醫師已重新親自評估病人並續開約束醫囑。確認後，醫囑效期將自現在起重新計算 24 小時，並寫入一筆護理紀錄。"},
 toastRenewedT:"醫囑已續開，效期重新計算 24 小時",toastRenewedM:function(expires){return "新醫囑將於 "+expires+" 到期；到期前 1 小時會自動提醒續開。"},
 alertOrderWarn:function(bed){return "⏳⚠ "+bed+"｜醫囑剩不到 1 小時到期，請通知醫師續開"},
 alertOrderExpired:function(bed){return "⏳🚨 "+bed+"｜醫囑已到期未續開，請立即通知醫師"},
@@ -1525,7 +1523,7 @@ orderWarnLine:function(issued,expires,remain){return "⏳⚠ Order expiring soon
 orderExpiredLine:function(expires,over){return "⏳🚨 Order expired, not renewed: expired at "+expires+" ("+over+" overdue). Notify the doctor now to reassess in person and renew, or end restraint; do not continue on a long-term order."},
 renewOrderBtn:"🩺 Doctor reassessed · order renewed",
 confirmRenewTitle:"Confirm the doctor renewed the order?",confirmRenewOk:"Yes, renew for 24 hours",
-confirmRenewOrder:function(bed,state){return bed+" order status now: "+state+".\nPlease confirm the doctor has reassessed the patient in person and renewed the restraint order. The 24-hour validity will restart from now and a bilingual nursing note will be written."},
+confirmRenewOrder:function(bed,state){return bed+" order status now: "+state+".\nPlease confirm the doctor has reassessed the patient in person and renewed the restraint order. The 24-hour validity will restart from now and a nursing note will be written."},
 toastRenewedT:"Order renewed — 24-hour validity restarted",toastRenewedM:function(expires){return "The new order expires at "+expires+"; a reminder will sound 1 hour before expiry."},
 alertOrderWarn:function(bed){return "⏳⚠ "+bed+" | Order expires in under 1 hour — notify the doctor to renew"},
 alertOrderExpired:function(bed){return "⏳🚨 "+bed+" | Order expired, not renewed — notify the doctor now"},
@@ -1544,7 +1542,7 @@ orderWarnLine:function(issued,expires,remain){return "⏳⚠ Instruksi hampir ha
 orderExpiredLine:function(expires,over){return "⏳🚨 Instruksi sudah habis, belum diperbarui: habis pukul "+expires+" (terlambat "+over+"). Segera beri tahu dokter untuk menilai ulang secara langsung dan memperbarui, atau hentikan ikatan; jangan diteruskan sebagai instruksi jangka panjang."},
 renewOrderBtn:"🩺 Dokter sudah menilai ulang · instruksi diperbarui",
 confirmRenewTitle:"Konfirmasi dokter memperbarui instruksi?",confirmRenewOk:"Ya, perbarui 24 jam",
-confirmRenewOrder:function(bed,state){return "Status instruksi "+bed+" sekarang: "+state+".\nPastikan dokter sudah menilai ulang pasien secara langsung dan memperbarui instruksi ikatan. Masa berlaku 24 jam akan dihitung ulang dari sekarang dan catatan keperawatan dua bahasa akan ditulis."},
+confirmRenewOrder:function(bed,state){return "Status instruksi "+bed+" sekarang: "+state+".\nPastikan dokter sudah menilai ulang pasien secara langsung dan memperbarui instruksi ikatan. Masa berlaku 24 jam akan dihitung ulang dari sekarang dan catatan keperawatan akan ditulis."},
 toastRenewedT:"Instruksi diperbarui — masa berlaku 24 jam dihitung ulang",toastRenewedM:function(expires){return "Instruksi baru habis pukul "+expires+"; pengingat berbunyi 1 jam sebelum habis."},
 alertOrderWarn:function(bed){return "⏳⚠ "+bed+" | Instruksi habis kurang dari 1 jam lagi — beri tahu dokter untuk memperbarui"},
 alertOrderExpired:function(bed){return "⏳🚨 "+bed+" | Instruksi sudah habis, belum diperbarui — beri tahu dokter sekarang"},
@@ -1563,7 +1561,7 @@ orderWarnLine:function(issued,expires,remain){return "⏳⚠ Y lệnh sắp hế
 orderExpiredLine:function(expires,over){return "⏳🚨 Y lệnh đã hết hạn, chưa gia hạn: hết hạn lúc "+expires+" (quá "+over+"). Hãy báo bác sĩ ngay để trực tiếp đánh giá lại và gia hạn, hoặc dừng cố định; không kéo dài thành y lệnh dài hạn."},
 renewOrderBtn:"🩺 Bác sĩ đã đánh giá lại · đã gia hạn y lệnh",
 confirmRenewTitle:"Xác nhận bác sĩ đã gia hạn y lệnh?",confirmRenewOk:"Đúng, gia hạn 24 giờ",
-confirmRenewOrder:function(bed,state){return "Trạng thái y lệnh của "+bed+" hiện tại: "+state+".\nHãy xác nhận bác sĩ đã trực tiếp đánh giá lại bệnh nhân và gia hạn y lệnh cố định. Hiệu lực 24 giờ sẽ tính lại từ bây giờ và một ghi chép điều dưỡng song ngữ sẽ được ghi."},
+confirmRenewOrder:function(bed,state){return "Trạng thái y lệnh của "+bed+" hiện tại: "+state+".\nHãy xác nhận bác sĩ đã trực tiếp đánh giá lại bệnh nhân và gia hạn y lệnh cố định. Hiệu lực 24 giờ sẽ tính lại từ bây giờ và một ghi chép điều dưỡng sẽ được ghi."},
 toastRenewedT:"Đã gia hạn y lệnh — hiệu lực 24 giờ tính lại",toastRenewedM:function(expires){return "Y lệnh mới hết hạn lúc "+expires+"; sẽ nhắc trước khi hết hạn 1 giờ."},
 alertOrderWarn:function(bed){return "⏳⚠ "+bed+" | Y lệnh hết hạn trong chưa đầy 1 giờ — báo bác sĩ gia hạn"},
 alertOrderExpired:function(bed){return "⏳🚨 "+bed+" | Y lệnh đã hết hạn, chưa gia hạn — báo bác sĩ ngay"},
@@ -1582,7 +1580,7 @@ orderWarnLine:function(issued,expires,remain){return "⏳⚠ Malapit nang mag-ex
 orderExpiredLine:function(expires,over){return "⏳🚨 Nag-expire na ang order, hindi pa na-renew: nag-expire "+expires+" ("+over+" lampas). Abisuhan agad ang doktor na suriin ulit nang personal at i-renew, o tapusin ang tali; huwag ituloy bilang long-term order."},
 renewOrderBtn:"🩺 Nasuri na ulit ng doktor · na-renew ang order",
 confirmRenewTitle:"Kumpirmahing na-renew ng doktor ang order?",confirmRenewOk:"Oo, i-renew nang 24 oras",
-confirmRenewOrder:function(bed,state){return "Status ng order ng "+bed+" ngayon: "+state+".\nKumpirmahing nasuri na ulit ng doktor ang pasyente nang personal at na-renew ang restraint order. Magsisimula ulit ang 24-oras na validity mula ngayon at magsusulat ng bilingual nursing note."},
+confirmRenewOrder:function(bed,state){return "Status ng order ng "+bed+" ngayon: "+state+".\nKumpirmahing nasuri na ulit ng doktor ang pasyente nang personal at na-renew ang restraint order. Magsisimula ulit ang 24-oras na validity mula ngayon at magsusulat ng nursing note."},
 toastRenewedT:"Na-renew ang order — nagsimula ulit ang 24-oras na validity",toastRenewedM:function(expires){return "Mag-e-expire ang bagong order sa "+expires+"; may paalala 1 oras bago mag-expire."},
 alertOrderWarn:function(bed){return "⏳⚠ "+bed+" | Mag-e-expire ang order sa loob ng 1 oras — abisuhan ang doktor na i-renew"},
 alertOrderExpired:function(bed){return "⏳🚨 "+bed+" | Nag-expire na ang order, hindi pa na-renew — abisuhan agad ang doktor"},
@@ -1596,22 +1594,75 @@ toastOrderExpiredT:function(bed){return "⏳🚨 Nag-expire na ang order, hindi 
 };
 Object.keys(ORDER_I18N).forEach(function(k){Object.assign(I18N[k],ORDER_I18N[k])});
 
-/* Bilingual EMR vocabulary (always zh + en, independent of UI language) */
+
+/* Record-language toggle strings (merged into I18N).
+   Records default to concise Chinese; Translate shows the whole
+   record in English. Copy/export follow the displayed language. */
+var NOTE_I18N={
+"zh-Hant":{
+emrSub:"紀錄預設中文、簡潔抄錄；點「翻譯成英文」整筆翻成英文，再點切回中文。複製與匯出跟隨目前顯示語言。點選下方項目，再按「一鍵生成」。",
+noteTranslate:"🌐 翻譯成英文",noteShowZh:"🌐 切回中文",
+copyZh:"⧉ 複製中文紀錄",copyEn:"⧉ 複製英文紀錄",
+noteLangLine:function(en){return "紀錄語言："+(en?"英文":"中文")+"（複製／匯出同此語言）"},
+toastAdoptedM:function(bed){return bed+" 已免除約束，並寫入護理紀錄。"},
+toastGeneratedM:"已整合醫囑單號、知情同意與評估項目。",
+toastCopiedM:function(bed){return bed+" 紀錄已複製，可貼入電子病歷。"}
+},
+en:{
+emrSub:"Records are concise Chinese by default. Tap Translate to show the whole record in English; tap again for Chinese. Copy and export follow the language shown. Tap items below, then Generate.",
+noteTranslate:"🌐 Translate to English",noteShowZh:"🌐 Show Chinese",
+copyZh:"⧉ Copy Chinese records",copyEn:"⧉ Copy English records",
+noteLangLine:function(en){return "Record language: "+(en?"English":"Chinese")+" (copy/export use this language)"},
+toastAdoptedM:function(bed){return bed+" is now restraint-free; nursing note saved."},
+toastGeneratedM:"Order no., consent and assessment items combined.",
+toastCopiedM:function(bed){return bed+" records copied; paste them into the electronic record."}
+},
+id:{
+emrSub:"Catatan bawaan Bahasa Mandarin yang ringkas. Ketuk Terjemahkan untuk menampilkan seluruh catatan dalam English; ketuk lagi untuk Mandarin. Salin dan ekspor mengikuti bahasa yang tampil. Ketuk item di bawah, lalu Buat catatan.",
+noteTranslate:"🌐 Terjemahkan ke English",noteShowZh:"🌐 Tampilkan Mandarin",
+copyZh:"⧉ Salin catatan Mandarin",copyEn:"⧉ Salin catatan English",
+noteLangLine:function(en){return "Bahasa catatan: "+(en?"English":"Mandarin")+" (salin/ekspor memakai bahasa ini)"},
+toastAdoptedM:function(bed){return bed+" sekarang tanpa ikatan; catatan keperawatan tersimpan."},
+toastGeneratedM:"No. instruksi, persetujuan & item penilaian digabung.",
+toastCopiedM:function(bed){return "Catatan "+bed+" tersalin; tempel ke rekam medis elektronik."}
+},
+vi:{
+emrSub:"Ghi chép mặc định tiếng Trung ngắn gọn. Chạm Dịch để hiển thị toàn bộ ghi chép bằng English; chạm lại để về tiếng Trung. Sao chép và xuất theo ngôn ngữ đang hiển thị. Chạm các mục dưới, rồi Tạo ghi chép.",
+noteTranslate:"🌐 Dịch sang English",noteShowZh:"🌐 Hiện tiếng Trung",
+copyZh:"⧉ Sao chép ghi chép tiếng Trung",copyEn:"⧉ Sao chép ghi chép English",
+noteLangLine:function(en){return "Ngôn ngữ ghi chép: "+(en?"English":"tiếng Trung")+" (sao chép/xuất dùng ngôn ngữ này)"},
+toastAdoptedM:function(bed){return bed+" nay không cố định; đã lưu ghi chép điều dưỡng."},
+toastGeneratedM:"Đã gộp số y lệnh, đồng ý & mục đánh giá.",
+toastCopiedM:function(bed){return "Đã sao chép ghi chép "+bed+"; dán vào bệnh án điện tử."}
+},
+tl:{
+emrSub:"Chinese na maikli ang tala bilang default. I-tap Translate para buong tala ay English; i-tap ulit para Chinese. Ang copy at export ay sumusunod sa wikang nakikita. I-tap items sa ibaba, tapos Gawin tala.",
+noteTranslate:"🌐 Translate to English",noteShowZh:"🌐 Ipakita Chinese",
+copyZh:"⧉ Kopyahin Chinese na tala",copyEn:"⧉ Kopyahin English na tala",
+noteLangLine:function(en){return "Wika ng tala: "+(en?"English":"Chinese")+" (copy/export ay wikang ito)"},
+toastAdoptedM:function(bed){return bed+" wala nang tali; na-save nursing note."},
+toastGeneratedM:"Pinagsama order no., pahintulot & assessment items.",
+toastCopiedM:function(bed){return "Nakopya tala ng "+bed+"; i-paste sa electronic record."}
+}
+};
+Object.keys(NOTE_I18N).forEach(function(k){Object.assign(I18N[k],NOTE_I18N[k])});
+
+/* EMR vocabulary (zh/en pair stored per record; shown one language at a time) */
 var EMR={
- consentZh:["口頭知情同意（電話/床邊說明，24h內補簽）","緊急保護性約束（先行啟動並已電告家屬）","紙本知情同意書（家屬床邊親簽歸檔）"],
- consentEn:["Verbal informed consent (phone/bedside explanation; sign within 24h)","Emergency protective restraint (started first; family phoned)","Paper consent form (family signed at bedside, filed)"],
+ consentZh:["家屬口頭同意，24h內補簽","緊急保護性約束，已電告家屬","家屬已簽紙本同意書"],
+ consentEn:["Family verbal consent; signature within 24h","Emergency restraint; family phoned","Family paper consent signed"],
  partsZh:{"right-wrist":"右手腕","left-wrist":"左手腕","right-ankle":"右腳踝","left-ankle":"左腳踝","torso":"軀幹背心"},
  partsEn:{"right-wrist":"right wrist","left-wrist":"left wrist","right-ankle":"right ankle","left-ankle":"left ankle","torso":"torso vest"},
- altZh:["鼻胃管/氣管內管搔癢防護","導尿管/靜脈針緩衝隱藏","30度側臥減壓楔形枕位","譫妄定向與家屬鄉音安撫"],
- altEn:["NG/endotracheal tube itch protection","Catheter/IV needle cushion and cover","30-degree side-lying pressure-relief wedge positioning","Delirium orientation and family-voice calming"],
- chipZh:["5P末梢循環紅潤溫暖","受壓皮膚完整無紅斑破皮","已執行減壓枕位擺位","已向家屬說明並留存同意紀錄","意識轉清可配合指令，擬評估撤除"],
- chipEn:["5P peripheral circulation pink and warm","Pressed skin intact without redness or break","Pressure-relief pillow positioning performed","Family informed and consent record retained","Awake and follows commands; removal to be assessed"],
- skinZh:["發紅(按壓不褪色紅斑)","水腫/水泡","破皮/壓傷"],
- skinEn:["redness (non-blanching erythema)","swelling/blister","skin break/pressure injury"],
- camZh:["CAM-ICU 陽性（注意力不集中/意識波動）","留置維生管路（ETT/NG/Foley/CVC）","低血氧/感染發燒/尿瀦留不適"],
+ altZh:["鼻胃管／氣管內管防護","導尿管／靜脈針緩衝固定","30度側臥減壓枕位","定向安撫／家屬錄音"],
+ altEn:["NG/endotracheal tube protection","Catheter/IV cushion and cover","30-degree side-lying pressure-relief positioning","Orientation / family-voice calming"],
+ chipZh:["5P末梢紅潤溫暖","受壓皮膚完整，無紅斑／破皮","已擺減壓枕位","已向家屬說明，同意紀錄留存","意識轉清，可配合指令，擬評估撤除"],
+ chipEn:["5P pink and warm","Pressed skin intact, no redness/break","Pressure-relief positioning done","Family informed; consent record kept","Awake, follows commands; removal to be assessed"],
+ skinZh:["發紅（按壓不褪色）","水腫／水泡","破皮／壓傷"],
+ skinEn:["redness (non-blanching)","swelling/blister","skin break/pressure injury"],
+ camZh:["CAM-ICU（+）：注意力不集中／意識波動","留置維生管路（ETT／NG／Foley／CVC）","低血氧／感染發燒／尿瀦留"],
  stopZh:["醫師指示終止","家屬要求終止","改採免約束替代措施","其他"],
- stopEn:["doctor instructed to end","family requested to end","switching to restraint-free alternatives","other"],
- camEn:["CAM-ICU positive (inattention/fluctuating awareness)","life-support tubes in place (ETT/NG/Foley/CVC)","hypoxia/infection fever/urinary retention discomfort"]
+ stopEn:["doctor instructed","family requested","switching to restraint-free alternative","other"],
+ camEn:["CAM-ICU (+): inattention/fluctuating awareness","life-support tubes in place (ETT/NG/Foley/CVC)","hypoxia/infection fever/urinary retention"]
 };
 var PART_IDS=["right-wrist","left-wrist","right-ankle","left-ankle","torso"];
 var OPPOSITE={"right-wrist":"left-wrist","left-wrist":"right-wrist","right-ankle":"left-ankle","left-ankle":"right-ankle","torso":"torso"};
@@ -1626,6 +1677,10 @@ var modalParts=[];
 var CREATORS="組長 44 蔡采靜；組員 1 王書庭、8 李家誼、19 張馨勻、24 陳羽真、26 陳彣婕、40 葉品岑";
 var nurse=null,lastActivity=Date.now(),IDLE_LOGOUT_MS=30*60*1000;
 var exportScope="bed",fontStep=0,FONT_SCALES=[1,1.15,1.3];
+/* Nursing records show one language at a time: concise Chinese by
+   default; the Translate button switches the whole record to English.
+   Copy and export follow the language currently shown. */
+var noteLang="zh";
 var scanMode="bed",scanStream=null,scanTimer=null,scanBusy=false,scanReturnFocus=null,torchOn=false;
 function t(){return I18N[lang]||I18N["zh-Hant"]}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -1653,14 +1708,14 @@ return "ok";
 function orderNoteZh(bed){
 var st=orderState(bed);
 if(st==="none")return "";
-if(st==="expired")return "醫囑效期：24 小時醫囑已於 "+fmtClock(orderEndAt(bed))+" 到期，尚未續開，請立即通知醫師重新親自評估並續開醫囑，或終止約束。";
-return "醫囑效期：24 小時醫囑於 "+fmtClock(bed.orderStartAt)+" 開立，"+fmtClock(orderEndAt(bed))+" 到期（剩餘 "+fmtHMS(orderRemainSec(bed))+"）；期滿仍需約束時，須由醫師重新評估續開。";
+if(st==="expired")return "醫囑已於 "+fmtClock(orderEndAt(bed))+" 到期未續開，待醫師重新評估續開或終止約束。";
+return "醫囑效期至 "+fmtClock(orderEndAt(bed))+"（剩 "+fmtHMS(orderRemainSec(bed))+"）。";
 }
 function orderNoteEn(bed){
 var st=orderState(bed);
 if(st==="none")return "";
-if(st==="expired")return "Order validity: the 24-hour order expired at "+fmtClock(orderEndAt(bed))+" and has not been renewed; notify the doctor now to reassess in person and renew, or end restraint.";
-return "Order validity: 24-hour order issued at "+fmtClock(bed.orderStartAt)+", expires "+fmtClock(orderEndAt(bed))+" ("+fmtHMS(orderRemainSec(bed))+" left); if restraint is still needed at expiry, the doctor must reassess and renew.";
+if(st==="expired")return "Order expired "+fmtClock(orderEndAt(bed))+", not renewed; doctor to reassess and renew, or end restraint.";
+return "Order valid until "+fmtClock(orderEndAt(bed))+" ("+fmtHMS(orderRemainSec(bed))+" left).";
 }
 function bedAlertKind(bed){
 if(bed.status==="expired")return "expired";
@@ -1674,6 +1729,7 @@ function rassLabel(v){return v===0?"0":"+"+v}
 function bedLabel(bed){return bed.name?bed.id+" "+bed.name:bed.id}
 function partsText(ids,dict){return ids.map(function(id){return dict[id]||id}).join("、")}
 function partsTextEn(ids){return ids.map(function(id){return EMR.partsEn[id]||id}).join(", ")}
+function capFirst(txt){txt=String(txt||"");return txt.charAt(0).toUpperCase()+txt.slice(1)}
 function sameParts(a,b){return a.length===b.length&&a.every(function(id){return b.indexOf(id)>=0})}
 function oppositeParts(ids){var out=[],seen={};ids.forEach(function(id){var n=OPPOSITE[id]||id;if(!seen[n]){seen[n]=1;out.push(n)}});return out}
 function remainingSec(bed){
@@ -1685,6 +1741,43 @@ function makeNote(tagZh,tagEn,zh,en,red,ts,operator){
 return{ts:ts||Date.now(),tagZh:tagZh,tagEn:tagEn,zh:zh,en:en,red:!!red,
 operator:operator!==undefined?operator:(nurse?{id:nurse.id,name:nurse.name||""}:null)};
 }
+function noteIsEn(){return noteLang==="en"}
+/* Notes saved before the concise format may still carry system wording
+   such as 已勾選確認 / ticked-confirmed. Clean that wording at display,
+   copy and export time; the recorded facts are unchanged. */
+function cleanNoteText(txt,en){
+var out=String(txt||"");
+if(en){
+out=out.replace(/Both removal criteria ticked\/confirmed; removal criteria met\. Restraint ended directly; do not re-tie \(notify doctor to stop the order\)\./g,"Removal criteria met; do not re-tie. Notify doctor to stop the order.");
+out=out.replace(/NOT ticked\/confirmed: ([^;.]+)/g,"$1 not confirmed");
+out=out.replace(/ticked\/confirmed: /g,"");
+out=out.replace(/\[Stop order /g,"Order ");
+out=out.replace(/\[Order /g,"Order ");
+out=out.replace(/10–15 minute release observation: /g,"Release observed 10–15 min: ");
+out=out.replace(/5P peripheral circulation pink and warm \(1–2 fingers fit\)/g,"5P pink and warm, 1–2 fingers under strap");
+out=out.replace(/pressed skin intact without redness, swelling, break, blister or pressure injury/g,"pressed skin intact");
+out=out.replace(/\[([^\]]+)\] restraint/g,"$1 restraint");
+out=out.replace(/Order ([^\]]+)\] /g,"Order $1. ");
+out=out.replace(/\. ([a-z])/g,function(m,c){return ". "+c.toUpperCase()});
+}else{
+out=out.replace(/兩項撤除條件皆已勾選確認，符合撤除時機，已直接終止約束，不需再重新綁回（請通知醫師開立停止醫囑）。/g,"符合撤除條件，不再綁回；通知醫師停醫囑。");
+out=out.replace(/未勾選確認「([^」]+)」/g,"$1未確認");
+out=out.replace(/已勾選確認「([^」]+)」/g,"$1");
+out=out.replace(/\[醫囑停止 /g,"醫囑 ");
+out=out.replace(/\[醫囑 /g,"醫囑 ");
+out=out.replace(/終止「([^」]+)」約束/g,"終止$1約束");
+out=out.replace(/醫囑 ([^\]]+)\] /g,"醫囑 $1。");
+out=out.replace(/鬆綁 10–15 分鐘觀察：/g,"鬆綁觀察10–15分：");
+out=out.replace(/5P 末梢循環紅潤溫暖（可伸入 1–2 指幅）/g,"5P末梢紅潤溫暖，束帶可入1–2指");
+out=out.replace(/受壓皮膚完整無紅斑、水腫、破皮、水泡或壓傷/g,"受壓皮膚完整");
+}
+return out;
+}
+function noteText(n){return cleanNoteText(noteIsEn()?n.en:n.zh,noteIsEn())}
+function noteTag(n){return noteIsEn()?n.tagEn:n.tagZh}
+/* Record meta (operator / demo tag) follows the record language,
+   not the UI language, so a translated record reads fully in English. */
+function recordMetaL(){return noteIsEn()?I18N.en:I18N["zh-Hant"]}
 function operatorText(n,L){
 if(n&&n.operator==="system")return L.systemOperator;
 if(n&&n.operator&&(n.operator.id||n.operator.name))return (n.operator.name?n.operator.name+" ":"")+"("+n.operator.id+")";
@@ -1702,19 +1795,19 @@ preAlertTriggered:false,expiredTriggered:false,orderStartAt:null,orderWarnTrigge
 var b={};
 b["01A"]=bed("01A","陳大明",0,"ORD-20261209-01",0,["right-wrist"],"running",4920,2,[0,1],[
 {ts:now-38*60000,tagZh:"啟動 2 小時倒數",tagEn:"2-hour countdown started",red:true,
-zh:"[醫囑 ORD-20261209-01] RASS +2 分（CAM-ICU 陽性），口頭知情同意已向長子說明並留存雙人見證（24h內補簽紙本）。啟動「右手腕」保護性約束 2 小時，設定到期前 10 分鐘鬆綁預警。",
-en:"[Order ORD-20261209-01] RASS +2 (CAM-ICU positive). Verbal informed consent explained to eldest son with two witnesses (paper signature within 24h). Protective restraint [right wrist] started for 2 hours; 10-minute pre-release warning set."}]);
+zh:"醫囑 ORD-20261209-01。RASS +2，CAM-ICU（+）。家屬口頭同意，24h內補簽。右手腕保護性約束2h，期滿前10分預警。",
+en:"Order ORD-20261209-01. RASS +2, CAM-ICU (+). Family verbal consent; signature within 24h. Right wrist restraint, 2h; warning 10 min before due."}]);
 b["01A"].orderStartAt=now-3*3600*1000; /* demo: order issued 3h ago, 21h of validity left */
 b["05B"]=bed("05B","李美華",1,"ORD-20261209-05",2,["left-wrist"],"paused",2100,1,[0,1],[
 {ts:now-25*60000,tagZh:"暫停鬆綁觀察中",tagEn:"Paused for release observation",red:false,
-zh:"[醫囑 ORD-20261209-05] 暫停「左手腕」約束計時，檢視受壓皮膚完整無發紅，協助關節活動與導尿管 U 型減壓固定，觀察病人情緒平穩度。",
-en:"[Order ORD-20261209-05] [Left wrist] restraint timer paused. Pressed skin intact without redness; joint movement assisted and urinary catheter secured with U-shaped slack; calmness observed."}]);
+zh:"醫囑 ORD-20261209-05。左手腕計時暫停觀察：受壓皮膚完整，協助關節活動，導尿管U型減壓固定，情緒平穩。",
+en:"Order ORD-20261209-05. Left wrist timer paused: pressed skin intact, joint movement assisted, catheter U-slack secured, calm."}]);
 b["05B"].orderStartAt=now-(23*3600+10*60)*1000; /* demo: order expires in ~50 min, inside the 1-hour reminder window */
 b["05B"].orderWarnTriggered=true; /* demo only: show the warning state without a toast burst on first load */
 b["08C"]=bed("08C","林志豪",2,"ORD-20261209-08",1,["torso"],"running",580,4,[1,2],[
 {ts:now-110*60000,tagZh:"啟動 2 小時倒數",tagEn:"2-hour countdown started",red:true,
-zh:"[醫囑 ORD-20261209-08] RASS +4 具攻擊與自拔 CVC 風險，緊急啟動「軀幹背心」約束 2 小時並已致電配偶說明，設定到期前 10 分鐘預警。",
-en:"[Order ORD-20261209-08] RASS +4 with combative behaviour and CVC self-removal risk. Emergency [torso vest] restraint started for 2 hours; spouse phoned; 10-minute pre-release warning set."}]);
+zh:"醫囑 ORD-20261209-08。RASS +4，有攻擊及自拔CVC風險。緊急軀幹背心約束2h，已電告家屬，期滿前10分預警。",
+en:"Order ORD-20261209-08. RASS +4, combative, CVC self-removal risk. Emergency torso vest restraint, 2h; family phoned; warning 10 min before due."}]);
 b["08C"].orderStartAt=now-3600*1000; /* demo: order issued 1h ago, 23h of validity left */
 return b;
 }
@@ -1747,8 +1840,8 @@ bed.preAlertTriggered=false;bed.expiredTriggered=false;bed.simulated=false;bed.s
 bed.orderStartAt=null;bed.orderWarnTriggered=false;bed.orderExpiredTriggered=false;
 if(!wasSimulated){
 bed.notes.push(makeNote("舊暫停狀態自動清除","Stale paused state auto-cleared",
-"[醫囑 "+bed.orderNo+"]「"+(parts.length?partsText(parts,EMR.partsZh):"未記錄部位")+"」約束計時自 "+since+" 起暫停已超過 24 小時，系統已自動清除舊暫停狀態，該床回到初始狀態。此為系統清除舊狀態，非臨床鬆綁評估或終止約束紀錄，請依病人現況重新評估。",
-"[Order "+bed.orderNo+"] ["+(parts.length?partsTextEn(parts):"site not recorded")+"] restraint timer had been paused since "+since+" for over 24 hours; the system auto-cleared the stale paused state and reset this bed to its initial state. This is a system cleanup of old state, not a clinical release assessment or restraint-termination record — please reassess the patient.",false,null,"system"));
+"醫囑 "+bed.orderNo+"。"+(parts.length?partsText(parts,EMR.partsZh):"部位未記錄")+"計時暫停逾24h（自 "+since+"），系統清除舊狀態，床位回復初始；非臨床評估／終止紀錄，待重新評估。",
+"Order "+bed.orderNo+". "+(parts.length?capFirst(partsTextEn(parts)):"Site not recorded")+" timer paused over 24h (since "+since+"); stale state auto-cleared, bed reset. Not a clinical assessment/termination record; reassess.",false,null,"system"));
 }
 return true;
 }
@@ -1900,7 +1993,7 @@ var list=exportBeds(),count=0,demo=false;
 list.forEach(function(b){count+=exportNotes(b).length;if(!b.custom)demo=true});
 var scopeTxt=exportScope==="all"?L.exportScopeAll:(L.exportScopeBed+" "+bedLabel(activeBed()));
 var opTxt=nurse?nurseDisplay()+" ("+nurse.id+")":L.guestOperator;
-document.getElementById("export-hint").textContent=L.exportHint(scopeTxt,count,opTxt,demo);
+document.getElementById("export-hint").textContent=L.exportHint(scopeTxt,count,opTxt,demo)+"｜"+L.noteLangLine(noteIsEn());
 var ol=document.getElementById("operator-line");
 ol.textContent=L.operatorLabel+"："+(nurse?opTxt:L.operatorGuest);
 ol.classList.toggle("guest",!nurse);
@@ -1931,7 +2024,10 @@ rb.classList.toggle("reset-armed",resetArmed);
 document.getElementById("btn-start").textContent=L.start;
 document.getElementById("banner-eval-btn").textContent=L.evalNow;
 document.getElementById("btn-generate").textContent=L.generate;
-document.getElementById("btn-copy").textContent=L.copy;
+document.getElementById("btn-copy").textContent=noteIsEn()?L.copyEn:L.copyZh;
+var nlb=document.getElementById("btn-note-lang");
+nlb.textContent=noteIsEn()?L.noteShowZh:L.noteTranslate;
+nlb.setAttribute("aria-pressed",String(noteIsEn()));
 document.getElementById("fivep-warn").textContent=L.fivePWarn;
 document.getElementById("skin-error").textContent=L.skinError;
 document.getElementById("removal-advice").textContent=L.removalAdvice;
@@ -2216,9 +2312,10 @@ save();renderEmr();
 });
 });
 var notes=bed.notes.filter(function(n){return !isSimNote(n)}).slice().reverse();
+var ML=recordMetaL();
 document.getElementById("emr-timeline").innerHTML=notes.map(function(n){
-return '<article class="note'+(n.red?" red-note":"")+'"><div class="note-meta"><span class="note-time">'+esc(fmtClock(n.ts))+'</span><span class="note-tag">'+esc(n.tagZh)+" / "+esc(n.tagEn)+'</span><span class="note-operator">'+esc(L.recordOperator(operatorText(n,L)))+'</span><span class="note-bed">'+esc(bedLabel(bed)+'｜'+(bed.custom?L.customTag:L.demoTag))+'</span></div>'
-+'<p><span class="lang-tag zh">中文</span>'+esc(n.zh)+'</p><p class="en"><span class="lang-tag en">EN</span>'+esc(n.en)+"</p></article>";
+return '<article class="note'+(n.red?" red-note":"")+'"><div class="note-meta"><span class="note-time">'+esc(fmtClock(n.ts))+'</span><span class="note-tag">'+esc(noteTag(n))+'</span><span class="note-operator">'+esc(ML.recordOperator(operatorText(n,ML)))+'</span><span class="note-bed">'+esc(bedLabel(bed)+(noteIsEn()?" | ":"｜")+(bed.custom?ML.customTag:ML.demoTag))+'</span></div>'
++'<p'+(noteIsEn()?' class="en"':"")+">"+esc(noteText(n))+"</p></article>";
 }).join("");
 renderExportPanel();
 }
@@ -2340,8 +2437,8 @@ var hadOrder=!!bed.orderStartAt;
 bed.status="released";bed.parts=[];bed.endAt=null;bed.pausedRemaining=0;bed.pausedAt=null;bed.pausedAlertLevel=0;bed.simulated=false;bed.simBackup=null;bed.preAlertTriggered=false;bed.expiredTriggered=false;
 bed.orderStartAt=null;bed.orderWarnTriggered=false;bed.orderExpiredTriggered=false;
 bed.notes.push(makeNote("採用免約束替代措施","Restraint-free alternative adopted",
-"[醫囑 "+bed.orderNo+"] 已採用免約束替代措施「"+EMR.altZh[i]+"」，知情同意："+EMR.consentZh[bed.consentIdx]+"。結束目前約束計時"+(hadOrder?"與 24 小時醫囑效期倒數（請通知醫師開立停止醫囑）":"")+"；躁動與管路安全待持續觀察評估，尚未確認緩解。",
-"[Order "+bed.orderNo+"] Restraint-free alternative adopted: \""+EMR.altEn[i]+"\". Informed consent: "+EMR.consentEn[bed.consentIdx]+". Current restraint timer ended"+(hadOrder?" together with the 24-hour order-validity countdown (notify the doctor to stop the order)":"")+"; agitation and tube safety to be observed and reassessed — easing not yet confirmed.",false));
+"醫囑 "+bed.orderNo+"。改採免約束措施："+EMR.altZh[i]+"。"+EMR.consentZh[bed.consentIdx]+"。約束計時結束"+(hadOrder?"，通知醫師停醫囑":"")+"；躁動及管路安全續觀察，緩解未確認。",
+"Order "+bed.orderNo+". Restraint-free alternative: "+EMR.altEn[i]+". "+EMR.consentEn[bed.consentIdx]+". Restraint timer ended"+(hadOrder?"; notify doctor to stop the order":"")+"; agitation and tube safety to be observed, easing not confirmed.",false));
 save();playChime("soft");renderAll();
 showToast(L.toastAdoptedT,L.toastAdoptedM(bedLabel(bed)),false);
 }
@@ -2361,8 +2458,8 @@ bed.preAlertTriggered=false;bed.expiredTriggered=false;bed.pausedAt=null;bed.pau
 var camZh=bed.cam.map(function(i){return EMR.camZh[i]}).join("；");
 var camEn=bed.cam.map(function(i){return EMR.camEn[i]}).join("; ");
 bed.notes.push(makeNote("啟動 2 小時倒數","2-hour countdown started",
-"[醫囑 "+bed.orderNo+"] RASS "+rassLabel(bed.rass)+" 分"+(camZh?"；"+camZh:"")+"，知情同意："+EMR.consentZh[bed.consentIdx]+"。啟動「"+partsText(bed.parts,EMR.partsZh)+"」保護性約束 2 小時（"+fmtClock(now)+"–"+fmtClock(bed.endAt)+"），將於 "+fmtClock(bed.endAt-TEN_MINS*1000)+" 觸發鬆綁前 10 分鐘預警。"+orderNoteZh(bed),
-"[Order "+bed.orderNo+"] RASS "+rassLabel(bed.rass)+(camEn?"; "+camEn:"")+". Informed consent: "+EMR.consentEn[bed.consentIdx]+". Protective restraint ["+partsTextEn(bed.parts)+"] started for 2 hours ("+fmtClock(now)+"–"+fmtClock(bed.endAt)+"); 10-minute pre-release warning at "+fmtClock(bed.endAt-TEN_MINS*1000)+". "+orderNoteEn(bed),true));
+"醫囑 "+bed.orderNo+"。RASS "+rassLabel(bed.rass)+(camZh?"，"+camZh:"")+"。"+EMR.consentZh[bed.consentIdx]+"。"+partsText(bed.parts,EMR.partsZh)+"保護性約束2h（"+fmtClock(now)+"–"+fmtClock(bed.endAt)+"），"+fmtClock(bed.endAt-TEN_MINS*1000)+"預警。"+orderNoteZh(bed),
+"Order "+bed.orderNo+". RASS "+rassLabel(bed.rass)+(camEn?", "+camEn:"")+". "+EMR.consentEn[bed.consentIdx]+". "+partsTextEn(bed.parts)+" restraint, 2h ("+fmtClock(now)+"–"+fmtClock(bed.endAt)+"); warning "+fmtClock(bed.endAt-TEN_MINS*1000)+". "+orderNoteEn(bed),true));
 save();playChime("alert");renderAll();
 showToast(L.toastStartedT(bedLabel(bed),bed.parts.map(function(id){return L.parts[id]}).join("、")),L.toastStartedM(fmtClock(bed.endAt-TEN_MINS*1000)),true);
 }
@@ -2386,8 +2483,8 @@ return L.confirmRenewOrder(bedLabel(bed),stateTxt);
 var L=t(),now=Date.now(),prevEnd=orderEndAt(bed),wasExpired=orderState(bed)==="expired";
 bed.orderStartAt=now;bed.orderWarnTriggered=false;bed.orderExpiredTriggered=false;
 bed.notes.push(makeNote("醫師重新評估・續開醫囑","Doctor reassessed · order renewed",
-"[醫囑 "+bed.orderNo+"] 醫師已重新親自評估病人並續開約束醫囑（前一醫囑效期至 "+fmtClock(prevEnd)+(wasExpired?"，續開時已逾期":"")+"）。新醫囑效期 24 小時："+fmtClock(now)+" 開立，"+fmtClock(orderEndAt(bed))+" 到期；到期前 1 小時將自動提醒續開。約束部位維持「"+(bed.parts.length?partsText(bed.parts,EMR.partsZh):"未記錄")+"」，2 小時鬆綁倒數不受影響。",
-"[Order "+bed.orderNo+"] The doctor reassessed the patient in person and renewed the restraint order (previous validity until "+fmtClock(prevEnd)+(wasExpired?"; already expired at renewal":"")+"). New 24-hour validity: issued "+fmtClock(now)+", expires "+fmtClock(orderEndAt(bed))+"; a renewal reminder will sound 1 hour before expiry. Restraint site unchanged ["+(bed.parts.length?partsTextEn(bed.parts):"not recorded")+"]; the 2-hour release countdown is unaffected.",false));
+"醫囑 "+bed.orderNo+"。醫師已重新評估並續開（前效期至 "+fmtClock(prevEnd)+(wasExpired?"，續開時已逾期":"")+"）。新效期24h："+fmtClock(now)+"開立，"+fmtClock(orderEndAt(bed))+"到期。部位維持"+(bed.parts.length?partsText(bed.parts,EMR.partsZh):"未記錄")+"，2h倒數不變。",
+"Order "+bed.orderNo+". Doctor reassessed and renewed (previous validity until "+fmtClock(prevEnd)+(wasExpired?"; expired at renewal":"")+"). New 24h validity: issued "+fmtClock(now)+", expires "+fmtClock(orderEndAt(bed))+". Site unchanged: "+(bed.parts.length?partsTextEn(bed.parts):"not recorded")+"; 2h countdown unchanged.",false));
 save();playChime("soft");renderAll();
 showToast(L.toastRenewedT,L.toastRenewedM(fmtClock(orderEndAt(bed))),false);
 },{title:function(){return t().confirmRenewTitle},ok:function(){return t().confirmRenewOk}});
@@ -2398,8 +2495,8 @@ if(bed.status==="released"||bed.status==="expired")return;
 if(bed.status==="running"){
 bed.pausedRemaining=remainingSec(bed);bed.status="paused";bed.pausedAt=Date.now();bed.pausedAlertLevel=0;
 bed.notes.push(makeNote("暫停鬆綁觀察","Paused for release observation",
-"[醫囑 "+bed.orderNo+"] 於 "+fmtClock(Date.now())+" 暫停「"+partsText(bed.parts,EMR.partsZh)+"」約束計時，鬆綁進行肢體活動與末梢 5P 檢視。",
-"[Order "+bed.orderNo+"] ["+partsTextEn(bed.parts)+"] restraint timer paused at "+fmtClock(Date.now())+" for release, limb movement and 5P peripheral check.",false));
+"醫囑 "+bed.orderNo+"。"+fmtClock(Date.now())+"暫停"+partsText(bed.parts,EMR.partsZh)+"計時，鬆綁活動肢體並檢視5P。",
+"Order "+bed.orderNo+". "+fmtClock(Date.now())+" "+partsTextEn(bed.parts)+" timer paused; released for limb movement and 5P check.",false));
 save();renderAll();showToast(L.toastPausedT,L.toastPausedM,false);
 }else if(bed.status==="paused"){
 if(!bed.selectedParts.length){showToast(L.toastNeedPartT,L.needPartResumeM,true);updateTimerDisplay();return}
@@ -2411,14 +2508,14 @@ bed.parts=newParts;bed.status="running";bed.endAt=Date.now()+remain*1000;bed.pau
 bed.preAlertTriggered=false;bed.expiredTriggered=false;
 if(changed){
 bed.notes.push(makeNote("換部位・繼續剩餘時間","Site changed · continue remaining time",
-"[醫囑 "+bed.orderNo+"] 於 "+fmtClock(Date.now())+" 結束暫停觀察，約束部位由「"+partsText(oldParts,EMR.partsZh)+"」換為「"+partsText(newParts,EMR.partsZh)+"」，繼續原本剩餘時間 "+fmtHMS(remain)+"，預計 "+fmtClock(bed.endAt)+" 到期"+(remain>TEN_MINS?"，將於 "+fmtClock(bed.endAt-TEN_MINS*1000)+" 觸發鬆綁前 10 分鐘預警":"（已在剩 10 分鐘預警區間）")+"。",
-"[Order "+bed.orderNo+"] Pause ended at "+fmtClock(Date.now())+"; restraint site changed from ["+partsTextEn(oldParts)+"] to ["+partsTextEn(newParts)+"], continuing the remaining "+fmtHMS(remain)+", due at "+fmtClock(bed.endAt)+(remain>TEN_MINS?"; 10-minute pre-release warning at "+fmtClock(bed.endAt-TEN_MINS*1000):" (already within the 10-minute warning window)")+".",true));
+"醫囑 "+bed.orderNo+"。"+fmtClock(Date.now())+"結束暫停，部位由"+partsText(oldParts,EMR.partsZh)+"改"+partsText(newParts,EMR.partsZh)+"，續剩餘 "+fmtHMS(remain)+"，"+fmtClock(bed.endAt)+"到期"+(remain>TEN_MINS?"，"+fmtClock(bed.endAt-TEN_MINS*1000)+"預警":"（已入10分預警區間）")+"。",
+"Order "+bed.orderNo+". Pause ended "+fmtClock(Date.now())+"; site "+partsTextEn(oldParts)+" to "+partsTextEn(newParts)+", remaining "+fmtHMS(remain)+" continued, due "+fmtClock(bed.endAt)+(remain>TEN_MINS?"; warning "+fmtClock(bed.endAt-TEN_MINS*1000):" (within 10-min warning window)")+".",true));
 save();renderAll();
 showToast(L.toastChangeContinueT(newParts.map(function(id){return L.parts[id]}).join("、")),L.toastContinueRemainM(fmtHMS(remain)),true);tick(true);
 }else{
 bed.notes.push(makeNote("繼續 2 小時倒數","2-hour countdown resumed",
-"[醫囑 "+bed.orderNo+"] 於 "+fmtClock(Date.now())+" 結束暫停觀察，恢復「"+partsText(bed.parts,EMR.partsZh)+"」約束倒數計時。",
-"[Order "+bed.orderNo+"] Pause ended at "+fmtClock(Date.now())+"; ["+partsTextEn(bed.parts)+"] restraint countdown resumed.",true));
+"醫囑 "+bed.orderNo+"。"+fmtClock(Date.now())+"結束暫停，續"+partsText(bed.parts,EMR.partsZh)+"倒數，剩 "+fmtHMS(remain)+"，"+fmtClock(bed.endAt)+"到期。",
+"Order "+bed.orderNo+". Pause ended "+fmtClock(Date.now())+"; "+partsTextEn(bed.parts)+" countdown resumed, "+fmtHMS(remain)+" left, due "+fmtClock(bed.endAt)+".",true));
 save();renderAll();showToast(L.toastResumedT,L.toastResumedM,true);tick(true);
 }
 }
@@ -2473,19 +2570,24 @@ doGenerateEmr();
 function doGenerateEmr(){
 var L=t(),bed=activeBed();syncOrderConsent();
 var chips=bed.quick.slice().sort();
-var zh=chips.length?chips.map(function(i){return EMR.chipZh[i]}).join("；"):"未勾選臨床項目（尚未記錄評估發現）";
-var en=chips.length?chips.map(function(i){return EMR.chipEn[i]}).join("; "):"no clinical items ticked (assessment findings not yet recorded)";
-bed.notes.push(makeNote("一鍵簡化護理紀錄","One-tap nursing note",
-"[醫囑 "+bed.orderNo+"｜"+EMR.consentZh[bed.consentIdx]+"] RASS "+rassLabel(bed.rass)+" 分，部位："+(bed.parts.length?partsText(bed.parts,EMR.partsZh):"無（已鬆綁）")+"。臨床評估："+zh+"。"+(orderNoteZh(bed)?orderNoteZh(bed):""),
-"[Order "+bed.orderNo+" | "+EMR.consentEn[bed.consentIdx]+"] RASS "+rassLabel(bed.rass)+"; site: "+(bed.parts.length?partsTextEn(bed.parts):"none (released)")+". Clinical assessment: "+en+"."+(orderNoteEn(bed)?" "+orderNoteEn(bed):""),false));
+var zh=chips.length?chips.map(function(i){return EMR.chipZh[i]}).join("；"):"未記錄臨床評估項目";
+var en=chips.length?chips.map(function(i){return EMR.chipEn[i]}).join("; "):"no clinical findings recorded";
+bed.notes.push(makeNote("護理紀錄","Nursing note",
+"醫囑 "+bed.orderNo+"。RASS "+rassLabel(bed.rass)+"，部位："+(bed.parts.length?partsText(bed.parts,EMR.partsZh):"無（已鬆綁）")+"。"+EMR.consentZh[bed.consentIdx]+"。"+zh+"。"+orderNoteZh(bed),
+"Order "+bed.orderNo+". RASS "+rassLabel(bed.rass)+"; site: "+(bed.parts.length?partsTextEn(bed.parts):"none (released)")+". "+EMR.consentEn[bed.consentIdx]+". "+en+". "+orderNoteEn(bed),false));
 save();playChime("soft");renderAll();showToast(L.toastGeneratedT,L.toastGeneratedM,false);
 }
 function copyEmr(){
-var L=t(),bed=activeBed();
-var text=(bed.custom?"["+bedLabel(bed)+"｜自訂床位 / Custom bed — 自行輸入資料，請確認床號正確 / User-entered data; verify bed number]\n":"["+bedLabel(bed)+"｜示範病患 / DEMO PATIENT — 示範紀錄，非真實病歷 / Demo notes, not a real record]\n")
-+"匯出者 / Exported by："+(nurse?nurseDisplay()+" ("+nurse.id+")":"未登錄 / Not signed in")+"｜"+fmtClock(Date.now())+"\n\n"
+/* Copy follows the record language currently shown (Chinese by
+   default; English after tapping Translate). */
+var L=t(),bed=activeBed(),en=noteIsEn(),ML=recordMetaL();
+var head=bed.custom
+?(en?"["+bedLabel(bed)+" | Custom bed — user-entered data; verify bed number]\n":"["+bedLabel(bed)+"｜自訂床位 — 自行輸入資料，請確認床號正確]\n")
+:(en?"["+bedLabel(bed)+" | DEMO PATIENT — demo notes, not a real record]\n":"["+bedLabel(bed)+"｜示範病患 — 示範紀錄，非真實病歷]\n");
+var text=head
++(en?"Exported by: ":"匯出者：")+(nurse?nurseDisplay()+" ("+nurse.id+")":ML.guestOperator)+(en?" | ":"｜")+fmtClock(Date.now())+"\n\n"
 +bed.notes.filter(function(n){return !isSimNote(n)}).map(function(n){
-return "["+fmtClock(n.ts)+" "+n.tagZh+" / "+n.tagEn+"] 操作者/Operator："+operatorText(n,I18N["zh-Hant"])+"\n中文："+n.zh+"\nEN: "+n.en;
+return "["+fmtClock(n.ts)+" "+noteTag(n)+"] "+(en?"Operator: ":"操作者：")+operatorText(n,ML)+"\n"+noteText(n);
 }).join("\n\n");
 function done(){showToast(L.toastCopiedT,L.toastCopiedM(bedLabel(bed)),false)}
 function fallback(){
@@ -2622,15 +2724,15 @@ if(block){
 updateModalDecisionState();
 showToast(block.five?L.fivePBlock:L.skinBlock,"",true);return;
 }
-var skinZh=skinOk?"受壓皮膚完整無紅斑、水腫、破皮、水泡或壓傷":"受壓皮膚發現："+abn.map(function(i){return EMR.skinZh[i]}).join("、");
-var skinEn=skinOk?"pressed skin intact without redness, swelling, break, blister or pressure injury":"pressed skin finding: "+abn.map(function(i){return EMR.skinEn[i]}).join(", ");
-var fiveZh=fivePOk?"5P 末梢循環紅潤溫暖（可伸入 1–2 指幅）":"5P 末梢循環異常，需立即通知護理師/醫師確認";
-var fiveEn=fivePOk?"5P peripheral circulation pink and warm (1–2 fingers fit)":"abnormal 5P peripheral circulation; nurse/doctor must be notified at once";
+var skinZh=skinOk?"受壓皮膚完整":"受壓皮膚："+abn.map(function(i){return EMR.skinZh[i]}).join("、");
+var skinEn=skinOk?"pressed skin intact":"pressed skin: "+abn.map(function(i){return EMR.skinEn[i]}).join(", ");
+var fiveZh=fivePOk?"5P末梢紅潤溫暖，束帶可入1–2指":"5P異常，待立即通知護理師／醫師";
+var fiveEn=fivePOk?"5P pink and warm, 1–2 fingers under strap":"abnormal 5P; notify nurse/doctor now";
 var oldParts=bed.parts.slice();
 var newParts=modalParts.slice();
 var changed=oldParts.length>0&&!sameParts(oldParts,newParts);
-var oldZh=oldParts.length?partsText(oldParts,EMR.partsZh):"無（已鬆綁）";
-var oldEn=oldParts.length?partsTextEn(oldParts):"none (released)";
+var oldZh=oldParts.length?partsText(oldParts,EMR.partsZh):"無";
+var oldEn=oldParts.length?partsTextEn(oldParts):"none";
 var now=Date.now(),end=now+TWO_HOURS*1000;
 if(decision==="remaining"){
 var remain=remainingSec(bed);
@@ -2646,16 +2748,16 @@ if(wasPaused)bed.endAt=now+remain*1000;
 bed.pausedAt=null;bed.pausedAlertLevel=0;
 bed.preAlertTriggered=false;bed.expiredTriggered=false;
 var due=bed.endAt;
-var preZh=remain>TEN_MINS?"，將於 "+fmtClock(due-TEN_MINS*1000)+" 觸發鬆綁前 10 分鐘預警":"（已在剩 10 分鐘預警區間）";
-var preEn=remain>TEN_MINS?"; 10-minute pre-release warning at "+fmtClock(due-TEN_MINS*1000):" (already within the 10-minute warning window)";
+var preZh=remain>TEN_MINS?"，"+fmtClock(due-TEN_MINS*1000)+"預警":"（已入10分預警區間）";
+var preEn=remain>TEN_MINS?"; warning "+fmtClock(due-TEN_MINS*1000):" (within 10-min warning window)";
 if(changed){
 bed.notes.push(makeNote("換部位・繼續剩餘時間","Site changed · continue remaining time",
-"[醫囑 "+bed.orderNo+"] 鬆綁檢視："+fiveZh+"；"+skinZh+"。約束部位由「"+oldZh+"」換為「"+partsText(newParts,EMR.partsZh)+"」，繼續原本剩餘時間 "+fmtHMS(remain)+"，預計 "+fmtClock(due)+" 到期"+preZh+"。"+orderNoteZh(bed),
-"[Order "+bed.orderNo+"] Release check: "+fiveEn+"; "+skinEn+". Restraint site changed from ["+oldEn+"] to ["+partsTextEn(newParts)+"], continuing the remaining "+fmtHMS(remain)+", due at "+fmtClock(due)+preEn+". "+orderNoteEn(bed),true));
+"醫囑 "+bed.orderNo+"。鬆綁檢視："+fiveZh+"；"+skinZh+"。部位由"+oldZh+"改"+partsText(newParts,EMR.partsZh)+"，續剩餘 "+fmtHMS(remain)+"，"+fmtClock(due)+"到期"+preZh+"。"+orderNoteZh(bed),
+"Order "+bed.orderNo+". Release check: "+fiveEn+"; "+skinEn+". Site "+oldEn+" to "+partsTextEn(newParts)+", remaining "+fmtHMS(remain)+" continued, due "+fmtClock(due)+preEn+". "+orderNoteEn(bed),true));
 }else{
-bed.notes.push(makeNote("完成鬆綁評估・繼續剩餘時間","Release assessed · continue remaining time",
-"[醫囑 "+bed.orderNo+"] 鬆綁檢視："+fiveZh+"；"+skinZh+"。部位維持「"+partsText(newParts,EMR.partsZh)+"」，繼續原本剩餘時間 "+fmtHMS(remain)+"，預計 "+fmtClock(due)+" 到期"+preZh+"。"+orderNoteZh(bed),
-"[Order "+bed.orderNo+"] Release check: "+fiveEn+"; "+skinEn+". Site unchanged ["+partsTextEn(newParts)+"], continuing the remaining "+fmtHMS(remain)+", due at "+fmtClock(due)+preEn+". "+orderNoteEn(bed),false));
+bed.notes.push(makeNote("鬆綁評估・續剩餘時間","Release assessed · continue remaining",
+"醫囑 "+bed.orderNo+"。鬆綁檢視："+fiveZh+"；"+skinZh+"。部位維持"+partsText(newParts,EMR.partsZh)+"，續剩餘 "+fmtHMS(remain)+"，"+fmtClock(due)+"到期"+preZh+"。"+orderNoteZh(bed),
+"Order "+bed.orderNo+". Release check: "+fiveEn+"; "+skinEn+". Site unchanged: "+partsTextEn(newParts)+", remaining "+fmtHMS(remain)+" continued, due "+fmtClock(due)+preEn+". "+orderNoteEn(bed),false));
 }
 closeModal();save();renderAll();
 if(changed)showToast(L.toastChangeContinueT(newParts.map(function(id){return L.parts[id]}).join("、")),L.toastContinueRemainM(fmtHMS(remain)),true);
@@ -2667,16 +2769,16 @@ bed.parts=newParts;bed.selectedParts=newParts.slice();bed.status="running";bed.s
 bed.preAlertTriggered=false;bed.expiredTriggered=false;bed.pausedAt=null;bed.pausedAlertLevel=0;bed.totalPausedSec=0;bed.simulated=false;bed.simBackup=null;
 if(changed){
 bed.notes.push(makeNote("換部位・重計 2 小時","Site changed · restart 2 hours",
-"[醫囑 "+bed.orderNo+"] 終止「"+oldZh+"」約束（"+fiveZh+"；"+skinZh+"），換為「"+partsText(newParts,EMR.partsZh)+"」並重計 2 小時（"+fmtClock(now)+"–"+fmtClock(end)+"），將於 "+fmtClock(end-TEN_MINS*1000)+" 觸發鬆綁前 10 分鐘預警。"+orderNoteZh(bed),
-"[Order "+bed.orderNo+"] ["+oldEn+"] restraint ended ("+fiveEn+"; "+skinEn+"); changed to ["+partsTextEn(newParts)+"] and restarted for 2 hours ("+fmtClock(now)+"–"+fmtClock(end)+"); 10-minute pre-release warning at "+fmtClock(end-TEN_MINS*1000)+". "+orderNoteEn(bed),true));
+"醫囑 "+bed.orderNo+"。鬆綁檢視："+fiveZh+"；"+skinZh+"。終止"+oldZh+"，改"+partsText(newParts,EMR.partsZh)+"約束2h（"+fmtClock(now)+"–"+fmtClock(end)+"），"+fmtClock(end-TEN_MINS*1000)+"預警。"+orderNoteZh(bed),
+"Order "+bed.orderNo+". Release check: "+fiveEn+"; "+skinEn+". "+oldEn+" ended; "+partsTextEn(newParts)+" restraint restarted, 2h ("+fmtClock(now)+"–"+fmtClock(end)+"); warning "+fmtClock(end-TEN_MINS*1000)+". "+orderNoteEn(bed),true));
 }else if(!oldParts.length){
-bed.notes.push(makeNote("完成鬆綁評估・重計 2 小時","Release assessed · restart 2 hours",
-"[醫囑 "+bed.orderNo+"] 鬆綁檢視："+fiveZh+"；"+skinZh+"。啟動「"+partsText(newParts,EMR.partsZh)+"」約束並重計 2 小時（"+fmtClock(now)+"–"+fmtClock(end)+"），將於 "+fmtClock(end-TEN_MINS*1000)+" 觸發鬆綁前 10 分鐘預警。"+orderNoteZh(bed),
-"[Order "+bed.orderNo+"] Release check: "+fiveEn+"; "+skinEn+". ["+partsTextEn(newParts)+"] restraint started and restarted for 2 hours ("+fmtClock(now)+"–"+fmtClock(end)+"); 10-minute pre-release warning at "+fmtClock(end-TEN_MINS*1000)+". "+orderNoteEn(bed),true));
+bed.notes.push(makeNote("鬆綁評估・重計2h","Release assessed · restart 2h",
+"醫囑 "+bed.orderNo+"。鬆綁檢視："+fiveZh+"；"+skinZh+"。啟動"+partsText(newParts,EMR.partsZh)+"約束2h（"+fmtClock(now)+"–"+fmtClock(end)+"），"+fmtClock(end-TEN_MINS*1000)+"預警。"+orderNoteZh(bed),
+"Order "+bed.orderNo+". Release check: "+fiveEn+"; "+skinEn+". "+partsTextEn(newParts)+" restraint started, 2h ("+fmtClock(now)+"–"+fmtClock(end)+"); warning "+fmtClock(end-TEN_MINS*1000)+". "+orderNoteEn(bed),true));
 }else{
-bed.notes.push(makeNote("完成鬆綁評估・續計 2 小時","Release assessed · continue 2 hours",
-"[醫囑 "+bed.orderNo+"] 鬆綁檢視："+fiveZh+"；"+skinZh+"。因仍有自拔管路風險，續行「"+partsText(newParts,EMR.partsZh)+"」約束 2 小時（"+fmtClock(now)+"–"+fmtClock(end)+"），將於 "+fmtClock(end-TEN_MINS*1000)+" 觸發鬆綁前 10 分鐘預警。"+orderNoteZh(bed),
-"[Order "+bed.orderNo+"] Release check: "+fiveEn+"; "+skinEn+". Tube self-removal risk remains; ["+partsTextEn(newParts)+"] restraint continued for 2 hours ("+fmtClock(now)+"–"+fmtClock(end)+"); 10-minute pre-release warning at "+fmtClock(end-TEN_MINS*1000)+". "+orderNoteEn(bed),false));
+bed.notes.push(makeNote("鬆綁評估・續計2h","Release assessed · continue 2h",
+"醫囑 "+bed.orderNo+"。鬆綁檢視："+fiveZh+"；"+skinZh+"。續行"+partsText(newParts,EMR.partsZh)+"約束2h（"+fmtClock(now)+"–"+fmtClock(end)+"），"+fmtClock(end-TEN_MINS*1000)+"預警。"+orderNoteZh(bed),
+"Order "+bed.orderNo+". Release check: "+fiveEn+"; "+skinEn+". "+partsTextEn(newParts)+" restraint continued, 2h ("+fmtClock(now)+"–"+fmtClock(end)+"); warning "+fmtClock(end-TEN_MINS*1000)+". "+orderNoteEn(bed),false));
 }
 closeModal();save();playChime("alert");renderAll();
 if(changed)showToast(L.toastRotateT(newParts.map(function(id){return L.parts[id]}).join("、")),L.toastRotateM,true);
@@ -2687,22 +2789,22 @@ var noRiskOk=document.getElementById("eval-norisk").checked;
 var stopParts=oldParts.length?oldParts:bed.selectedParts.slice();
 var doStop=function(reasonIdx,otherText){
 var both=orientOk&&noRiskOk;
-var orientZh=orientOk?"已勾選確認「意識與合作度良好」":"未勾選確認「意識與合作度良好」";
-var noRiskZh=noRiskOk?"已勾選確認「無自拔管路/跌倒風險」":"未勾選確認「無自拔管路/跌倒風險」";
-var orientEn=orientOk?"ticked/confirmed: awareness and cooperation good":"NOT ticked/confirmed: awareness and cooperation good";
-var noRiskEn=noRiskOk?"ticked/confirmed: no tube-pulling / fall risk":"NOT ticked/confirmed: no tube-pulling / fall risk";
+var orientZh=orientOk?"意識及合作度良好":"意識及合作度良好未確認";
+var noRiskZh=noRiskOk?"無自拔管路／跌倒風險":"無自拔管路／跌倒風險未確認";
+var orientEn=orientOk?"awareness and cooperation good":"awareness/cooperation not confirmed";
+var noRiskEn=noRiskOk?"no tube-pulling/fall risk":"no tube-pulling/fall risk not confirmed";
 var reasonZh=reasonIdx>=0?(EMR.stopZh[reasonIdx]+(reasonIdx===3&&otherText?"："+otherText:"")):"";
 var reasonEn=reasonIdx>=0?(EMR.stopEn[reasonIdx]+(reasonIdx===3&&otherText?": "+otherText:"")):"";
-var conclZh=both?"兩項撤除條件皆已勾選確認，符合撤除時機，已直接終止約束，不需再重新綁回（請通知醫師開立停止醫囑）。":"未符合撤除時機；終止理由："+reasonZh+"。已終止約束（請通知醫師開立停止醫囑），並持續觀察管路與跌倒風險。";
-var conclEn=both?"Both removal criteria ticked/confirmed; removal criteria met. Restraint ended directly; do not re-tie (notify doctor to stop the order).":"Removal criteria NOT met; reason for ending: "+reasonEn+". Restraint ended (notify doctor to stop the order); continue observing tube and fall risk.";
-var stopOrderZh=bed.orderStartAt?"24 小時醫囑效期倒數一併結束（醫囑於 "+fmtClock(bed.orderStartAt)+" 開立，原定 "+fmtClock(orderEndAt(bed))+" 到期）。":"";
-var stopOrderEn=bed.orderStartAt?" The 24-hour order-validity countdown ends with it (order issued "+fmtClock(bed.orderStartAt)+", was due to expire "+fmtClock(orderEndAt(bed))+").":"";
+var conclZh=both?"符合撤除條件，不再綁回；通知醫師停醫囑。":"未符合撤除條件，終止理由："+reasonZh+"；通知醫師停醫囑，續觀察管路及跌倒風險。";
+var conclEn=both?"Removal criteria met; do not re-tie. Notify doctor to stop the order.":"Removal criteria not met; reason: "+reasonEn+". Notify doctor to stop the order; observe tube/fall risk.";
+var stopOrderZh=bed.orderStartAt?"24h醫囑效期倒數結束（"+fmtClock(bed.orderStartAt)+"開立，原到期 "+fmtClock(orderEndAt(bed))+"）。":"";
+var stopOrderEn=bed.orderStartAt?" 24h order-validity countdown ended (issued "+fmtClock(bed.orderStartAt)+", was due "+fmtClock(orderEndAt(bed))+").":"";
 bed.status="released";bed.parts=[];bed.endAt=null;bed.pausedRemaining=0;bed.pausedAt=null;bed.pausedAlertLevel=0;bed.simulated=false;bed.simBackup=null;
 bed.orderStartAt=null;bed.orderWarnTriggered=false;bed.orderExpiredTriggered=false;
-bed.notes.push(makeNote(both?"直接終止約束・通知停醫囑":"終止約束・通知停醫囑（未符合撤除條件）",
-both?"Restraint ended · notify doctor to stop order":"Restraint ended · criteria not met, notify doctor",
-"[醫囑停止 "+bed.orderNo+"] 鬆綁 10–15 分鐘觀察："+fiveZh+"；"+skinZh+"；"+orientZh+"；"+noRiskZh+"。終止「"+partsText(stopParts,EMR.partsZh)+"」約束。"+conclZh+stopOrderZh,
-"[Stop order "+bed.orderNo+"] 10–15 minute release observation: "+fiveEn+"; "+skinEn+"; "+orientEn+"; "+noRiskEn+". ["+partsTextEn(stopParts)+"] restraint ended. "+conclEn+stopOrderEn,false));
+bed.notes.push(makeNote(both?"終止約束・通知停醫囑":"終止約束（未符合撤除條件）",
+both?"Restraint ended · notify doctor":"Restraint ended · criteria not met",
+"醫囑 "+bed.orderNo+"。鬆綁觀察10–15分："+fiveZh+"；"+skinZh+"；"+orientZh+"；"+noRiskZh+"。終止"+partsText(stopParts,EMR.partsZh)+"約束，"+conclZh+stopOrderZh,
+"Order "+bed.orderNo+". Release observed 10–15 min: "+fiveEn+"; "+skinEn+"; "+orientEn+"; "+noRiskEn+". "+capFirst(partsTextEn(stopParts))+" restraint ended. "+conclEn+stopOrderEn,false));
 closeModal();save();playChime("soft");renderAll();showToast(L.toastStopT,L.toastStopM,false);
 };
 if(orientOk&&noRiskOk){doStop(-1,"")}
@@ -2737,69 +2839,75 @@ if(bed.status==="running")return[remainingSec(bed)<=TEN_MINS?"計時中（剩 10
 return["已終止約束／未約束","Restraint ended / not restrained"];
 }
 function buildExportData(){
+/* Export follows the record language currently shown: type, note,
+   status, sites, consent and order status are exported in that one
+   language (Chinese by default; English after Translate). */
+var en=noteIsEn(),ML=recordMetaL();
 var list=exportBeds(),demo=false,count=0;
 var bedsOut=list.map(function(bed){
 var notes=exportNotes(bed);count+=notes.length;if(!bed.custom)demo=true;
 var st=bedStatusPair(bed);
+var oState=orderState(bed);
 return{bedId:bed.id,patientLabel:bed.name||"",dataType:bed.custom?"custom":"demo",
-dataTypeZh:bed.custom?"自訂床位（自行輸入）":"示範資料（非真實病歷）",
-orderNo:bed.orderNo||"",consentZh:EMR.consentZh[bed.consentIdx],consentEn:EMR.consentEn[bed.consentIdx],
-rass:bed.rass,status:bed.status,statusZh:st[0],statusEn:st[1],
-sitesZh:bed.parts.length?partsText(bed.parts,EMR.partsZh):"無（已鬆綁）",
-sitesEn:bed.parts.length?partsTextEn(bed.parts):"none (released)",
+dataTypeLabel:bed.custom?(en?"Custom bed (user-entered)":"自訂床位（自行輸入）"):(en?"Demo data (not a real record)":"示範資料（非真實病歷）"),
+orderNo:bed.orderNo||"",consent:en?EMR.consentEn[bed.consentIdx]:EMR.consentZh[bed.consentIdx],
+rass:bed.rass,status:bed.status,statusLabel:en?st[1]:st[0],
+sites:bed.parts.length?(en?partsTextEn(bed.parts):partsText(bed.parts,EMR.partsZh)):(en?"none (released)":"無（已鬆綁）"),
 startedAt:bed.startAt?new Date(bed.startAt).toISOString():null,
 dueAt:bed.endAt?new Date(bed.endAt).toISOString():null,
 orderIssuedAt:bed.orderStartAt?new Date(bed.orderStartAt).toISOString():null,
 orderExpiresAt:bed.orderStartAt?new Date(orderEndAt(bed)).toISOString():null,
-orderStatusZh:orderState(bed)==="none"?"醫囑效期未起算":orderState(bed)==="expired"?"醫囑已到期未續開（24 小時效期已滿）":orderState(bed)==="warn"?"醫囑剩不到 1 小時到期":"醫囑效期內（24 小時）",
-orderStatusEn:orderState(bed)==="none"?"Order validity not started":orderState(bed)==="expired"?"Order expired, not renewed (24-hour validity ended)":orderState(bed)==="warn"?"Order expires in under 1 hour":"Within 24-hour order validity",
+orderStatus:oState==="none"?(en?"Order validity not started":"醫囑效期未起算"):oState==="expired"?(en?"Order expired, not renewed (24h validity ended)":"醫囑已到期未續開（24h效期已滿）"):oState==="warn"?(en?"Order expires in under 1 hour":"醫囑剩不到1h到期"):(en?"Within 24h order validity":"醫囑效期內（24h）"),
 orderRemaining:bed.orderStartAt&&bed.status!=="released"?fmtHMS(Math.max(0,orderRemainSec(bed))):"",
 remaining:bed.status==="released"?"00:00:00":fmtHMS(remainingSec(bed)),
 notes:notes.map(function(n){
-var op=n.operator==="system"?{id:"SYSTEM",name:"系統提醒 / System reminder"}
+var op=n.operator==="system"?{id:"SYSTEM",name:ML.systemOperator}
 :(n.operator&&n.operator.id?{id:n.operator.id,name:n.operator.name||""}:null);
-return{time:fmtFull(n.ts),timeISO:new Date(n.ts).toISOString(),typeZh:n.tagZh,typeEn:n.tagEn,
-noteZh:n.zh,noteEn:n.en,operator:op};
+return{time:fmtFull(n.ts),timeISO:new Date(n.ts).toISOString(),type:noteTag(n),
+note:noteText(n),operator:op};
 })};
 });
 return{exportedAt:new Date().toISOString(),exportedAtLocal:fmtFull(Date.now()),
 exportedBy:nurse?{id:nurse.id,name:nurse.name||""}:null,
-scope:exportScope,demoDataIncluded:demo,recordCount:count,
-credits:"護理專題第二組 CC｜"+CREATORS,beds:bedsOut};
+scope:exportScope,recordLanguage:noteLang,demoDataIncluded:demo,recordCount:count,
+credits:en?("Nursing Project Group 2 CC | Leader 44 蔡采靜; Members 1 王書庭, 8 李家誼, 19 張馨勻, 24 陳羽真, 26 陳彣婕, 40 葉品岑"):("護理專題第二組 CC｜"+CREATORS),beds:bedsOut};
 }
 function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
 function exportCsvText(data){
-var head=["床號 BedNo","病患代稱 PatientLabel","資料類型 DataType","醫囑單號 OrderNo","醫囑開立時間 OrderIssuedAt","醫囑到期時間(24h) OrderExpiresAt","醫囑效期狀態 OrderStatus","紀錄時間 RecordTime","紀錄時間ISO RecordTimeISO","類型(中) TypeZh","類型(英) TypeEn","護理紀錄(中) NoteZh","護理紀錄(英) NoteEn","操作者員編 OperatorId","操作者姓名 OperatorName","目前狀態(中) CurrentStatusZh","目前狀態(英) CurrentStatusEn","RASS","約束部位 Sites","知情同意 Consent"];
+var en=data.recordLanguage==="en";
+var head=en?["BedNo","PatientLabel","DataType","OrderNo","OrderIssuedAt","OrderExpiresAt(24h)","OrderStatus","RecordTime","RecordTimeISO","Type","NursingNote","OperatorId","OperatorName","CurrentStatus","RASS","Sites","Consent"]
+:["床號","病患代稱","資料類型","醫囑單號","醫囑開立時間","醫囑到期時間（24h）","醫囑效期狀態","紀錄時間","紀錄時間ISO","類型","護理紀錄","操作者員編","操作者姓名","目前狀態","RASS","約束部位","知情同意"];
 var lines=[head.map(csvCell).join(",")];
 data.beds.forEach(function(b){
 b.notes.forEach(function(n){
-lines.push([b.bedId,b.patientLabel,b.dataTypeZh,b.orderNo,b.orderIssuedAt||"",b.orderExpiresAt||"",b.orderStatusZh+" / "+b.orderStatusEn,n.time,n.timeISO,n.typeZh,n.typeEn,n.noteZh,n.noteEn,
-n.operator?n.operator.id:"未登錄",n.operator?n.operator.name:"",b.statusZh,b.statusEn,rassLabel(b.rass),b.sitesZh,b.consentZh].map(csvCell).join(","));
+lines.push([b.bedId,b.patientLabel,b.dataTypeLabel,b.orderNo,b.orderIssuedAt||"",b.orderExpiresAt||"",b.orderStatus,n.time,n.timeISO,n.type,n.note,
+n.operator?n.operator.id:(en?"Not signed in":"未登錄"),n.operator?n.operator.name:"",b.statusLabel,rassLabel(b.rass),b.sites,b.consent].map(csvCell).join(","));
 });
 });
 return "\uFEFF"+lines.join("\r\n");
 }
 function exportTxtText(data){
-var out=[];
-out.push("安心鬆綁計時器｜護理紀錄匯出 / Peace-of-Mind Release Timer — Nursing Record Export");
-out.push("匯出時間 / Exported at："+data.exportedAtLocal);
-out.push("匯出者 / Exported by："+(data.exportedBy?(data.exportedBy.name?data.exportedBy.name+" ":"")+"("+data.exportedBy.id+")":"未登錄 / Not signed in"));
-out.push("範圍 / Scope："+(data.scope==="all"?"全部床位 / All beds":"本床 / This bed")+"｜共 "+data.recordCount+" 筆 / "+data.recordCount+" record(s)");
-if(data.demoDataIncluded)out.push("⚠ 含示範資料 DEMO DATA：示範病患紀錄不是真實病歷，請勿當作臨床紀錄上傳。/ Demo notes are not real medical records; do not upload as clinical records.");
-out.push("創作團隊 / Credits："+data.credits);
+var en=data.recordLanguage==="en",out=[];
+out.push(en?"Peace-of-Mind Release Timer — Nursing Record Export":"安心鬆綁計時器｜護理紀錄匯出");
+out.push((en?"Exported at: ":"匯出時間：")+data.exportedAtLocal);
+out.push((en?"Exported by: ":"匯出者：")+(data.exportedBy?(data.exportedBy.name?data.exportedBy.name+" ":"")+"("+data.exportedBy.id+")":(en?"Not signed in":"未登錄")));
+out.push((en?"Scope: ":"範圍：")+(data.scope==="all"?(en?"All beds":"全部床位"):(en?"This bed":"本床"))+(en?" | "+data.recordCount+" record(s)":"｜共 "+data.recordCount+" 筆"));
+if(data.demoDataIncluded)out.push(en?"⚠ Includes DEMO DATA: demo notes are not real medical records; do not upload as clinical records.":"⚠ 含示範資料：示範病患紀錄不是真實病歷，請勿當作臨床紀錄上傳。");
+out.push((en?"Credits: ":"創作團隊：")+data.credits);
 data.beds.forEach(function(b){
 out.push("");
 out.push("==================================================");
-out.push("床號 / Bed："+b.bedId+(b.patientLabel?"｜"+b.patientLabel:"")+"｜"+b.dataTypeZh);
-out.push("交班摘要 / Handover：狀態 "+b.statusZh+" / "+b.statusEn+"｜部位 "+b.sitesZh+" / "+b.sitesEn+"｜RASS "+rassLabel(b.rass)+"｜剩餘 "+b.remaining+(b.dueAt?"｜到期 "+fmtFull(new Date(b.dueAt).getTime()):""));
-out.push("醫囑單號 / Order："+(b.orderNo||"（未填）")+"｜知情同意 / Consent："+b.consentZh+" / "+b.consentEn);
-out.push("醫囑效期 / Order validity (24h)："+b.orderStatusZh+" / "+b.orderStatusEn+(b.orderIssuedAt?"｜開立 Issued "+fmtFull(new Date(b.orderIssuedAt).getTime())+" → 到期 Expires "+fmtFull(new Date(b.orderExpiresAt).getTime())+(b.orderRemaining?"｜剩餘 Remaining "+b.orderRemaining:""):""));
+out.push((en?"Bed: ":"床號：")+b.bedId+(b.patientLabel?(en?" | ":"｜")+b.patientLabel:"")+(en?" | ":"｜")+b.dataTypeLabel);
+out.push(en?("Handover: status "+b.statusLabel+" | sites "+b.sites+" | RASS "+rassLabel(b.rass)+" | remaining "+b.remaining+(b.dueAt?" | due "+fmtFull(new Date(b.dueAt).getTime()):""))
+:("交班摘要：狀態 "+b.statusLabel+"｜部位 "+b.sites+"｜RASS "+rassLabel(b.rass)+"｜剩餘 "+b.remaining+(b.dueAt?"｜到期 "+fmtFull(new Date(b.dueAt).getTime()):"")));
+out.push(en?("Order: "+(b.orderNo||"(blank)")+" | Consent: "+b.consent):("醫囑單號："+(b.orderNo||"（未填）")+"｜知情同意："+b.consent));
+out.push(en?("Order validity (24h): "+b.orderStatus+(b.orderIssuedAt?" | issued "+fmtFull(new Date(b.orderIssuedAt).getTime())+" → expires "+fmtFull(new Date(b.orderExpiresAt).getTime())+(b.orderRemaining?" | remaining "+b.orderRemaining:""):""))
+:("醫囑效期（24h）："+b.orderStatus+(b.orderIssuedAt?"｜開立 "+fmtFull(new Date(b.orderIssuedAt).getTime())+" → 到期 "+fmtFull(new Date(b.orderExpiresAt).getTime())+(b.orderRemaining?"｜剩餘 "+b.orderRemaining:""):"")));
 out.push("--------------------------------------------------");
-if(!b.notes.length)out.push("（此床尚無紀錄 / No records for this bed）");
+if(!b.notes.length)out.push(en?"(No records for this bed)":"（此床尚無紀錄）");
 b.notes.forEach(function(n){
-out.push("["+n.time+"｜"+n.typeZh+" / "+n.typeEn+"] 操作者/Operator："+(n.operator?((n.operator.name?n.operator.name+" ":"")+"("+n.operator.id+")"):"未登錄 / Not signed in"));
-out.push("中文："+n.noteZh);
-out.push("EN: "+n.noteEn);
+out.push("["+n.time+(en?" | ":"｜")+n.type+"] "+(en?"Operator: ":"操作者：")+(n.operator?((n.operator.name?n.operator.name+" ":"")+"("+n.operator.id+")"):(en?"Not signed in":"未登錄")));
+out.push(n.note);
 out.push("");
 });
 });
@@ -2819,7 +2927,7 @@ if(!data.recordCount){showToast(L.exportEmptyT,L.exportEmptyM,true);return}
 var d=new Date();
 var stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes());
 var scopeName=exportScope==="all"?"all-beds":activeBed().id.replace(/[^A-Za-z0-9\-_]/g,"");
-var filename=(data.demoDataIncluded?"DEMO_":"")+"restraint-records_"+scopeName+"_"+stamp+"."+format;
+var filename=(data.demoDataIncluded?"DEMO_":"")+"restraint-records_"+scopeName+"_"+data.recordLanguage+"_"+stamp+"."+format;
 if(format==="csv")downloadText(exportCsvText(data),filename,"text/csv;charset=utf-8");
 else if(format==="json")downloadText(JSON.stringify(data,null,2),filename,"application/json;charset=utf-8");
 else downloadText(exportTxtText(data),filename,"text/plain;charset=utf-8");
@@ -3068,18 +3176,18 @@ var oRemain=orderRemainSec(bed);
 if(oRemain<=0&&!bed.orderExpiredTriggered){
 bed.orderExpiredTriggered=true;bed.orderWarnTriggered=true;changed=true;
 var oLateMs=Date.now()-orderEndAt(bed);
-var oLateZh=oLateMs>5000?"（回到頁面時發現已到期；實際到期時間 "+fmtClock(orderEndAt(bed))+"）":"";
-var oLateEn=oLateMs>5000?" (Found already expired on returning to the page; actual expiry "+fmtClock(orderEndAt(bed))+".)":"";
+var oLateZh=oLateMs>5000?"（回頁面時發現）":"";
+var oLateEn=oLateMs>5000?" (found on returning to page)":"";
 bed.notes.push(makeNote("醫囑已到期・未續開警示","Order expired · renewal overdue",
-"[醫囑 "+bed.orderNo+"] 24 小時約束醫囑效期已滿："+fmtClock(bed.orderStartAt)+" 開立，"+fmtClock(orderEndAt(bed))+" 到期"+oLateZh+"，尚未續開。請立即通知醫師重新親自評估病人並續開醫囑，或終止約束；不可用長期醫囑延續。「"+(bed.parts.length?partsText(bed.parts,EMR.partsZh):"未記錄部位")+"」約束仍在進行中。",
-"[Order "+bed.orderNo+"] The 24-hour restraint order validity has ended: issued "+fmtClock(bed.orderStartAt)+", expired "+fmtClock(orderEndAt(bed))+"."+oLateEn+" It has not been renewed. Notify the doctor now to reassess the patient in person and renew the order, or end restraint; do not continue on a long-term order. ["+(bed.parts.length?partsTextEn(bed.parts):"site not recorded")+"] restraint is still in place.",true,orderEndAt(bed),"system"));
+"醫囑 "+bed.orderNo+"。24h效期已滿（"+fmtClock(bed.orderStartAt)+"開立，"+fmtClock(orderEndAt(bed))+"到期）"+oLateZh+"，未續開；"+(bed.parts.length?partsText(bed.parts,EMR.partsZh):"部位未記錄")+"約束續行中。待醫師重新評估續開或終止約束。",
+"Order "+bed.orderNo+". 24h validity ended (issued "+fmtClock(bed.orderStartAt)+", expired "+fmtClock(orderEndAt(bed))+")"+oLateEn+", not renewed; "+(bed.parts.length?partsTextEn(bed.parts):"site not recorded")+" restraint still in place. Doctor to reassess and renew, or end restraint.",true,orderEndAt(bed),"system"));
 if(id===activeBedId)activeNoteAdded=true;
 events.push({bed:bed,kind:"order-expired",title:L.toastOrderExpiredT(bedLabel(bed)),msg:L.toastOrderExpiredM});
 }else if(oRemain>0&&oRemain<=ORDER_WARN_SEC&&!bed.orderWarnTriggered){
 bed.orderWarnTriggered=true;changed=true;
 bed.notes.push(makeNote("醫囑到期前提醒","Order expiry reminder",
-"[醫囑 "+bed.orderNo+"] 24 小時約束醫囑將於 "+fmtClock(orderEndAt(bed))+" 到期（剩餘 "+fmtHMS(oRemain)+"）。請通知醫師重新親自評估病人；若仍需約束，須續開醫囑，不可以長期醫囑延續。",
-"[Order "+bed.orderNo+"] The 24-hour restraint order expires at "+fmtClock(orderEndAt(bed))+" ("+fmtHMS(oRemain)+" left). Notify the doctor to reassess the patient in person; if restraint is still needed, the order must be renewed — not continued as a long-term order.",true,null,"system"));
+"醫囑 "+bed.orderNo+"。24h效期將於 "+fmtClock(orderEndAt(bed))+" 到期（剩 "+fmtHMS(oRemain)+"），待醫師重新評估續開。",
+"Order "+bed.orderNo+". 24h validity expires "+fmtClock(orderEndAt(bed))+" ("+fmtHMS(oRemain)+" left); doctor to reassess and renew.",true,null,"system"));
 if(id===activeBedId)activeNoteAdded=true;
 events.push({bed:bed,kind:"order-warn",title:L.toastOrderWarnT(bedLabel(bed)),msg:L.toastOrderWarnM});
 }
@@ -3091,12 +3199,12 @@ bed.status="expired";changed=true;
 if(!bed.expiredTriggered){
 bed.expiredTriggered=true;bed.preAlertTriggered=true;
 var lateMs=Date.now()-bed.endAt;
-var lateZh=lateMs>5000?"（回到頁面時發現已到期；實際到期時間 "+fmtClock(bed.endAt)+"）":"";
-var lateEn=lateMs>5000?" (Found already expired on returning to the page; actual due time "+fmtClock(bed.endAt)+".)":"";
+var lateZh=lateMs>5000?"（回頁面時發現）":"";
+var lateEn=lateMs>5000?" (found on returning to page)":"";
 if(!bed.simulated){
 bed.notes.push(makeNote("已到期・需立即鬆綁評估","Time up · immediate release assessment",
-"[醫囑 "+bed.orderNo+"]「"+partsText(bed.parts,EMR.partsZh)+"」約束已滿 2 小時，於 "+fmtClock(bed.endAt)+" 到期"+lateZh+"，需立即至床邊鬆綁，檢視 5P 末梢循環、受壓皮膚並完成 10–15 分鐘撤除評估。",
-"[Order "+bed.orderNo+"] ["+partsTextEn(bed.parts)+"] restraint reached 2 hours and was due at "+fmtClock(bed.endAt)+"."+lateEn+" Go to the bedside now to release, check 5P circulation and pressed skin, and complete the 10-15 minute removal assessment.",true,bed.endAt,"system"));
+"醫囑 "+bed.orderNo+"。"+partsText(bed.parts,EMR.partsZh)+"約束滿2h，"+fmtClock(bed.endAt)+"到期"+lateZh+"，待立即鬆綁評估（5P、皮膚、撤除條件）。",
+"Order "+bed.orderNo+". "+capFirst(partsTextEn(bed.parts))+" restraint reached 2h, due "+fmtClock(bed.endAt)+lateEn+"; release assessment due now (5P, skin, removal criteria).",true,bed.endAt,"system"));
 if(id===activeBedId)activeNoteAdded=true;
 }
 events.push({bed:bed,kind:"expired",title:L.toastExpiredT(bedLabel(bed)),msg:L.toastExpiredM});
@@ -3118,8 +3226,8 @@ var dur=fmtDur(pausedSec(bed));
 if(!bed.simulated){
 if(id===activeBedId)activeNoteAdded=true;
 bed.notes.push(makeNote("暫停過久提醒","Paused-too-long reminder",
-"[醫囑 "+bed.orderNo+"]「"+partsText(bed.parts,EMR.partsZh)+"」約束已暫停 "+dur+"（自 "+fmtClock(bed.pausedAt)+" 起），請確認繼續倒數、完成鬆綁評估或終止約束，避免無限期暫停。",
-"[Order "+bed.orderNo+"] ["+partsTextEn(bed.parts)+"] restraint has been paused for "+dur+" (since "+fmtClock(bed.pausedAt)+"). Please resume the countdown, finish the release assessment, or end restraint; do not leave it paused indefinitely.",true,null,"system"));
+"醫囑 "+bed.orderNo+"。"+partsText(bed.parts,EMR.partsZh)+"計時已暫停 "+dur+"（自 "+fmtClock(bed.pausedAt)+"），待確認續計時、評估或終止。",
+"Order "+bed.orderNo+". "+capFirst(partsTextEn(bed.parts))+" timer paused "+dur+" (since "+fmtClock(bed.pausedAt)+"); resume, assess, or end.",true,null,"system"));
 }
 events.push({bed:bed,kind:"paused-long",title:L.toastPausedLongT(bedLabel(bed)),msg:L.toastPausedLongM(dur)});
 }
@@ -3218,6 +3326,10 @@ if(this.getAttribute("data-banner-action")==="renew")renewOrder();else openModal
 document.getElementById("btn-renew-order").addEventListener("click",renewOrder);
 document.getElementById("btn-generate").addEventListener("click",generateEmr);
 document.getElementById("btn-copy").addEventListener("click",copyEmr);
+document.getElementById("btn-note-lang").addEventListener("click",function(){
+noteLang=noteIsEn()?"zh":"en";
+renderStatic();renderEmr();
+});
 document.getElementById("modal-close").addEventListener("click",closeModal);
 document.getElementById("btn-opposite").addEventListener("click",function(){
 var L=t();
