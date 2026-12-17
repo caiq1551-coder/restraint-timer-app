@@ -946,6 +946,7 @@ windowWithPause:function(s,p,e,paused){return "本輪："+s+" 開始 → "+p+" �
 expiredWindow:function(s,e,over){return "本輪："+s+" 開始 → "+e+" 已到期｜已超時 "+over},
 stateExpiredOver:function(over){return "🚨 已到期・超時 "+over},
 toastPausedLongT:function(bed){return "⏸⚠ 暫停過久（"+bed+"）"},toastPausedLongM:function(dur){return "已暫停 "+dur+"。請確認繼續倒數、完成鬆綁評估或終止約束。"},
+toastStaleClearedT:function(bed){return "🧹 舊暫停狀態已自動清除（"+bed+"）"},toastStaleClearedM:"暫停已超過 24 小時，系統已清除舊狀態並回到初始畫面。請依病人現況重新評估後再操作。",
 toastMultiT:function(n){return "🚨 "+n+" 床同時需要處理"},toastSoundOnT:"🔊 提醒聲音已啟用",toastSoundOnM:"之後預警與到期會播放柔和提示音（頁面需保持開啟）。",
 toastNotifyOnT:"🔔 系統通知已啟用",toastNotifyOnM:"預警與到期時會發送系統通知（鎖屏時仍受瀏覽器限制）。",
 pausedLongBannerT:function(bed,dur){return "⏸⚠ 暫停過久："+bed+" 已暫停 "+dur},pausedLongBannerB:"請確認：繼續倒數、完成鬆綁評估，或直接終止約束。不要讓暫停無限期持續。"
@@ -966,6 +967,7 @@ windowWithPause:function(s,p,e,paused){return "This round: start "+s+" → warni
 expiredWindow:function(s,e,over){return "This round: start "+s+" → due "+e+" (passed) | "+over+" over"},
 stateExpiredOver:function(over){return "🚨 Time up · "+over+" over"},
 toastPausedLongT:function(bed){return "⏸⚠ Paused too long ("+bed+")"},toastPausedLongM:function(dur){return "Paused for "+dur+". Please resume, finish the release check, or end restraint."},
+toastStaleClearedT:function(bed){return "🧹 Stale paused state auto-cleared ("+bed+")"},toastStaleClearedM:"Paused for over 24 hours, so the old state was cleared and the bed reset. Please reassess the patient before continuing.",
 toastMultiT:function(n){return "🚨 "+n+" beds need attention now"},toastSoundOnT:"🔊 Alert sound enabled",toastSoundOnM:"Warnings and time-up will play the gentle chime (keep this page open).",
 toastNotifyOnT:"🔔 System notifications enabled",toastNotifyOnM:"Warnings and time-up will send a system notification (lock screen still depends on the browser).",
 pausedLongBannerT:function(bed,dur){return "⏸⚠ Paused too long: "+bed+" paused "+dur},pausedLongBannerB:"Please resume the countdown, finish the release assessment, or end restraint. Do not leave it paused indefinitely."
@@ -986,6 +988,7 @@ windowWithPause:function(s,p,e,paused){return "Putaran ini: mulai "+s+" → peri
 expiredWindow:function(s,e,over){return "Putaran ini: mulai "+s+" → selesai "+e+" (lewat) | lewat "+over},
 stateExpiredOver:function(over){return "🚨 Waktu habis · lewat "+over},
 toastPausedLongT:function(bed){return "⏸⚠ Jeda terlalu lama ("+bed+")"},toastPausedLongM:function(dur){return "Jeda selama "+dur+". Lanjutkan, selesaikan cek pelepasan, atau hentikan ikatan."},
+toastStaleClearedT:function(bed){return "🧹 Status jeda lama dibersihkan otomatis ("+bed+")"},toastStaleClearedM:"Jeda lebih dari 24 jam, status lama dibersihkan dan tempat tidur diatur ulang. Nilai kembali kondisi pasien sebelum melanjutkan.",
 toastMultiT:function(n){return "🚨 "+n+" tempat tidur perlu ditangani sekarang"},toastSoundOnT:"🔊 Suara peringatan aktif",toastSoundOnM:"Peringatan dan waktu habis akan membunyikan nada lembut (biarkan halaman terbuka).",
 toastNotifyOnT:"🔔 Notifikasi sistem aktif",toastNotifyOnM:"Peringatan dan waktu habis akan mengirim notifikasi sistem (layar terkunci tetap tergantung browser).",
 pausedLongBannerT:function(bed,dur){return "⏸⚠ Jeda terlalu lama: "+bed+" jeda "+dur},pausedLongBannerB:"Lanjutkan hitung mundur, selesaikan penilaian pelepasan, atau hentikan ikatan. Jangan biarkan jeda tanpa batas."
@@ -1006,6 +1009,7 @@ windowWithPause:function(s,p,e,paused){return "Lượt này: bắt đầu "+s+" 
 expiredWindow:function(s,e,over){return "Lượt này: bắt đầu "+s+" → hết giờ "+e+" (đã qua) | quá "+over},
 stateExpiredOver:function(over){return "🚨 Hết giờ · quá "+over},
 toastPausedLongT:function(bed){return "⏸⚠ Tạm dừng quá lâu ("+bed+")"},toastPausedLongM:function(dur){return "Đã dừng "+dur+". Hãy tiếp tục, hoàn thành kiểm tra tháo, hoặc dừng cố định."},
+toastStaleClearedT:function(bed){return "🧹 Đã tự động xóa trạng thái tạm dừng cũ ("+bed+")"},toastStaleClearedM:"Tạm dừng quá 24 giờ nên trạng thái cũ đã bị xóa và giường được đặt lại. Hãy đánh giá lại bệnh nhân trước khi tiếp tục.",
 toastMultiT:function(n){return "🚨 "+n+" giường cần xử lý ngay"},toastSoundOnT:"🔊 Đã bật âm cảnh báo",toastSoundOnM:"Cảnh báo và hết giờ sẽ phát âm nhẹ (giữ trang này mở).",
 toastNotifyOnT:"🔔 Đã bật thông báo hệ thống",toastNotifyOnM:"Cảnh báo và hết giờ sẽ gửi thông báo hệ thống (khóa màn hình vẫn phụ thuộc trình duyệt).",
 pausedLongBannerT:function(bed,dur){return "⏸⚠ Tạm dừng quá lâu: "+bed+" đã dừng "+dur},pausedLongBannerB:"Hãy tiếp tục đếm ngược, hoàn thành đánh giá tháo, hoặc dừng cố định. Đừng để tạm dừng vô hạn."
@@ -1026,6 +1030,7 @@ windowWithPause:function(s,p,e,paused){return "Round na ito: simula "+s+" → ba
 expiredWindow:function(s,e,over){return "Round na ito: simula "+s+" → tapos "+e+" (lumipas) | lampas "+over},
 stateExpiredOver:function(over){return "🚨 Tapos na oras · lampas "+over},
 toastPausedLongT:function(bed){return "⏸⚠ Matagal naka-pause ("+bed+")"},toastPausedLongM:function(dur){return "Naka-pause "+dur+". Ituloy, tapusin release check, o tapusin tali."},
+toastStaleClearedT:function(bed){return "🧹 Na-auto-clear ang lumang naka-pause na state ("+bed+")"},toastStaleClearedM:"Mahigit 24 oras nang naka-pause, kaya na-clear ang lumang state at na-reset ang kama. Suriin muli ang pasyente bago magpatuloy.",
 toastMultiT:function(n){return "🚨 "+n+" kama kailangang asikasuhin ngayon"},toastSoundOnT:"🔊 Naka-on alert sound",toastSoundOnM:"Tutunog mahinahong chime sa babala at tapos oras (panatilihing bukas pahina).",
 toastNotifyOnT:"🔔 Naka-on system notifications",toastNotifyOnM:"Magpapadala system notification sa babala at tapos oras (lock screen depende pa rin sa browser).",
 pausedLongBannerT:function(bed,dur){return "⏸⚠ Matagal naka-pause: "+bed+" naka-pause "+dur},pausedLongBannerB:"Ituloy countdown, tapusin release assessment, o tapusin tali. Huwag hayaang walang hanggan ang pause."
@@ -1492,9 +1497,9 @@ var EMR={
 };
 var PART_IDS=["right-wrist","left-wrist","right-ankle","left-ankle","torso"];
 var OPPOSITE={"right-wrist":"left-wrist","left-wrist":"right-wrist","right-ankle":"left-ankle","left-ankle":"right-ankle","torso":"torso"};
-var TWO_HOURS=7200,TEN_MINS=600,PAUSE_ALERT_SEC=900,STORE_KEY="restraint-release-timer-v3";
+var TWO_HOURS=7200,TEN_MINS=600,PAUSE_ALERT_SEC=900,PAUSE_STALE_SEC=24*3600,STORE_KEY="restraint-release-timer-v3";
 /* ================= State ================= */
-var lang="zh-Hant",activeBedId="01A",beds={},resetArmed=false,resetTimer=null;
+var lang="zh-Hant",activeBedId="01A",beds={},resetArmed=false,resetTimer=null,staleClearedLabels=[];
 var audioUnlocked=false,pendingAlertSound=false,wakeEnabled=true,wakeSentinel=null,pendingConfirm=null,globalAlertSig="";
 var modalParts=[];
 var CREATORS="組長 44 蔡采靜；組員 1 王書庭、8 李家誼、19 張馨勻、24 陳羽真、26 陳彣婕、40 葉品岑";
@@ -1565,6 +1570,35 @@ return b;
 function save(){
 try{localStorage.setItem(STORE_KEY,JSON.stringify({lang:lang,activeBedId:activeBedId,beds:beds,fixVersion:1}))}catch(e){}
 }
+/* A pause untouched for over 24 hours is leftover state from an earlier
+   session, not a live timer: clear it back to the bed's initial state on
+   load (or if the page stays open past 24h) instead of accumulating a
+   pause warning over days. Pauses within 24h keep the existing
+   long-pause reminders unchanged. The system note records only that
+   stale state was cleared — never that a release assessment or a
+   restraint termination clinically happened. */
+function clearStalePaused(bed){
+if(bed.status!=="paused"||!bed.pausedAt||pausedSec(bed)<=PAUSE_STALE_SEC)return false;
+if(bed.simulated&&bed.simBackup){
+/* stale simulation: restore the real timer first, then re-check it */
+var b=bed.simBackup;
+bed.status=b.status;bed.parts=b.parts.slice();bed.selectedParts=b.selectedParts.slice();bed.startAt=b.startAt;bed.endAt=b.endAt;
+bed.pausedRemaining=b.pausedRemaining;bed.pausedAt=b.pausedAt;bed.pausedAlertLevel=b.pausedAlertLevel;bed.totalPausedSec=b.totalPausedSec;
+bed.preAlertTriggered=b.preAlertTriggered;bed.expiredTriggered=b.expiredTriggered;
+bed.simulated=false;bed.simBackup=null;
+if(bed.status!=="paused"||!bed.pausedAt||pausedSec(bed)<=PAUSE_STALE_SEC)return true;
+}
+var since=fmtClock(bed.pausedAt),parts=bed.parts.slice(),wasSimulated=bed.simulated;
+bed.status="released";bed.parts=[];bed.selectedParts=[];bed.startAt=null;bed.endAt=null;
+bed.pausedRemaining=0;bed.pausedAt=null;bed.pausedAlertLevel=0;bed.totalPausedSec=0;
+bed.preAlertTriggered=false;bed.expiredTriggered=false;bed.simulated=false;bed.simBackup=null;
+if(!wasSimulated){
+bed.notes.push(makeNote("舊暫停狀態自動清除","Stale paused state auto-cleared",
+"[醫囑 "+bed.orderNo+"]「"+(parts.length?partsText(parts,EMR.partsZh):"未記錄部位")+"」約束計時自 "+since+" 起暫停已超過 24 小時，系統已自動清除舊暫停狀態，該床回到初始狀態。此為系統清除舊狀態，非臨床鬆綁評估或終止約束紀錄，請依病人現況重新評估。",
+"[Order "+bed.orderNo+"] ["+(parts.length?partsTextEn(parts):"site not recorded")+"] restraint timer had been paused since "+since+" for over 24 hours; the system auto-cleared the stale paused state and reset this bed to its initial state. This is a system cleanup of old state, not a clinical release assessment or restraint-termination record — please reassess the patient.",false,null,"system"));
+}
+return true;
+}
 function load(){
 try{
 var raw=localStorage.getItem(STORE_KEY);
@@ -1590,6 +1624,10 @@ else if(b.consentIdx!==0&&b.consentIdx!==1&&b.consentIdx!==2)b.consentIdx=0;
    defaults, not assessments — clear selections only, keep all records */
 if(d.fixVersion!==1)b.quick=[];
 });
+/* drop pauses older than 24h before first render, so a bed left paused
+   days ago never shows an accumulated tens-of-hours pause warning */
+Object.keys(beds).forEach(function(id){if(clearStalePaused(beds[id]))staleClearedLabels.push(bedLabel(beds[id]))});
+if(staleClearedLabels.length)save();
 return}}
 }catch(e){}
 beds=demoState();
@@ -2792,7 +2830,7 @@ showToast(L.toastLogoutT,L.toastLogoutM,false);
 }
 /* ================= Timer engine: all beds by end timestamp ================= */
 function tick(force){
-var L=t(),changed=false,events=[],activeNoteAdded=false;
+var L=t(),changed=false,events=[],activeNoteAdded=false,staleCleared=false;
 if(nurse&&Date.now()-lastActivity>IDLE_LOGOUT_MS){
 nurse=null;renderNurseChip();renderExportPanel();
 showToast(L.toastIdleT,L.toastIdleM,true);
@@ -2821,6 +2859,11 @@ bed.preAlertTriggered=true;changed=true;
 events.push({bed:bed,kind:"prealert",title:L.toastPrealertT(bedLabel(bed)),msg:L.toastPrealertM});
 }
 }else if(bed.status==="paused"&&bed.pausedAt){
+if(clearStalePaused(bed)){
+/* page left open past 24h paused: same cleanup as on load */
+changed=true;staleCleared=true;if(id===activeBedId)activeNoteAdded=true;
+events.push({bed:bed,kind:"stale-cleared",title:L.toastStaleClearedT(bedLabel(bed)),msg:L.toastStaleClearedM});
+}else{
 var level=Math.floor(pausedSec(bed)/PAUSE_ALERT_SEC);
 if(level>=1&&level>(bed.pausedAlertLevel||0)){
 bed.pausedAlertLevel=level;changed=true;
@@ -2832,6 +2875,7 @@ bed.notes.push(makeNote("暫停過久提醒","Paused-too-long reminder",
 "[Order "+bed.orderNo+"] ["+partsTextEn(bed.parts)+"] restraint has been paused for "+dur+" (since "+fmtClock(bed.pausedAt)+"). Please resume the countdown, finish the release assessment, or end restraint; do not leave it paused indefinitely.",true,null,"system"));
 }
 events.push({bed:bed,kind:"paused-long",title:L.toastPausedLongT(bedLabel(bed)),msg:L.toastPausedLongM(dur)});
+}
 }
 }
 });
@@ -2848,7 +2892,9 @@ showToast(L.toastMultiT(events.length),events.map(function(ev){return ev.title})
 }
 }
 if(changed){
-save();if(activeNoteAdded)renderEmr();updateBedSelectMarkers();renderGlobalAlerts();updateTimerDisplay();updateWakeLock();
+save();
+if(staleCleared)renderAll(); /* one-time reset: rebuild site buttons too */
+else{if(activeNoteAdded)renderEmr();updateBedSelectMarkers();renderGlobalAlerts();updateTimerDisplay();updateWakeLock()}
 }else{
 /* light update only: countdown/overtime/paused text + alert times */
 updateTimerDisplay();renderGlobalAlerts();updateBedSelectMarkers();
@@ -3013,6 +3059,8 @@ else if(results!==null)scanStatus(L.scanInvalid,"warn");
 });
 document.getElementById("scan-back").addEventListener("click",function(e){if(e.target===this)closeScan()});
 renderAll();
+/* tell the user why a bed reset; a same-tick expiry alert may replace it */
+if(staleClearedLabels.length){var Lstale=t();showToast(Lstale.toastStaleClearedT(staleClearedLabels.join("、")),Lstale.toastStaleClearedM,false)}
 tick(true);
 if(Object.keys(beds).some(function(id){return !!bedAlertKind(beds[id])}))pendingAlertSound=true;
 updateWakeLock();
