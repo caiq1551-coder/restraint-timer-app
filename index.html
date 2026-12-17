@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>鬆綁計時器智能 APP｜Restraint Release Timer</title>
+<title>安心鬆綁計時器｜Peace-of-Mind Release Timer</title>
 <style>
 :root{--blue:#1d4ed8;--blue2:#2563eb;--blue-dark:#1e3a8a;--blue-50:#eff6ff;--blue-100:#dbeafe;--blue-200:#bfdbfe;--red:#dc2626;--red-dark:#991b1b;--red-50:#fef2f2;--red-100:#fee2e2;--red-200:#fecaca;--ink:#0f172a;--muted:#52637a;--line:#dbe4f0;--bg:#f4f7fc;--radius:18px}
 *{box-sizing:border-box}
@@ -239,6 +239,11 @@ input.name-input{font-family:inherit}
 .credits p{margin:5px 0 10px;color:var(--muted);font-size:13px;font-weight:600}
 .creator-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
 .creator-chips span{padding:5px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--blue-200);color:var(--blue-dark);font-weight:800;font-size:13px}
+.team-roster{display:flex;flex-direction:column;gap:10px;align-items:center}
+.roster-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:100%}
+.role-label{padding:5px 12px;border-radius:999px;background:var(--blue-50);border:1.5px solid var(--blue-200);color:var(--blue);font-weight:900;font-size:13px;white-space:nowrap}
+.role-label.leader-label{background:var(--red-50);border-color:var(--red-200);color:#b91c1c}
+.leader-chip{padding:8px 18px;border-radius:999px;background:var(--blue);border:2px solid var(--blue-dark);color:#fff;font-weight:900;font-size:15.5px;box-shadow:0 2px 8px rgba(29,78,216,.28)}
 .bottom-bar{display:none}
 .scan-modal{max-width:560px}
 .scan-hint{margin:0 0 12px;font-size:14px;font-weight:700;color:#3d4f68;line-height:1.6}
@@ -494,8 +499,11 @@ main{padding:0;max-width:none}
 <footer class="credits">
 <h2 data-i18n="creditsTitle"></h2>
 <p data-i18n="creditsSub"></p>
-<div class="creator-chips">
-<span>1 王書庭</span><span>8 李家誼</span><span>19 張馨勻</span><span>24 陳羽真</span><span>26 陳彣婕</span><span>40 葉品岑</span><span>44 蔡采靜</span>
+<div class="team-roster">
+<div class="roster-row"><span class="role-label leader-label" data-i18n="leaderLabel"></span><span class="leader-chip">44 蔡采靜</span></div>
+<div class="roster-row"><span class="role-label" data-i18n="memberLabel"></span><div class="creator-chips">
+<span>1 王書庭</span><span>8 李家誼</span><span>19 張馨勻</span><span>24 陳羽真</span><span>26 陳彣婕</span><span>40 葉品岑</span>
+</div></div>
 </div>
 </footer>
 </main>
@@ -614,7 +622,7 @@ var LANGS=[
 ];
 var I18N={
 "zh-Hant":{
-title:"鬆綁計時器智能 APP",badge:"紅藍白臨床引導版",subtitle:"一頁三步驟：譫妄評估 → 替代措施 → 2 小時倒數與 10 分鐘預警",
+title:"安心鬆綁計時器",badge:"紅藍白臨床引導版",subtitle:"一頁三步驟：譫妄評估 → 替代措施 → 2 小時倒數與 10 分鐘預警",
 soundAlert:"🔊 預警提示音（3 秒）",soundSoft:"🎵 柔和完成音（3 秒）",simulate:"🔔 模擬剩 10 分預警",emrJump:"📄 一鍵簡化病歷",reset:"↺ 重設示範資料",resetConfirm:"⚠ 再點一次確認重設",
 targetBed:"🛏 目標病床",orderNo:"24 小時醫囑單號",consent:"家屬知情同意方式",
 consentOpts:["🗣 口頭知情同意（待補簽）","🚨 緊急保護性約束（已電告）","✍ 紙本知情同意書（已親簽）"],
@@ -675,7 +683,7 @@ toastStopT:"已直接終止約束・不需綁回",toastStopM:"請通知醫師開
 toastFivePT:"⚠ 5P 異常已記錄",toastFivePM:"請立即通知護理師／醫師確認末梢循環。"
 },
 en:{
-title:"Restraint Release Timer",badge:"Red-Blue-White Clinical Guide",subtitle:"One page, 3 steps: Assess → Alternatives → 2-hour countdown with 10-minute warning",
+title:"Peace-of-Mind Release Timer",badge:"Red-Blue-White Clinical Guide",subtitle:"One page, 3 steps: Assess → Alternatives → 2-hour countdown with 10-minute warning",
 soundAlert:"🔊 Warning sound (3s)",soundSoft:"🎵 Gentle done sound (3s)",simulate:"🔔 Simulate 10-min warning",emrJump:"📄 One-tap nursing note",reset:"↺ Reset demo data",resetConfirm:"⚠ Tap again to confirm reset",
 targetBed:"🛏 Target bed",orderNo:"24-hour order no.",consent:"Family informed consent",
 consentOpts:["🗣 Verbal consent (sign within 24h)","🚨 Emergency restraint (family phoned)","✍ Paper consent form (signed)"],
@@ -736,7 +744,7 @@ toastStopT:"Restraint ended — do not re-tie",toastStopM:"Notify the doctor to 
 toastFivePT:"⚠ Abnormal 5P recorded",toastFivePM:"Notify the nurse / doctor at once to check circulation."
 },
 id:{
- title:"Timer Pelepasan Ikatan",badge:"Panduan Klinis Merah-Biru-Putih",subtitle:"Satu halaman, 3 langkah: Nilai → Alternatif → Hitung mundur 2 jam + peringatan 10 menit",
+ title:"Timer Pelepasan Menenangkan",badge:"Panduan Klinis Merah-Biru-Putih",subtitle:"Satu halaman, 3 langkah: Nilai → Alternatif → Hitung mundur 2 jam + peringatan 10 menit",
  soundAlert:"🔊 Suara peringatan (3 dtk)",soundSoft:"🎵 Suara selesai lembut (3 dtk)",simulate:"🔔 Simulasi peringatan 10 mnt",emrJump:"📄 Catatan sekali ketuk",reset:"↺ Atur ulang data demo",resetConfirm:"⚠ Ketuk lagi untuk konfirmasi",
  targetBed:"🛏 Tempat tidur tujuan",orderNo:"No. instruksi 24 jam",consent:"Persetujuan keluarga",
  consentOpts:["🗣 Persetujuan lisan (tanda tangan ≤24 jam)","🚨 Ikatan darurat (keluarga sudah ditelepon)","✍ Formulir kertas (sudah ditandatangani)"],
@@ -797,7 +805,7 @@ id:{
  toastFivePT:"⚠ 5P tidak normal tercatat",toastFivePM:"Segera beri tahu perawat / dokter untuk cek sirkulasi."
 },
 vi:{
- title:"Đồng hồ tháo cố định",badge:"Hướng dẫn lâm sàng Đỏ-Xanh-Trắng",subtitle:"Một trang, 3 bước: Đánh giá → Biện pháp thay thế → Đếm ngược 2 giờ + cảnh báo 10 phút",
+ title:"Đồng hồ tháo cố định an tâm",badge:"Hướng dẫn lâm sàng Đỏ-Xanh-Trắng",subtitle:"Một trang, 3 bước: Đánh giá → Biện pháp thay thế → Đếm ngược 2 giờ + cảnh báo 10 phút",
  soundAlert:"🔊 Âm cảnh báo (3 giây)",soundSoft:"🎵 Âm hoàn thành nhẹ (3 giây)",simulate:"🔔 Mô phỏng cảnh báo 10 phút",emrJump:"📄 Ghi chép một chạm",reset:"↺ Đặt lại dữ liệu mẫu",resetConfirm:"⚠ Chạm lại để xác nhận",
  targetBed:"🛏 Giường mục tiêu",orderNo:"Số y lệnh 24 giờ",consent:"Sự đồng ý của gia đình",
  consentOpts:["🗣 Đồng ý bằng lời (ký trong 24 giờ)","🚨 Cố định khẩn cấp (đã gọi gia đình)","✍ Phiếu giấy (đã ký)"],
@@ -858,7 +866,7 @@ vi:{
  toastFivePT:"⚠ Đã ghi 5P bất thường",toastFivePM:"Báo điều dưỡng / bác sĩ ngay để kiểm tra tuần hoàn."
 },
 tl:{
- title:"Timer sa Pagluwag ng Tali",badge:"Gabay Klinikal Pula-Asul-Puti",subtitle:"Isang pahina, 3 hakbang: Suriin → Alternatibo → 2-oras countdown + 10-minutong babala",
+ title:"Timer sa Pagluwag na Panatag",badge:"Gabay Klinikal Pula-Asul-Puti",subtitle:"Isang pahina, 3 hakbang: Suriin → Alternatibo → 2-oras countdown + 10-minutong babala",
  soundAlert:"🔊 Tunog ng babala (3 seg)",soundSoft:"🎵 Mahinahong tunog tapos (3 seg)",simulate:"🔔 Subukan babala 10 min",emrJump:"📄 Isang-tap na tala",reset:"↺ I-reset demo data",resetConfirm:"⚠ I-tap ulit para kumpirmahin",
  targetBed:"🛏 Target na kama",orderNo:"No. ng 24-oras na order",consent:"Pahintulot ng pamilya",
  consentOpts:["🗣 Pasalitang pahintulot (pirma ≤24 oras)","🚨 Emergency na tali (natawagan pamilya)","✍ Papel na form (napirmahan na)"],
@@ -1325,7 +1333,7 @@ exportCsv:"⬇ CSV（Excel）",exportTxt:"⬇ TXT（病歷文字）",exportJson:
 exportHint:function(scope,count,op,demo){return "範圍："+scope+"｜共 "+count+" 筆紀錄｜匯出者："+op+(demo?"｜⚠ 含示範資料，檔名與內容將標示 DEMO，請勿當真實病歷上傳":"")+"。匯出前請確認範圍與筆數。"},
 exportDoneT:"紀錄已匯出",exportDoneM:function(file,count){return "已下載 "+file+"，共 "+count+" 筆紀錄。"},
 exportEmptyT:"沒有可匯出的紀錄",exportEmptyM:"此範圍尚無護理紀錄，請先生成紀錄再匯出。",
-creditsTitle:"創作團隊 CC｜護理專題第二組",creditsSub:"鬆綁計時器智能 APP・由精神科 AI 海報同組組員共同創作",
+creditsTitle:"創作團隊 CC｜護理專題第二組",creditsSub:"安心鬆綁計時器・由護理專題第二組共同創作",leaderLabel:"組長",memberLabel:"組員",
 fontBtn:function(label){return "🔠 字體："+label},fontLabels:["標準","大","特大"],
 bottomScan:"📷 掃床碼",bottomEval:"📋 鬆綁評估",bottomEmr:"📄 病歷"
 },
@@ -1358,7 +1366,7 @@ exportCsv:"⬇ CSV (Excel)",exportTxt:"⬇ TXT (note text)",exportJson:"⬇ JSON
 exportHint:function(scope,count,op,demo){return "Scope: "+scope+" | "+count+" record(s) | Exported by: "+op+(demo?" | ⚠ Includes DEMO data — filename and content are marked DEMO; do not upload as a real record":"")+". Check scope and count before exporting."},
 exportDoneT:"Records exported",exportDoneM:function(file,count){return "Downloaded "+file+" with "+count+" record(s)."},
 exportEmptyT:"No records to export",exportEmptyM:"This scope has no nursing notes yet. Generate a note first.",
-creditsTitle:"Created by CC | Nursing Project Group 2",creditsSub:"Restraint Release Timer — created by the same group as the psychiatric AI poster",
+creditsTitle:"Created by CC | Nursing Project Group 2",creditsSub:"Peace-of-Mind Release Timer — created by Nursing Project Group 2",leaderLabel:"Team leader",memberLabel:"Members",
 fontBtn:function(label){return "🔠 Text: "+label},fontLabels:["Standard","Large","Extra large"],
 bottomScan:"📷 Scan bed",bottomEval:"📋 Release check",bottomEmr:"📄 Notes"
 },
@@ -1391,7 +1399,7 @@ exportCsv:"⬇ CSV (Excel)",exportTxt:"⬇ TXT (teks catatan)",exportJson:"⬇ J
 exportHint:function(scope,count,op,demo){return "Lingkup: "+scope+" | "+count+" catatan | Diekspor oleh: "+op+(demo?" | ⚠ Mengandung data DEMO — nama file & isi ditandai DEMO; jangan unggah sebagai rekam asli":"")+". Periksa lingkup dan jumlah sebelum ekspor."},
 exportDoneT:"Catatan diekspor",exportDoneM:function(file,count){return "Terunduh "+file+" berisi "+count+" catatan."},
 exportEmptyT:"Tidak ada catatan untuk diekspor",exportEmptyM:"Lingkup ini belum punya catatan. Buat catatan dulu.",
-creditsTitle:"Dibuat oleh CC | Kelompok 2 Proyek Keperawatan",creditsSub:"Timer Pelepasan Ikatan — dibuat kelompok yang sama dengan poster AI psikiatri",
+creditsTitle:"Dibuat oleh CC | Kelompok 2 Proyek Keperawatan",creditsSub:"Timer Pelepasan Menenangkan — dibuat oleh Kelompok 2 Proyek Keperawatan",leaderLabel:"Ketua kelompok",memberLabel:"Anggota",
 fontBtn:function(label){return "🔠 Teks: "+label},fontLabels:["Standar","Besar","Sangat besar"],
 bottomScan:"📷 Pindai bed",bottomEval:"📋 Cek pelepasan",bottomEmr:"📄 Catatan"
 },
@@ -1424,7 +1432,7 @@ exportCsv:"⬇ CSV (Excel)",exportTxt:"⬇ TXT (văn bản ghi chép)",exportJso
 exportHint:function(scope,count,op,demo){return "Phạm vi: "+scope+" | "+count+" ghi chép | Người xuất: "+op+(demo?" | ⚠ Có dữ liệu MẪU — tên file & nội dung ghi DEMO; đừng tải lên như hồ sơ thật":"")+". Kiểm tra phạm vi và số lượng trước khi xuất."},
 exportDoneT:"Đã xuất ghi chép",exportDoneM:function(file,count){return "Đã tải "+file+" gồm "+count+" ghi chép."},
 exportEmptyT:"Không có ghi chép để xuất",exportEmptyM:"Phạm vi này chưa có ghi chép. Tạo ghi chép trước.",
-creditsTitle:"Sáng tạo bởi CC | Nhóm 2 Chuyên đề Điều dưỡng",creditsSub:"Đồng hồ tháo cố định — cùng nhóm với poster AI tâm thần",
+creditsTitle:"Sáng tạo bởi CC | Nhóm 2 Chuyên đề Điều dưỡng",creditsSub:"Đồng hồ tháo cố định an tâm — do Nhóm 2 Chuyên đề Điều dưỡng sáng tạo",leaderLabel:"Trưởng nhóm",memberLabel:"Thành viên",
 fontBtn:function(label){return "🔠 Chữ: "+label},fontLabels:["Thường","Lớn","Rất lớn"],
 bottomScan:"📷 Quét giường",bottomEval:"📋 Kiểm tra tháo",bottomEmr:"📄 Ghi chép"
 },
@@ -1457,7 +1465,7 @@ exportCsv:"⬇ CSV (Excel)",exportTxt:"⬇ TXT (note text)",exportJson:"⬇ JSON
 exportHint:function(scope,count,op,demo){return "Scope: "+scope+" | "+count+" record | Nag-export: "+op+(demo?" | ⚠ May DEMO data — filename at content may markang DEMO; huwag i-upload bilang totoong record":"")+". I-check scope at bilang bago mag-export."},
 exportDoneT:"Na-export records",exportDoneM:function(file,count){return "Na-download "+file+" na may "+count+" record."},
 exportEmptyT:"Walang record na ie-export",exportEmptyM:"Wala pang nursing note sa scope na ito. Gumawa muna ng tala.",
-creditsTitle:"Gawa ng CC | Nursing Project Group 2",creditsSub:"Restraint Release Timer — gawa ng parehong grupo ng psychiatric AI poster",
+creditsTitle:"Gawa ng CC | Nursing Project Group 2",creditsSub:"Timer sa Pagluwag na Panatag — gawa ng Nursing Project Group 2",leaderLabel:"Pinuno ng grupo",memberLabel:"Mga miyembro",
 fontBtn:function(label){return "🔠 Text: "+label},fontLabels:["Standard","Malaki","Pinakamalaki"],
 bottomScan:"📷 Scan bed",bottomEval:"📋 Release check",bottomEmr:"📄 Tala"
 }
@@ -1489,7 +1497,7 @@ var TWO_HOURS=7200,TEN_MINS=600,PAUSE_ALERT_SEC=900,STORE_KEY="restraint-release
 var lang="zh-Hant",activeBedId="01A",beds={},resetArmed=false,resetTimer=null;
 var audioUnlocked=false,pendingAlertSound=false,wakeEnabled=true,wakeSentinel=null,pendingConfirm=null,globalAlertSig="";
 var modalParts=[];
-var CREATORS="1 王書庭、8 李家誼、19 張馨勻、24 陳羽真、26 陳彣婕、40 葉品岑、44 蔡采靜";
+var CREATORS="組長 44 蔡采靜；組員 1 王書庭、8 李家誼、19 張馨勻、24 陳羽真、26 陳彣婕、40 葉品岑";
 var nurse=null,lastActivity=Date.now(),IDLE_LOGOUT_MS=30*60*1000;
 var exportScope="bed",fontStep=0,FONT_SCALES=[1,1.15,1.3];
 var scanMode="bed",scanStream=null,scanTimer=null,scanBusy=false,scanReturnFocus=null,torchOn=false;
@@ -2512,7 +2520,7 @@ return "\uFEFF"+lines.join("\r\n");
 }
 function exportTxtText(data){
 var out=[];
-out.push("鬆綁計時器智能 APP｜護理紀錄匯出 / Restraint Release Timer — Nursing Record Export");
+out.push("安心鬆綁計時器｜護理紀錄匯出 / Peace-of-Mind Release Timer — Nursing Record Export");
 out.push("匯出時間 / Exported at："+data.exportedAtLocal);
 out.push("匯出者 / Exported by："+(data.exportedBy?(data.exportedBy.name?data.exportedBy.name+" ":"")+"("+data.exportedBy.id+")":"未登錄 / Not signed in"));
 out.push("範圍 / Scope："+(data.scope==="all"?"全部床位 / All beds":"本床 / This bed")+"｜共 "+data.recordCount+" 筆 / "+data.recordCount+" record(s)");
