@@ -218,6 +218,52 @@ input.name-input{font-family:inherit}
 .demo-banner{border:2px dashed #d97706;background:#fffbeb;color:#92400e;border-radius:16px;padding:11px 15px;font-weight:800;font-size:13.5px;line-height:1.55}
 .demo-tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#fffbeb;color:#92400e;border:1.5px dashed #d97706;font-size:12px;font-weight:900}
 .restore-btn{min-height:52px;border-radius:13px;background:#fff7ed;border:2.5px solid #d97706;color:#9a3412;font-weight:900;font-size:14.5px;padding:10px;width:100%}
+.nurse-chip{margin-left:auto;min-height:48px;padding:8px 14px;border-radius:999px;border:2px solid #fdba74;background:#fff7ed;color:#9a3412;font-weight:900;font-size:13.5px;flex:0 0 auto;max-width:100%;overflow-wrap:anywhere}
+.nurse-chip.on{border-color:var(--blue2);background:var(--blue-50);color:var(--blue-dark)}
+.scan-bed-btn{min-height:52px;padding:10px 18px;border:2.5px solid var(--blue);border-radius:12px;background:#fff;color:var(--blue-dark);font-weight:900;font-size:15px}
+.scan-bed-btn:active{background:var(--blue-50)}
+.export-panel{border:1.5px solid var(--blue-200);background:#f8fbff;border-radius:16px;padding:14px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.export-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.export-head h3{margin:0;font-size:15.5px;color:var(--blue-dark)}
+.seg{display:flex;border:2px solid var(--blue-200);border-radius:12px;overflow:hidden}
+.seg button{min-height:46px;padding:8px 16px;border:0;background:#fff;color:var(--blue-dark);font-weight:900;font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.export-actions{display:flex;gap:8px;flex-wrap:wrap}
+.export-actions .tool-btn{min-height:50px;font-size:14px}
+.export-hint{margin:0;font-size:13px;font-weight:700;color:#3d4f68;line-height:1.55;overflow-wrap:anywhere}
+.operator-line{margin:0;font-size:13.5px;font-weight:900;color:var(--blue-dark)}
+.operator-line.guest{color:#9a3412}
+.note-operator{font-size:12.5px;font-weight:800;color:#3d4f68}
+.credits{text-align:center;padding:6px 10px 2px}
+.credits h2{font-size:16px}
+.credits p{margin:5px 0 10px;color:var(--muted);font-size:13px;font-weight:600}
+.creator-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.creator-chips span{padding:5px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--blue-200);color:var(--blue-dark);font-weight:800;font-size:13px}
+.bottom-bar{display:none}
+.scan-modal{max-width:560px}
+.scan-hint{margin:0 0 12px;font-size:14px;font-weight:700;color:#3d4f68;line-height:1.6}
+.current-staff{margin:0 0 12px;padding:11px 13px;border-radius:13px;background:var(--blue-50);border:1.5px solid var(--blue-200);font-weight:800;font-size:14px;color:var(--blue-dark);overflow-wrap:anywhere}
+.scan-video-wrap{position:relative;border-radius:18px;overflow:hidden;background:#0f172a;aspect-ratio:4/3}
+.scan-video-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+.scan-frame{position:absolute;inset:16% 10%;border:3px solid rgba(255,255,255,.95);border-radius:16px;box-shadow:0 0 0 999px rgba(15,23,42,.28);pointer-events:none}
+.scan-status{margin:10px 0 0;padding:11px 13px;border-radius:13px;background:var(--blue-50);border:1.5px solid var(--blue-200);font-weight:800;font-size:13.5px;color:var(--blue-dark);line-height:1.55}
+.scan-status.warn{background:#fff7ed;border-color:#fdba74;color:#9a3412}
+.scan-status.ok{background:#f0fdf4;border-color:#86efac;color:#166534}
+.scan-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.scan-actions label.tool-btn{cursor:pointer}
+.scan-manual{margin-top:14px}
+.scan-manual label{font-weight:900;color:var(--blue-dark);font-size:14px;display:block;margin-bottom:6px}
+.scan-manual-row{display:flex;gap:8px;flex-wrap:wrap}
+.scan-manual-row input{flex:1 1 220px}
+.scan-preview{margin-top:14px;border:2px solid var(--blue2);border-radius:16px;padding:14px;background:#f8fbff}
+.scan-preview h4{margin:0 0 6px;font-size:15px;color:var(--blue-dark)}
+.scan-preview-note{margin:0 0 11px;font-size:13.5px;font-weight:700;color:#3d4f68;line-height:1.55}
+.preview-fields{display:flex;flex-direction:column;gap:10px}
+.preview-fields .field label{font-size:13.5px}
+.scan-confirm{width:100%;min-height:56px;margin-top:13px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:900;font-size:15.5px;padding:11px}
+.scan-cancel{width:100%;min-height:50px;margin-top:8px;border-radius:14px;border:2px solid var(--blue-200);background:#fff;color:var(--blue-dark);font-weight:900;font-size:14.5px}
+.logout-btn{width:100%;min-height:52px;margin-top:12px;border-radius:14px;border:2px solid var(--red-200);background:var(--red-50);color:#b91c1c;font-weight:900;font-size:14.5px}
+.idle-note{margin:10px 0 0;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.55}
 .stop-reason{margin-top:12px}
 .stop-reason label{font-weight:900;font-size:14px;display:block;margin-bottom:7px}
 .stop-reason select,.stop-reason input{margin-bottom:8px}
@@ -228,9 +274,21 @@ input.name-input{font-family:inherit}
 .header-collapsible.open{display:flex}
 .subtitle{font-size:12px;line-height:1.35}
 .logo{width:40px;height:40px}
-.toast{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.toast{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .ring-wrap{width:128px;height:128px}
 .ring-time{font-size:18px}
+main{padding-bottom:104px}
+.bottom-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(255,255,255,.98);border-top:2px solid var(--blue-200);padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottom-bar button,.bottom-bar a{min-height:56px;border-radius:13px;border:2px solid var(--blue-200);background:var(--blue-50);color:var(--blue-dark);font-weight:900;font-size:13px;padding:7px 4px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;line-height:1.3}
+.bottom-bar .bottom-eval{background:var(--red);border-color:var(--red);color:#fff}
+.bottom-bar button:disabled{opacity:.45}
+.nurse-chip{order:3}
+}
+@media print{
+header,.bottom-bar,.toast,.modal-back,.demo-banner,#reminder-card,#global-alerts,#bed-card,#step-1,#step-2,#step-3,.emr-actions,.quick-chips,.export-panel{display:none!important}
+body{background:#fff;padding-bottom:0}
+main{padding:0;max-width:none}
+.card{border:0;box-shadow:none;border-radius:0;padding:8px 0}
 }
 @media(max-width:560px){.card{padding:15px}.nav3{gap:7px}.nav3 a{flex-direction:column;align-items:flex-start;padding:10px}.rass-grid{gap:5px}.rass-btn span{font-size:11px}.timer-actions{grid-template-columns:1fr 1fr}.bed-select{width:100%}.field{flex:1 1 100%}}
 </style>
@@ -246,6 +304,7 @@ input.name-input{font-family:inherit}
 <h1><span data-i18n="title"></span><span class="badge" data-i18n="badge"></span></h1>
 <p class="subtitle" data-i18n="subtitle"></p>
 </div>
+<button type="button" class="nurse-chip" id="nurse-chip"></button>
 <button type="button" class="header-toggle" id="header-toggle" aria-expanded="false"></button>
 </div>
 <div class="header-collapsible" id="header-collapsible">
@@ -255,6 +314,7 @@ input.name-input{font-family:inherit}
 <button type="button" class="tool-btn" id="btn-sound-soft"></button>
 <button type="button" class="tool-btn solid-red" id="btn-simulate"></button>
 <a class="tool-btn solid-blue" href="#emr-section" id="btn-emr-jump"></a>
+<button type="button" class="tool-btn" id="btn-font"></button>
 <button type="button" class="tool-btn" id="btn-reset"></button>
 </div>
 </div>
@@ -263,7 +323,7 @@ input.name-input{font-family:inherit}
 
 <main>
 <div class="demo-banner" id="demo-banner" role="note"></div>
-<div class="card" style="padding:14px 16px"><div class="reminder-bar">
+<div class="card" id="reminder-card" style="padding:14px 16px"><div class="reminder-bar">
 <button type="button" class="reminder-btn warn" id="btn-sound-enable"></button>
 <button type="button" class="reminder-btn" id="btn-notify"></button>
 <button type="button" class="reminder-btn" id="btn-wake"></button>
@@ -273,7 +333,7 @@ input.name-input{font-family:inherit}
 <h2 id="global-alerts-title"></h2>
 <div id="global-alerts-list"></div>
 </section>
-<section class="card" aria-label="bed">
+<section class="card" id="bed-card" aria-label="bed">
 <div class="bed-row">
 <div class="field" style="flex:2 1 300px">
 <label for="bed-select" data-i18n="targetBed"></label>
@@ -289,6 +349,7 @@ input.name-input{font-family:inherit}
 </div>
 </div>
 <div class="add-bed-row">
+<button type="button" class="scan-bed-btn" id="btn-scan-bed"></button>
 <div class="field" style="flex:1 1 150px">
 <label for="new-bed-id" data-i18n="newBedId"></label>
 <input type="text" id="new-bed-id" autocomplete="off" maxlength="20">
@@ -411,10 +472,40 @@ input.name-input{font-family:inherit}
 <button type="button" class="tool-btn" id="btn-copy" style="min-height:50px;font-size:14px"></button>
 </div>
 </div>
+<div class="export-panel">
+<div class="export-head">
+<h3 data-i18n="exportTitle"></h3>
+<div class="seg" role="group" aria-label="export scope">
+<button type="button" id="export-scope-bed" aria-pressed="true"></button>
+<button type="button" id="export-scope-all" aria-pressed="false"></button>
+</div>
+</div>
+<p class="operator-line guest" id="operator-line"></p>
+<div class="export-actions">
+<button type="button" class="tool-btn solid-blue" id="btn-export-csv"></button>
+<button type="button" class="tool-btn" id="btn-export-txt"></button>
+<button type="button" class="tool-btn" id="btn-export-json"></button>
+</div>
+<p class="export-hint" id="export-hint"></p>
+</div>
 <div class="quick-chips" id="quick-chips"></div>
 <div id="emr-timeline"></div>
 </section>
+<footer class="credits">
+<h2 data-i18n="creditsTitle"></h2>
+<p data-i18n="creditsSub"></p>
+<div class="creator-chips">
+<span>1 王書庭</span><span>8 李家誼</span><span>19 張馨勻</span><span>24 陳羽真</span><span>26 陳彣婕</span><span>40 葉品岑</span><span>44 蔡采靜</span>
+</div>
+</footer>
 </main>
+
+<nav class="bottom-bar" aria-label="quick actions">
+<button type="button" id="bottom-scan"></button>
+<button type="button" id="bottom-pause"></button>
+<button type="button" class="bottom-eval" id="bottom-eval"></button>
+<a href="#emr-section" id="bottom-emr"></a>
+</nav>
 
 <div class="modal-back hidden" id="modal-back">
 <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -470,6 +561,44 @@ input.name-input{font-family:inherit}
 <button type="button" class="confirm-cancel" id="confirm-cancel"></button>
 <button type="button" class="confirm-ok" id="confirm-ok"></button>
 </div>
+</div>
+</div>
+
+<div class="modal-back hidden" id="scan-back">
+<div class="modal scan-modal" role="dialog" aria-modal="true" aria-labelledby="scan-title">
+<div class="modal-head">
+<div><span class="pill blue" id="scan-tag"></span><h3 id="scan-title"></h3></div>
+<button type="button" class="close-btn" id="scan-close" aria-label="Close">✕</button>
+</div>
+<p class="scan-hint" id="scan-hint"></p>
+<p class="current-staff hidden" id="current-staff"></p>
+<div class="scan-video-wrap" id="scan-video-wrap">
+<video id="scan-video" playsinline muted></video>
+<div class="scan-frame" aria-hidden="true"></div>
+</div>
+<p class="scan-status" id="scan-status" role="status" aria-live="polite"></p>
+<div class="scan-actions">
+<button type="button" class="tool-btn hidden" id="btn-torch"></button>
+<label class="tool-btn" for="scan-photo" id="scan-photo-label"></label>
+<input type="file" id="scan-photo" accept="image/*" class="hidden">
+<button type="button" class="tool-btn hidden" id="btn-rescan"></button>
+</div>
+<div class="scan-manual">
+<label for="scan-manual-input" id="scan-manual-label"></label>
+<div class="scan-manual-row">
+<input type="text" id="scan-manual-input" autocomplete="off">
+<button type="button" class="add-bed-btn" id="btn-scan-parse"></button>
+</div>
+</div>
+<div class="scan-preview hidden" id="scan-preview">
+<h4 data-i18n="scanPreview"></h4>
+<p class="scan-preview-note" id="scan-preview-note"></p>
+<div class="preview-fields" id="preview-fields"></div>
+<button type="button" class="scan-confirm" id="btn-scan-confirm"></button>
+<button type="button" class="scan-cancel" id="btn-scan-cancel"></button>
+</div>
+<button type="button" class="logout-btn hidden" id="btn-logout"></button>
+<p class="idle-note hidden" id="idle-note"></p>
 </div>
 </div>
 
@@ -1165,6 +1294,175 @@ toastNeedOrderT:"Ilagay muna 24-oras order no.",toastNeedOrderM:"Punan order num
 }
 };
 Object.keys(BED_I18N).forEach(function(k){Object.assign(I18N[k],BED_I18N[k])});
+/* Human-factors: barcode scan, nurse sign-in, record export, credits */
+var HUMAN_I18N={
+"zh-Hant":{
+nurseGuest:"👤 未登錄｜掃碼登錄",nurseChip:function(n){return "👤 "+n},
+staffTitle:"護理人員掃碼登錄",bedScanTitle:"掃描病床條碼新增／切換",scanBedBtn:"📷 掃病床條碼",scanTag:"條碼掃描",
+scanHintBed:"將病床條碼／QR Code 對準框內。掃到後會先顯示預覽，確認床號正確才新增或切換，避免掃錯床。",
+scanHintStaff:"將工作證條碼／QR Code 對準框內。掃到後先預覽確認；登錄後，每筆紀錄都會留下操作者。",
+scanManual:"手動輸入／掃碼槍輸入（相機不可用時）",scanManualPhBed:"例：12A，或貼上條碼內容",scanManualPhStaff:"例：N12345，或貼上條碼內容",
+scanParse:"解析並預覽",scanPhoto:"🖼 從照片辨識條碼",scanRescan:"↻ 重新掃描",scanTorch:"🔦 手電筒",
+scanStarting:"正在開啟相機…",scanAiming:"相機已開啟，請將條碼對準框內…",
+scanNoDetector:"此瀏覽器不支援即時條碼辨識（常見於 iPhone Safari）。請改用下方手動輸入／掃碼槍，或換 Chrome／Android 裝置掃描。",
+scanDenied:"相機權限被拒絕或無法開啟。請允許相機權限，或改用下方手動輸入／掃碼槍。",
+scanFound:"✓ 已掃到，請確認下方預覽內容正確後再送出。",
+scanInvalid:"無法從這段內容辨識出床號／員編，請檢查後手動輸入。",
+scanPreview:"掃描預覽（可修正）",fieldBedId:"床號",fieldBedName:"病患代稱（可留空）",fieldOrder:"醫囑單號（條碼有帶才填）",fieldStaffId:"護理人員員編",fieldStaffName:"姓名（可留空）",
+scanConfirmBedNew:"✓ 確認新增並切換到此床",scanConfirmBedSwitch:"✓ 確認切換到此床",scanConfirmStaff:"✓ 確認登錄",scanCancel:"取消",
+scanBedExists:function(bed){return "此床已存在，確認後將切換到 "+bed+"，不會重複新增。"},
+scanBedNew:function(bed){return "將新增自訂床位 "+bed+" 並切換過去。請先核對床號與床邊標示一致。"},
+currentStaff:function(name,id,time){return "目前登錄："+name+"（員編 "+id+"）｜"+time+" 登錄。掃新條碼可換人登錄。"},
+staffIdleNote:"為避免共用裝置誤用他人身分，閒置 30 分鐘會自動登出；重新整理頁面後也需重新掃碼登錄。",
+logoutBtn:"登出目前護理人員",
+toastLoginT:"已登錄護理人員",toastLoginM:function(name){return name+" 已登錄，之後每筆紀錄都會留下操作者。"},
+toastLogoutT:"已登出",toastLogoutM:"操作者已清除；下一位使用者請掃自己的工作條碼登錄。",
+toastIdleT:"閒置過久，已自動登出",toastIdleM:"為避免誤用他人身分，操作者已清除。請重新掃工作條碼登錄。",
+operatorLabel:"目前操作者",operatorGuest:"未登錄（紀錄將標示「未登錄」）",
+recordOperator:function(x){return "👤 操作者："+x},systemOperator:"系統提醒",unknownOperator:"未記錄操作者",guestOperator:"未登錄",
+exportTitle:"匯出護理紀錄（臨床交班／病歷存檔）",exportScopeBed:"本床",exportScopeAll:"全部床位",
+exportCsv:"⬇ CSV（Excel）",exportTxt:"⬇ TXT（病歷文字）",exportJson:"⬇ JSON（系統匯入）",
+exportHint:function(scope,count,op,demo){return "範圍："+scope+"｜共 "+count+" 筆紀錄｜匯出者："+op+(demo?"｜⚠ 含示範資料，檔名與內容將標示 DEMO，請勿當真實病歷上傳":"")+"。匯出前請確認範圍與筆數。"},
+exportDoneT:"紀錄已匯出",exportDoneM:function(file,count){return "已下載 "+file+"，共 "+count+" 筆紀錄。"},
+exportEmptyT:"沒有可匯出的紀錄",exportEmptyM:"此範圍尚無護理紀錄，請先生成紀錄再匯出。",
+creditsTitle:"創作團隊 CC｜護理專題第二組",creditsSub:"鬆綁計時器智能 APP・由精神科 AI 海報同組組員共同創作",
+fontBtn:function(label){return "🔠 字體："+label},fontLabels:["標準","大","特大"],
+bottomScan:"📷 掃床碼",bottomEval:"📋 鬆綁評估",bottomEmr:"📄 病歷"
+},
+en:{
+nurseGuest:"👤 Not signed in | Scan badge",nurseChip:function(n){return "👤 "+n},
+staffTitle:"Nurse badge sign-in",bedScanTitle:"Scan bed barcode to add / switch",scanBedBtn:"📷 Scan bed barcode",scanTag:"Barcode scan",
+scanHintBed:"Aim the bed barcode / QR code inside the frame. A preview appears first — confirm the bed number before adding or switching, so you never pick the wrong bed.",
+scanHintStaff:"Aim your staff badge barcode / QR code inside the frame. Check the preview first; after sign-in, every note records the operator.",
+scanManual:"Type manually / scanner-gun input (if camera unavailable)",scanManualPhBed:"e.g. 12A, or paste barcode content",scanManualPhStaff:"e.g. N12345, or paste barcode content",
+scanParse:"Parse & preview",scanPhoto:"🖼 Read barcode from photo",scanRescan:"↻ Scan again",scanTorch:"🔦 Torch",
+scanStarting:"Opening camera…",scanAiming:"Camera on — aim the barcode inside the frame…",
+scanNoDetector:"This browser cannot read barcodes live (common on iPhone Safari). Type below, use a scanner gun, or scan with Chrome / an Android device.",
+scanDenied:"Camera permission denied or camera unavailable. Allow camera access, or type below / use a scanner gun.",
+scanFound:"✓ Scanned. Check the preview below before submitting.",
+scanInvalid:"Could not find a bed number / staff ID in that content. Please check and type it manually.",
+scanPreview:"Scan preview (editable)",fieldBedId:"Bed no.",fieldBedName:"Patient label (optional)",fieldOrder:"Order no. (only if in barcode)",fieldStaffId:"Staff ID",fieldStaffName:"Name (optional)",
+scanConfirmBedNew:"✓ Add & switch to this bed",scanConfirmBedSwitch:"✓ Switch to this bed",scanConfirmStaff:"✓ Confirm sign-in",scanCancel:"Cancel",
+scanBedExists:function(bed){return "This bed already exists. Confirming switches to "+bed+"; no duplicate is added."},
+scanBedNew:function(bed){return "A custom bed "+bed+" will be added and opened. First check it matches the bedside label."},
+currentStaff:function(name,id,time){return "Signed in: "+name+" (ID "+id+") since "+time+". Scan a new badge to switch user."},
+staffIdleNote:"To stop a shared device being used under someone else's identity, sign-in expires after 30 idle minutes; reloading the page also requires scanning again.",
+logoutBtn:"Sign out current nurse",
+toastLoginT:"Nurse signed in",toastLoginM:function(name){return name+" is signed in; every note will record the operator."},
+toastLogoutT:"Signed out",toastLogoutM:"Operator cleared. The next user should scan their own badge.",
+toastIdleT:"Signed out after inactivity",toastIdleM:"Operator cleared to prevent misuse of identity. Please scan your badge again.",
+operatorLabel:"Current operator",operatorGuest:"Not signed in (notes will say “not signed in”)",
+recordOperator:function(x){return "👤 Operator: "+x},systemOperator:"System reminder",unknownOperator:"Operator not recorded",guestOperator:"Not signed in",
+exportTitle:"Export nursing records (handover / filing)",exportScopeBed:"This bed",exportScopeAll:"All beds",
+exportCsv:"⬇ CSV (Excel)",exportTxt:"⬇ TXT (note text)",exportJson:"⬇ JSON (system import)",
+exportHint:function(scope,count,op,demo){return "Scope: "+scope+" | "+count+" record(s) | Exported by: "+op+(demo?" | ⚠ Includes DEMO data — filename and content are marked DEMO; do not upload as a real record":"")+". Check scope and count before exporting."},
+exportDoneT:"Records exported",exportDoneM:function(file,count){return "Downloaded "+file+" with "+count+" record(s)."},
+exportEmptyT:"No records to export",exportEmptyM:"This scope has no nursing notes yet. Generate a note first.",
+creditsTitle:"Created by CC | Nursing Project Group 2",creditsSub:"Restraint Release Timer — created by the same group as the psychiatric AI poster",
+fontBtn:function(label){return "🔠 Text: "+label},fontLabels:["Standard","Large","Extra large"],
+bottomScan:"📷 Scan bed",bottomEval:"📋 Release check",bottomEmr:"📄 Notes"
+},
+id:{
+nurseGuest:"👤 Belum masuk | Pindai kartu",nurseChip:function(n){return "👤 "+n},
+staffTitle:"Masuk dengan kartu perawat",bedScanTitle:"Pindai barcode tempat tidur",scanBedBtn:"📷 Pindai barcode tempat tidur",scanTag:"Pindai barcode",
+scanHintBed:"Arahkan barcode / QR tempat tidur ke dalam bingkai. Pratinjau muncul dulu — pastikan nomor tempat tidur sebelum menambah atau pindah, agar tidak salah tempat tidur.",
+scanHintStaff:"Arahkan barcode / QR kartu kerja ke dalam bingkai. Periksa pratinjau dulu; setelah masuk, setiap catatan mencatat operatornya.",
+scanManual:"Ketik manual / alat pemindai (bila kamera tidak bisa)",scanManualPhBed:"mis. 12A, atau tempel isi barcode",scanManualPhStaff:"mis. N12345, atau tempel isi barcode",
+scanParse:"Baca & pratinjau",scanPhoto:"🖼 Baca barcode dari foto",scanRescan:"↻ Pindai lagi",scanTorch:"🔦 Senter",
+scanStarting:"Membuka kamera…",scanAiming:"Kamera aktif — arahkan barcode ke bingkai…",
+scanNoDetector:"Browser ini tidak bisa membaca barcode langsung (umum di Safari iPhone). Ketik di bawah, pakai alat pemindai, atau pindai dengan Chrome / Android.",
+scanDenied:"Izin kamera ditolak atau kamera tidak tersedia. Izinkan kamera, atau ketik di bawah / pakai alat pemindai.",
+scanFound:"✓ Terpindai. Periksa pratinjau di bawah sebelum kirim.",
+scanInvalid:"Tidak ditemukan nomor tempat tidur / ID staf dari isi itu. Periksa dan ketik manual.",
+scanPreview:"Pratinjau pindai (bisa diubah)",fieldBedId:"No. tempat tidur",fieldBedName:"Label pasien (boleh kosong)",fieldOrder:"No. instruksi (bila ada di barcode)",fieldStaffId:"ID perawat",fieldStaffName:"Nama (boleh kosong)",
+scanConfirmBedNew:"✓ Tambah & pindah ke tempat tidur ini",scanConfirmBedSwitch:"✓ Pindah ke tempat tidur ini",scanConfirmStaff:"✓ Konfirmasi masuk",scanCancel:"Batal",
+scanBedExists:function(bed){return "Tempat tidur ini sudah ada. Konfirmasi akan pindah ke "+bed+"; tidak ditambah duplikat."},
+scanBedNew:function(bed){return "Tempat tidur kustom "+bed+" akan ditambah dan dibuka. Cek dulu cocok dengan label di sisi tempat tidur."},
+currentStaff:function(name,id,time){return "Masuk sebagai: "+name+" (ID "+id+") sejak "+time+". Pindai kartu baru untuk ganti pengguna."},
+staffIdleNote:"Agar perangkat bersama tidak dipakai atas nama orang lain, sesi berakhir setelah 30 menit diam; memuat ulang halaman juga perlu pindai lagi.",
+logoutBtn:"Keluar dari perawat saat ini",
+toastLoginT:"Perawat sudah masuk",toastLoginM:function(name){return name+" sudah masuk; setiap catatan akan mencatat operator."},
+toastLogoutT:"Sudah keluar",toastLogoutM:"Operator dihapus. Pengguna berikutnya pindai kartunya sendiri.",
+toastIdleT:"Keluar karena tidak aktif",toastIdleM:"Operator dihapus agar identitas tidak disalahgunakan. Pindai kartu lagi.",
+operatorLabel:"Operator saat ini",operatorGuest:"Belum masuk (catatan ditandai “belum masuk”)",
+recordOperator:function(x){return "👤 Operator: "+x},systemOperator:"Pengingat sistem",unknownOperator:"Operator tidak tercatat",guestOperator:"Belum masuk",
+exportTitle:"Ekspor catatan keperawatan (serah terima / arsip)",exportScopeBed:"Tempat tidur ini",exportScopeAll:"Semua tempat tidur",
+exportCsv:"⬇ CSV (Excel)",exportTxt:"⬇ TXT (teks catatan)",exportJson:"⬇ JSON (impor sistem)",
+exportHint:function(scope,count,op,demo){return "Lingkup: "+scope+" | "+count+" catatan | Diekspor oleh: "+op+(demo?" | ⚠ Mengandung data DEMO — nama file & isi ditandai DEMO; jangan unggah sebagai rekam asli":"")+". Periksa lingkup dan jumlah sebelum ekspor."},
+exportDoneT:"Catatan diekspor",exportDoneM:function(file,count){return "Terunduh "+file+" berisi "+count+" catatan."},
+exportEmptyT:"Tidak ada catatan untuk diekspor",exportEmptyM:"Lingkup ini belum punya catatan. Buat catatan dulu.",
+creditsTitle:"Dibuat oleh CC | Kelompok 2 Proyek Keperawatan",creditsSub:"Timer Pelepasan Ikatan — dibuat kelompok yang sama dengan poster AI psikiatri",
+fontBtn:function(label){return "🔠 Teks: "+label},fontLabels:["Standar","Besar","Sangat besar"],
+bottomScan:"📷 Pindai bed",bottomEval:"📋 Cek pelepasan",bottomEmr:"📄 Catatan"
+},
+vi:{
+nurseGuest:"👤 Chưa đăng nhập | Quét thẻ",nurseChip:function(n){return "👤 "+n},
+staffTitle:"Đăng nhập bằng thẻ điều dưỡng",bedScanTitle:"Quét mã giường để thêm / chuyển",scanBedBtn:"📷 Quét mã giường",scanTag:"Quét mã vạch",
+scanHintBed:"Đưa mã vạch / QR của giường vào khung. Xem trước sẽ hiện trước — xác nhận số giường rồi mới thêm hoặc chuyển, tránh nhầm giường.",
+scanHintStaff:"Đưa mã vạch / QR thẻ nhân viên vào khung. Kiểm tra xem trước; sau khi đăng nhập, mọi ghi chép đều ghi người thao tác.",
+scanManual:"Nhập tay / máy quét (khi không dùng được camera)",scanManualPhBed:"vd. 12A, hoặc dán nội dung mã",scanManualPhStaff:"vd. N12345, hoặc dán nội dung mã",
+scanParse:"Đọc & xem trước",scanPhoto:"🖼 Đọc mã từ ảnh",scanRescan:"↻ Quét lại",scanTorch:"🔦 Đèn pin",
+scanStarting:"Đang mở camera…",scanAiming:"Camera đã mở — đưa mã vào khung…",
+scanNoDetector:"Trình duyệt này không đọc mã trực tiếp được (thường gặp ở Safari iPhone). Nhập bên dưới, dùng máy quét, hoặc quét bằng Chrome / Android.",
+scanDenied:"Camera bị từ chối hoặc không mở được. Cho phép camera, hoặc nhập bên dưới / dùng máy quét.",
+scanFound:"✓ Đã quét. Kiểm tra xem trước bên dưới trước khi gửi.",
+scanInvalid:"Không tìm thấy số giường / mã nhân viên trong nội dung đó. Kiểm tra và nhập tay.",
+scanPreview:"Xem trước khi quét (sửa được)",fieldBedId:"Số giường",fieldBedName:"Nhãn bệnh nhân (có thể trống)",fieldOrder:"Số y lệnh (nếu có trong mã)",fieldStaffId:"Mã điều dưỡng",fieldStaffName:"Tên (có thể trống)",
+scanConfirmBedNew:"✓ Thêm & chuyển đến giường này",scanConfirmBedSwitch:"✓ Chuyển đến giường này",scanConfirmStaff:"✓ Xác nhận đăng nhập",scanCancel:"Hủy",
+scanBedExists:function(bed){return "Giường này đã có. Xác nhận sẽ chuyển đến "+bed+"; không thêm trùng."},
+scanBedNew:function(bed){return "Sẽ thêm giường tự chọn "+bed+" và mở giường đó. Kiểm tra khớp nhãn đầu giường trước."},
+currentStaff:function(name,id,time){return "Đã đăng nhập: "+name+" (mã "+id+") từ "+time+". Quét thẻ mới để đổi người dùng."},
+staffIdleNote:"Để tránh dùng chung thiết bị dưới tên người khác, phiên hết hạn sau 30 phút không hoạt động; tải lại trang cũng cần quét lại.",
+logoutBtn:"Đăng xuất điều dưỡng hiện tại",
+toastLoginT:"Đã đăng nhập điều dưỡng",toastLoginM:function(name){return name+" đã đăng nhập; mọi ghi chép sẽ ghi người thao tác."},
+toastLogoutT:"Đã đăng xuất",toastLogoutM:"Đã xóa người thao tác. Người tiếp theo quét thẻ của mình.",
+toastIdleT:"Đăng xuất do không hoạt động",toastIdleM:"Đã xóa người thao tác để tránh dùng nhầm danh tính. Quét lại thẻ.",
+operatorLabel:"Người thao tác hiện tại",operatorGuest:"Chưa đăng nhập (ghi chép ghi “chưa đăng nhập”)",
+recordOperator:function(x){return "👤 Người thao tác: "+x},systemOperator:"Nhắc hệ thống",unknownOperator:"Chưa ghi người thao tác",guestOperator:"Chưa đăng nhập",
+exportTitle:"Xuất ghi chép điều dưỡng (bàn giao / lưu hồ sơ)",exportScopeBed:"Giường này",exportScopeAll:"Mọi giường",
+exportCsv:"⬇ CSV (Excel)",exportTxt:"⬇ TXT (văn bản ghi chép)",exportJson:"⬇ JSON (nhập hệ thống)",
+exportHint:function(scope,count,op,demo){return "Phạm vi: "+scope+" | "+count+" ghi chép | Người xuất: "+op+(demo?" | ⚠ Có dữ liệu MẪU — tên file & nội dung ghi DEMO; đừng tải lên như hồ sơ thật":"")+". Kiểm tra phạm vi và số lượng trước khi xuất."},
+exportDoneT:"Đã xuất ghi chép",exportDoneM:function(file,count){return "Đã tải "+file+" gồm "+count+" ghi chép."},
+exportEmptyT:"Không có ghi chép để xuất",exportEmptyM:"Phạm vi này chưa có ghi chép. Tạo ghi chép trước.",
+creditsTitle:"Sáng tạo bởi CC | Nhóm 2 Chuyên đề Điều dưỡng",creditsSub:"Đồng hồ tháo cố định — cùng nhóm với poster AI tâm thần",
+fontBtn:function(label){return "🔠 Chữ: "+label},fontLabels:["Thường","Lớn","Rất lớn"],
+bottomScan:"📷 Quét giường",bottomEval:"📋 Kiểm tra tháo",bottomEmr:"📄 Ghi chép"
+},
+tl:{
+nurseGuest:"👤 Hindi naka-login | I-scan badge",nurseChip:function(n){return "👤 "+n},
+staffTitle:"Nurse badge login",bedScanTitle:"I-scan bed barcode para magdagdag / lumipat",scanBedBtn:"📷 I-scan bed barcode",scanTag:"Barcode scan",
+scanHintBed:"Itutok bed barcode / QR code sa loob ng frame. Lalabas muna preview — kumpirmahin bed number bago magdagdag o lumipat, para hindi maling kama.",
+scanHintStaff:"Itutok staff badge barcode / QR code sa frame. I-check muna preview; pag naka-login, bawat tala ay may operator.",
+scanManual:"Manual type / scanner gun (kung walang camera)",scanManualPhBed:"hal. 12A, o i-paste barcode content",scanManualPhStaff:"hal. N12345, o i-paste barcode content",
+scanParse:"Basahin & preview",scanPhoto:"🖼 Basahin barcode sa photo",scanRescan:"↻ I-scan ulit",scanTorch:"🔦 Torch",
+scanStarting:"Binubuksan camera…",scanAiming:"Bukas camera — itutok barcode sa frame…",
+scanNoDetector:"Hindi kayang magbasa ng barcode live ng browser na ito (karaniwan sa iPhone Safari). Mag-type sa ibaba, gumamit scanner gun, o mag-scan sa Chrome / Android.",
+scanDenied:"Tinanggihan camera permission o walang camera. Payagan camera, o mag-type sa ibaba / gumamit scanner gun.",
+scanFound:"✓ Na-scan. I-check preview sa ibaba bago isumite.",
+scanInvalid:"Walang bed number / staff ID sa content na iyon. I-check at manual i-type.",
+scanPreview:"Scan preview (pwedeng baguhin)",fieldBedId:"Bed no.",fieldBedName:"Label pasyente (pwedeng blanko)",fieldOrder:"Order no. (kung nasa barcode)",fieldStaffId:"Staff ID",fieldStaffName:"Pangalan (pwedeng blanko)",
+scanConfirmBedNew:"✓ Idagdag & lumipat sa kamang ito",scanConfirmBedSwitch:"✓ Lumipat sa kamang ito",scanConfirmStaff:"✓ Kumpirmahin login",scanCancel:"Kanselahin",
+scanBedExists:function(bed){return "May ganitong kama na. Pag kinumpirma, lilipat sa "+bed+"; walang duplicate."},
+scanBedNew:function(bed){return "Magdadagdag custom na kama "+bed+" at bubuksan ito. I-check muna tugma sa bedside label."},
+currentStaff:function(name,id,time){return "Naka-login: "+name+" (ID "+id+") mula "+time+". Mag-scan bagong badge para magpalit user."},
+staffIdleNote:"Para hindi magamit shared device sa identity ng iba, nag-e-expire login pag 30 minutong walang galaw; pag ni-reload pahina, kailangan ulit mag-scan.",
+logoutBtn:"I-logout kasalukuyang nurse",
+toastLoginT:"Naka-login na nurse",toastLoginM:function(name){return name+" naka-login; bawat tala ay may operator."},
+toastLogoutT:"Naka-logout",toastLogoutM:"Nabura operator. Susunod na user, i-scan sariling badge.",
+toastIdleT:"Na-logout dahil walang galaw",toastIdleM:"Nabura operator para hindi magamit identity ng iba. I-scan ulit badge.",
+operatorLabel:"Kasalukuyang operator",operatorGuest:"Hindi naka-login (tala ay “hindi naka-login”)",
+recordOperator:function(x){return "👤 Operator: "+x},systemOperator:"System reminder",unknownOperator:"Walang naitalang operator",guestOperator:"Hindi naka-login",
+exportTitle:"I-export nursing records (handover / filing)",exportScopeBed:"Kamang ito",exportScopeAll:"Lahat ng kama",
+exportCsv:"⬇ CSV (Excel)",exportTxt:"⬇ TXT (note text)",exportJson:"⬇ JSON (system import)",
+exportHint:function(scope,count,op,demo){return "Scope: "+scope+" | "+count+" record | Nag-export: "+op+(demo?" | ⚠ May DEMO data — filename at content may markang DEMO; huwag i-upload bilang totoong record":"")+". I-check scope at bilang bago mag-export."},
+exportDoneT:"Na-export records",exportDoneM:function(file,count){return "Na-download "+file+" na may "+count+" record."},
+exportEmptyT:"Walang record na ie-export",exportEmptyM:"Wala pang nursing note sa scope na ito. Gumawa muna ng tala.",
+creditsTitle:"Gawa ng CC | Nursing Project Group 2",creditsSub:"Restraint Release Timer — gawa ng parehong grupo ng psychiatric AI poster",
+fontBtn:function(label){return "🔠 Text: "+label},fontLabels:["Standard","Malaki","Pinakamalaki"],
+bottomScan:"📷 Scan bed",bottomEval:"📋 Release check",bottomEmr:"📄 Tala"
+}
+};
+Object.keys(HUMAN_I18N).forEach(function(k){Object.assign(I18N[k],HUMAN_I18N[k])});
 
 
 /* Bilingual EMR vocabulary (always zh + en, independent of UI language) */
@@ -1191,6 +1489,10 @@ var TWO_HOURS=7200,TEN_MINS=600,PAUSE_ALERT_SEC=900,STORE_KEY="restraint-release
 var lang="zh-Hant",activeBedId="01A",beds={},resetArmed=false,resetTimer=null;
 var audioUnlocked=false,pendingAlertSound=false,wakeEnabled=true,wakeSentinel=null,pendingConfirm=null,globalAlertSig="";
 var modalParts=[];
+var CREATORS="1 王書庭、8 李家誼、19 張馨勻、24 陳羽真、26 陳彣婕、40 葉品岑、44 蔡采靜";
+var nurse=null,lastActivity=Date.now(),IDLE_LOGOUT_MS=30*60*1000;
+var exportScope="bed",fontStep=0,FONT_SCALES=[1,1.15,1.3];
+var scanMode="bed",scanStream=null,scanTimer=null,scanBusy=false,scanReturnFocus=null,torchOn=false;
 function t(){return I18N[lang]||I18N["zh-Hant"]}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function pad(n){return String(n).padStart(2,"0")}
@@ -1219,8 +1521,15 @@ if(bed.status==="running"||bed.status==="expired")return Math.max(0,(bed.endAt-D
 if(bed.status==="paused")return bed.pausedRemaining||0;
 return 0;
 }
-function makeNote(tagZh,tagEn,zh,en,red,ts){
-return{ts:ts||Date.now(),tagZh:tagZh,tagEn:tagEn,zh:zh,en:en,red:!!red};
+function makeNote(tagZh,tagEn,zh,en,red,ts,operator){
+return{ts:ts||Date.now(),tagZh:tagZh,tagEn:tagEn,zh:zh,en:en,red:!!red,
+operator:operator!==undefined?operator:(nurse?{id:nurse.id,name:nurse.name||""}:null)};
+}
+function operatorText(n,L){
+if(n&&n.operator==="system")return L.systemOperator;
+if(n&&n.operator&&(n.operator.id||n.operator.name))return (n.operator.name?n.operator.name+" ":"")+"("+n.operator.id+")";
+if(n&&"operator" in n)return L.guestOperator;
+return L.unknownOperator;
 }
 function demoState(){
 var now=Date.now();
@@ -1367,6 +1676,32 @@ clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("s
 }
 /* ================= Render ================= */
 function activeBed(){return beds[activeBedId]}
+function nurseDisplay(){return nurse?(nurse.name||nurse.id):""}
+function renderNurseChip(){
+var L=t(),chip=document.getElementById("nurse-chip");if(!chip)return;
+chip.textContent=nurse?L.nurseChip(nurseDisplay()):L.nurseGuest;
+chip.classList.toggle("on",!!nurse);
+chip.setAttribute("aria-label",nurse?L.currentStaff(nurseDisplay(),nurse.id,fmtClock(nurse.signedAt)):L.staffTitle);
+}
+function exportBeds(){
+return exportScope==="all"?Object.keys(beds).map(function(id){return beds[id]}):[activeBed()];
+}
+function exportNotes(bed){
+return bed.notes.filter(function(n){return !isSimNote(n)}).slice().sort(function(a,b){return a.ts-b.ts});
+}
+function renderExportPanel(){
+var L=t();if(!document.getElementById("export-hint"))return;
+var list=exportBeds(),count=0,demo=false;
+list.forEach(function(b){count+=exportNotes(b).length;if(!b.custom)demo=true});
+var scopeTxt=exportScope==="all"?L.exportScopeAll:(L.exportScopeBed+" "+bedLabel(activeBed()));
+var opTxt=nurse?nurseDisplay()+" ("+nurse.id+")":L.guestOperator;
+document.getElementById("export-hint").textContent=L.exportHint(scopeTxt,count,opTxt,demo);
+var ol=document.getElementById("operator-line");
+ol.textContent=L.operatorLabel+"："+(nurse?opTxt:L.operatorGuest);
+ol.classList.toggle("guest",!nurse);
+document.getElementById("export-scope-bed").setAttribute("aria-pressed",String(exportScope==="bed"));
+document.getElementById("export-scope-all").setAttribute("aria-pressed",String(exportScope==="all"));
+}
 function renderLangBar(){
 document.getElementById("lang-bar").innerHTML=LANGS.map(function(l){
 return '<button type="button" class="lang-btn" data-lang="'+l.code+'" aria-pressed="'+(lang===l.code)+'">'+esc(l.label)+"<small>"+esc(l.sub)+"</small></button>";
@@ -1408,6 +1743,19 @@ renderModalParts();
 if(!document.getElementById("modal-back").classList.contains("hidden"))renderModalTexts();
 renderConfirm();
 renderReminderBar();
+renderNurseChip();
+document.getElementById("btn-scan-bed").textContent=L.scanBedBtn;
+document.getElementById("btn-font").textContent=L.fontBtn(L.fontLabels[fontStep]);
+document.getElementById("bottom-scan").textContent=L.bottomScan;
+document.getElementById("bottom-eval").textContent=L.bottomEval;
+document.getElementById("bottom-emr").textContent=L.bottomEmr;
+document.getElementById("export-scope-bed").textContent=L.exportScopeBed;
+document.getElementById("export-scope-all").textContent=L.exportScopeAll;
+document.getElementById("btn-export-csv").textContent=L.exportCsv;
+document.getElementById("btn-export-txt").textContent=L.exportTxt;
+document.getElementById("btn-export-json").textContent=L.exportJson;
+renderExportPanel();
+if(!document.getElementById("scan-back").classList.contains("hidden"))renderScanStatic();
 document.getElementById("nav3").innerHTML=L.nav.map(function(n,i){
 var cls=i===0?"first":(i===2?"third":"");
 return '<a href="#step-'+(i+1)+'" class="'+cls+'"><span class="nav-num">'+(i+1)+'</span><span><b>'+esc(n[0])+'</b><span class="sub">'+esc(n[1])+"</span></span></a>";
@@ -1582,6 +1930,8 @@ var pauseBtn=document.getElementById("btn-pause");
 var pauseTxt=bed.status==="paused"?L.resume:L.pause;
 if(pauseBtn.textContent!==pauseTxt)pauseBtn.textContent=pauseTxt;
 pauseBtn.disabled=(bed.status==="released"||bed.status==="expired");
+var bottomPause=document.getElementById("bottom-pause");
+if(bottomPause){if(bottomPause.textContent!==pauseTxt)bottomPause.textContent=pauseTxt;bottomPause.disabled=pauseBtn.disabled}
 var evalBtn=document.getElementById("btn-eval");
 if(evalBtn.textContent!==L.evalBtn)evalBtn.textContent=L.evalBtn;
 var win=document.getElementById("window-label");
@@ -1635,9 +1985,10 @@ save();renderEmr();
 });
 var notes=bed.notes.filter(function(n){return !isSimNote(n)}).slice().reverse();
 document.getElementById("emr-timeline").innerHTML=notes.map(function(n){
-return '<article class="note'+(n.red?" red-note":"")+'"><div class="note-meta"><span class="note-time">'+esc(fmtClock(n.ts))+'</span><span class="note-tag">'+esc(n.tagZh)+" / "+esc(n.tagEn)+'</span><span class="note-bed">'+esc(bedLabel(bed)+'｜'+(bed.custom?L.customTag:L.demoTag))+'</span></div>'
+return '<article class="note'+(n.red?" red-note":"")+'"><div class="note-meta"><span class="note-time">'+esc(fmtClock(n.ts))+'</span><span class="note-tag">'+esc(n.tagZh)+" / "+esc(n.tagEn)+'</span><span class="note-operator">'+esc(L.recordOperator(operatorText(n,L)))+'</span><span class="note-bed">'+esc(bedLabel(bed)+'｜'+(bed.custom?L.customTag:L.demoTag))+'</span></div>'
 +'<p><span class="lang-tag zh">中文</span>'+esc(n.zh)+'</p><p class="en"><span class="lang-tag en">EN</span>'+esc(n.en)+"</p></article>";
 }).join("");
+renderExportPanel();
 }
 function renderAll(){renderLangBar();renderStatic();renderBedControls();renderStep1();renderStep2();renderStep3();renderEmr();renderGlobalAlerts();updateWakeLock()}
 /* ================= Actions ================= */
@@ -1871,8 +2222,10 @@ save();playChime("soft");renderAll();showToast(L.toastGeneratedT,L.toastGenerate
 }
 function copyEmr(){
 var L=t(),bed=activeBed();
-var text=(bed.custom?"["+bedLabel(bed)+"｜自訂床位 / Custom bed — 自行輸入資料，請確認床號正確 / User-entered data; verify bed number]\n":"["+bedLabel(bed)+"｜示範病患 / DEMO PATIENT — 示範紀錄，非真實病歷 / Demo notes, not a real record]\n")+bed.notes.filter(function(n){return !isSimNote(n)}).map(function(n){
-return "["+fmtClock(n.ts)+" "+n.tagZh+" / "+n.tagEn+"]\n中文："+n.zh+"\nEN: "+n.en;
+var text=(bed.custom?"["+bedLabel(bed)+"｜自訂床位 / Custom bed — 自行輸入資料，請確認床號正確 / User-entered data; verify bed number]\n":"["+bedLabel(bed)+"｜示範病患 / DEMO PATIENT — 示範紀錄，非真實病歷 / Demo notes, not a real record]\n")
++"匯出者 / Exported by："+(nurse?nurseDisplay()+" ("+nurse.id+")":"未登錄 / Not signed in")+"｜"+fmtClock(Date.now())+"\n\n"
++bed.notes.filter(function(n){return !isSimNote(n)}).map(function(n){
+return "["+fmtClock(n.ts)+" "+n.tagZh+" / "+n.tagEn+"] 操作者/Operator："+operatorText(n,I18N["zh-Hant"])+"\n中文："+n.zh+"\nEN: "+n.en;
 }).join("\n\n");
 function done(){showToast(L.toastCopiedT,L.toastCopiedM(bedLabel(bed)),false)}
 function fallback(){
@@ -2111,9 +2464,331 @@ return;
 }
 if(!fivePOk)setTimeout(function(){showToast(L.toastFivePT,L.toastFivePM,true)},600);
 }
+/* ================= Record export (CSV / TXT / JSON download) ================= */
+function fmtFull(ts){var d=new Date(ts);return d.getFullYear()+"/"+pad(d.getMonth()+1)+"/"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())}
+function bedStatusPair(bed){
+if(bed.status==="expired")return["已到期，需立即鬆綁評估","Expired — release assessment due"];
+if(bed.status==="paused")return["暫停觀察中","Paused for observation"];
+if(bed.status==="running")return[remainingSec(bed)<=TEN_MINS?"計時中（剩 10 分鐘預警）":"計時中",remainingSec(bed)<=TEN_MINS?"Counting down (10-minute warning)":"Counting down"];
+return["已終止約束／未約束","Restraint ended / not restrained"];
+}
+function buildExportData(){
+var list=exportBeds(),demo=false,count=0;
+var bedsOut=list.map(function(bed){
+var notes=exportNotes(bed);count+=notes.length;if(!bed.custom)demo=true;
+var st=bedStatusPair(bed);
+return{bedId:bed.id,patientLabel:bed.name||"",dataType:bed.custom?"custom":"demo",
+dataTypeZh:bed.custom?"自訂床位（自行輸入）":"示範資料（非真實病歷）",
+orderNo:bed.orderNo||"",consentZh:EMR.consentZh[bed.consentIdx],consentEn:EMR.consentEn[bed.consentIdx],
+rass:bed.rass,status:bed.status,statusZh:st[0],statusEn:st[1],
+sitesZh:bed.parts.length?partsText(bed.parts,EMR.partsZh):"無（已鬆綁）",
+sitesEn:bed.parts.length?partsTextEn(bed.parts):"none (released)",
+startedAt:bed.startAt?new Date(bed.startAt).toISOString():null,
+dueAt:bed.endAt?new Date(bed.endAt).toISOString():null,
+remaining:bed.status==="released"?"00:00:00":fmtHMS(remainingSec(bed)),
+notes:notes.map(function(n){
+var op=n.operator==="system"?{id:"SYSTEM",name:"系統提醒 / System reminder"}
+:(n.operator&&n.operator.id?{id:n.operator.id,name:n.operator.name||""}:null);
+return{time:fmtFull(n.ts),timeISO:new Date(n.ts).toISOString(),typeZh:n.tagZh,typeEn:n.tagEn,
+noteZh:n.zh,noteEn:n.en,operator:op};
+})};
+});
+return{exportedAt:new Date().toISOString(),exportedAtLocal:fmtFull(Date.now()),
+exportedBy:nurse?{id:nurse.id,name:nurse.name||""}:null,
+scope:exportScope,demoDataIncluded:demo,recordCount:count,
+credits:"護理專題第二組 CC｜"+CREATORS,beds:bedsOut};
+}
+function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
+function exportCsvText(data){
+var head=["床號 BedNo","病患代稱 PatientLabel","資料類型 DataType","醫囑單號 OrderNo","紀錄時間 RecordTime","紀錄時間ISO RecordTimeISO","類型(中) TypeZh","類型(英) TypeEn","護理紀錄(中) NoteZh","護理紀錄(英) NoteEn","操作者員編 OperatorId","操作者姓名 OperatorName","目前狀態(中) CurrentStatusZh","目前狀態(英) CurrentStatusEn","RASS","約束部位 Sites","知情同意 Consent"];
+var lines=[head.map(csvCell).join(",")];
+data.beds.forEach(function(b){
+b.notes.forEach(function(n){
+lines.push([b.bedId,b.patientLabel,b.dataTypeZh,b.orderNo,n.time,n.timeISO,n.typeZh,n.typeEn,n.noteZh,n.noteEn,
+n.operator?n.operator.id:"未登錄",n.operator?n.operator.name:"",b.statusZh,b.statusEn,rassLabel(b.rass),b.sitesZh,b.consentZh].map(csvCell).join(","));
+});
+});
+return "\uFEFF"+lines.join("\r\n");
+}
+function exportTxtText(data){
+var out=[];
+out.push("鬆綁計時器智能 APP｜護理紀錄匯出 / Restraint Release Timer — Nursing Record Export");
+out.push("匯出時間 / Exported at："+data.exportedAtLocal);
+out.push("匯出者 / Exported by："+(data.exportedBy?(data.exportedBy.name?data.exportedBy.name+" ":"")+"("+data.exportedBy.id+")":"未登錄 / Not signed in"));
+out.push("範圍 / Scope："+(data.scope==="all"?"全部床位 / All beds":"本床 / This bed")+"｜共 "+data.recordCount+" 筆 / "+data.recordCount+" record(s)");
+if(data.demoDataIncluded)out.push("⚠ 含示範資料 DEMO DATA：示範病患紀錄不是真實病歷，請勿當作臨床紀錄上傳。/ Demo notes are not real medical records; do not upload as clinical records.");
+out.push("創作團隊 / Credits："+data.credits);
+data.beds.forEach(function(b){
+out.push("");
+out.push("==================================================");
+out.push("床號 / Bed："+b.bedId+(b.patientLabel?"｜"+b.patientLabel:"")+"｜"+b.dataTypeZh);
+out.push("交班摘要 / Handover：狀態 "+b.statusZh+" / "+b.statusEn+"｜部位 "+b.sitesZh+" / "+b.sitesEn+"｜RASS "+rassLabel(b.rass)+"｜剩餘 "+b.remaining+(b.dueAt?"｜到期 "+fmtFull(new Date(b.dueAt).getTime()):""));
+out.push("醫囑單號 / Order："+(b.orderNo||"（未填）")+"｜知情同意 / Consent："+b.consentZh+" / "+b.consentEn);
+out.push("--------------------------------------------------");
+if(!b.notes.length)out.push("（此床尚無紀錄 / No records for this bed）");
+b.notes.forEach(function(n){
+out.push("["+n.time+"｜"+n.typeZh+" / "+n.typeEn+"] 操作者/Operator："+(n.operator?((n.operator.name?n.operator.name+" ":"")+"("+n.operator.id+")"):"未登錄 / Not signed in"));
+out.push("中文："+n.noteZh);
+out.push("EN: "+n.noteEn);
+out.push("");
+});
+});
+return out.join("\n");
+}
+function downloadText(content,filename,mime){
+var blob=new Blob([content],{type:mime});
+var url=URL.createObjectURL(blob);
+var a=document.createElement("a");
+a.href=url;a.download=filename;document.body.appendChild(a);a.click();
+document.body.removeChild(a);
+setTimeout(function(){URL.revokeObjectURL(url)},4000);
+}
+function exportRecords(format){
+var L=t(),data=buildExportData();
+if(!data.recordCount){showToast(L.exportEmptyT,L.exportEmptyM,true);return}
+var d=new Date();
+var stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes());
+var scopeName=exportScope==="all"?"all-beds":activeBed().id.replace(/[^A-Za-z0-9\-_]/g,"");
+var filename=(data.demoDataIncluded?"DEMO_":"")+"restraint-records_"+scopeName+"_"+stamp+"."+format;
+if(format==="csv")downloadText(exportCsvText(data),filename,"text/csv;charset=utf-8");
+else if(format==="json")downloadText(JSON.stringify(data,null,2),filename,"application/json;charset=utf-8");
+else downloadText(exportTxtText(data),filename,"text/plain;charset=utf-8");
+showToast(L.exportDoneT,L.exportDoneM(filename,data.recordCount),false);
+}
+/* ================= Barcode scan: bed add/switch + nurse sign-in ================= */
+function scanStatus(msg,kind){
+var el=document.getElementById("scan-status");
+el.textContent=msg;el.className="scan-status"+(kind?" "+kind:"");
+}
+function pickField(obj,keys){
+for(var i=0;i<keys.length;i++){if(obj&&obj[keys[i]]!=null&&String(obj[keys[i]]).trim()!=="")return String(obj[keys[i]]).trim()}
+return "";
+}
+function parseScanPayload(raw,mode){
+raw=String(raw||"").trim();if(!raw)return null;
+var data={},isUrl=/^https?:\/\//i.test(raw),isJson=/^[\{\[]/.test(raw);
+if(isJson){
+try{var obj=JSON.parse(raw);if(Array.isArray(obj))obj=obj[0]||{};data=obj||{}}catch(e){data={}}
+}else if(isUrl){
+try{var u=new URL(raw);u.searchParams.forEach(function(v,k){data[k]=v})}catch(e){}
+}
+var kv={},m,re=/([A-Za-z\u4e00-\u9fff]+)\s*[:=]\s*([^;|,\n]+)/g;
+while((m=re.exec(raw))!==null){kv[m[1].toLowerCase()]=m[2].trim()}
+var segs=raw.split(/[|;\t\n]/).map(function(s){return s.trim()}).filter(function(s){return s!==""});
+function cleanName(s){return String(s||"").replace(/\s+/g," ").trim().slice(0,30)}
+if(mode==="bed"){
+var id=pickField(data,["bed","bedId","bedNo","bed_number","bedNumber","id"])||kv.bed||kv.bedid||kv.bedno||kv["床號"]||kv.id||"";
+var name=pickField(data,["name","patient","patientName","label","patientLabel"])||kv.name||kv.patient||kv["姓名"]||kv["代稱"]||"";
+var order=pickField(data,["order","orderNo","orderId","order_number"])||kv.order||kv.orderno||kv.orderid||kv["醫囑"]||kv["醫囑單號"]||"";
+if(!id&&!isUrl&&!isJson)id=segs[0]||"";
+if(!name&&segs.length>1&&!/^ord[-_ ]/i.test(segs[1])&&segs[1].indexOf(":")<0)name=segs[1];
+if(!order){for(var i=1;i<segs.length;i++){if(/^ord[-_]/i.test(segs[i])){order=segs[i];break}}}
+if(!order&&segs.length>2&&name===segs[1])order=segs[2];
+id=id.replace(/^bed\s*[-:#]?\s*/i,"").replace(/[^A-Za-z0-9\-_]/g,"").toUpperCase().slice(0,20);
+if(!id)return null;
+return{id:id,name:cleanName(name),order:String(order||"").trim().slice(0,40)};
+}
+var sid=pickField(data,["staffId","employeeId","userId","id","code","staff","nurseId"])||kv.staffid||kv.employeeid||kv.userid||kv.id||kv.code||kv["員編"]||kv["工號"]||"";
+var sname=pickField(data,["name","staffName","nurseName","userName"])||kv.name||kv["姓名"]||"";
+if(!sid&&!isUrl&&!isJson)sid=segs[0]||"";
+if(!sname&&segs.length>1&&segs[1].indexOf(":")<0)sname=segs[1];
+sid=sid.replace(/^(staff|nurse|id)\s*[-:#]?\s*/i,"").replace(/[^A-Za-z0-9\-_]/g,"").slice(0,30);
+if(!sid)return null;
+return{id:sid,name:cleanName(sname)};
+}
+function renderScanStatic(){
+var L=t();
+document.getElementById("scan-tag").textContent=L.scanTag;
+document.getElementById("scan-title").textContent=scanMode==="bed"?L.bedScanTitle:L.staffTitle;
+document.getElementById("scan-hint").textContent=scanMode==="bed"?L.scanHintBed:L.scanHintStaff;
+document.getElementById("scan-manual-label").textContent=L.scanManual;
+document.getElementById("scan-manual-input").placeholder=scanMode==="bed"?L.scanManualPhBed:L.scanManualPhStaff;
+document.getElementById("btn-scan-parse").textContent=L.scanParse;
+document.getElementById("scan-photo-label").textContent=L.scanPhoto;
+document.getElementById("btn-rescan").textContent=L.scanRescan;
+document.getElementById("btn-torch").textContent=L.scanTorch;
+document.getElementById("btn-scan-cancel").textContent=L.scanCancel;
+document.getElementById("scan-close").setAttribute("aria-label",L.menuClose);
+var cs=document.getElementById("current-staff");
+if(scanMode==="staff"&&nurse){
+cs.textContent=L.currentStaff(nurseDisplay(),nurse.id,fmtClock(nurse.signedAt));
+cs.classList.remove("hidden");
+}else cs.classList.add("hidden");
+var lo=document.getElementById("btn-logout");
+lo.textContent=L.logoutBtn;
+lo.classList.toggle("hidden",!(scanMode==="staff"&&nurse));
+var idle=document.getElementById("idle-note");
+idle.textContent=L.staffIdleNote;
+idle.classList.toggle("hidden",scanMode!=="staff");
+updateScanPreviewNote();
+}
+function previewField(id,label,value){
+return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><input type="text" id="'+id+'" aria-label="'+esc(label)+'" autocomplete="off" value="'+esc(value)+'"></div>';
+}
+function showScanPreview(parsed){
+var L=t();
+var fields=document.getElementById("preview-fields");
+if(scanMode==="bed"){
+fields.innerHTML=previewField("pv-bed-id",L.fieldBedId,parsed.id)
++previewField("pv-bed-name",L.fieldBedName,parsed.name||"")
++previewField("pv-order",L.fieldOrder,parsed.order||"");
+document.getElementById("pv-bed-id").addEventListener("input",updateScanPreviewNote);
+}else{
+fields.innerHTML=previewField("pv-staff-id",L.fieldStaffId,parsed.id)
++previewField("pv-staff-name",L.fieldStaffName,parsed.name||"");
+}
+document.getElementById("scan-preview").classList.remove("hidden");
+document.getElementById("btn-rescan").classList.remove("hidden");
+updateScanPreviewNote();
+}
+function updateScanPreviewNote(){
+var L=t(),note=document.getElementById("scan-preview-note"),btn=document.getElementById("btn-scan-confirm");
+if(!note||document.getElementById("scan-preview").classList.contains("hidden"))return;
+if(scanMode==="bed"){
+var idEl=document.getElementById("pv-bed-id");if(!idEl)return;
+var id=idEl.value.trim().toUpperCase(),exists=null;
+Object.keys(beds).forEach(function(k){if(k.toUpperCase()===id)exists=k});
+note.textContent=exists?L.scanBedExists(bedLabel(beds[exists])):L.scanBedNew(id||"—");
+btn.textContent=exists?L.scanConfirmBedSwitch:L.scanConfirmBedNew;
+}else{
+note.textContent=L.scanHintStaff;
+btn.textContent=L.scanConfirmStaff;
+}
+}
+function handleScanPayload(raw){
+var L=t(),parsed=parseScanPayload(raw,scanMode);
+if(!parsed){scanStatus(L.scanInvalid,"warn");return}
+stopCamera();
+document.getElementById("scan-video-wrap").classList.add("hidden");
+scanStatus(L.scanFound,"ok");
+try{if(navigator.vibrate)navigator.vibrate(80)}catch(e){}
+playChime("soft",true);
+showScanPreview(parsed);
+}
+var detectorPromise=null;
+function makeDetector(){
+if(detectorPromise)return detectorPromise;
+detectorPromise=(function(){
+if(!("BarcodeDetector" in window))return Promise.resolve(null);
+var wanted=["qr_code","code_128","code_39","code_93","ean_13","ean_8","upc_a","upc_e","itf","codabar","data_matrix","pdf417","aztec"];
+function build(formats){
+try{return formats&&formats.length?new BarcodeDetector({formats:formats}):new BarcodeDetector()}
+catch(e){try{return new BarcodeDetector()}catch(e2){return null}}
+}
+if(BarcodeDetector.getSupportedFormats){
+return BarcodeDetector.getSupportedFormats().then(function(supported){
+return build(wanted.filter(function(f){return supported.indexOf(f)>=0}));
+}).catch(function(){return build(null)});
+}
+return Promise.resolve(build(wanted));
+})();
+return detectorPromise;
+}
+function stopCamera(){
+if(scanTimer){clearInterval(scanTimer);scanTimer=null}
+if(scanStream){scanStream.getTracks().forEach(function(tr){try{tr.stop()}catch(e){}});scanStream=null}
+var video=document.getElementById("scan-video");
+if(video)video.srcObject=null;
+torchOn=false;
+var tb=document.getElementById("btn-torch");if(tb)tb.classList.add("hidden");
+}
+function startCamera(){
+var L=t(),wrap=document.getElementById("scan-video-wrap"),video=document.getElementById("scan-video");
+document.getElementById("scan-preview").classList.add("hidden");
+document.getElementById("btn-rescan").classList.add("hidden");
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+wrap.classList.add("hidden");scanStatus(L.scanNoDetector,"warn");return;
+}
+wrap.classList.remove("hidden");
+scanStatus(L.scanStarting,"");
+navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false}).then(function(stream){
+scanStream=stream;video.srcObject=stream;
+var p=video.play();if(p&&p.catch)p.catch(function(){});
+try{
+var track=stream.getVideoTracks()[0];
+var caps=track&&track.getCapabilities?track.getCapabilities():{};
+if(caps&&caps.torch)document.getElementById("btn-torch").classList.remove("hidden");
+}catch(e){}
+return makeDetector();
+}).then(function(detector){
+if(!scanStream)return;
+if(!detector){
+stopCamera();wrap.classList.add("hidden");scanStatus(L.scanNoDetector,"warn");return;
+}
+scanStatus(L.scanAiming,"");
+scanTimer=setInterval(function(){
+if(scanBusy||!scanStream||video.readyState<2)return;
+scanBusy=true;
+detector.detect(video).then(function(results){
+scanBusy=false;
+if(results&&results.length&&results[0].rawValue)handleScanPayload(results[0].rawValue);
+}).catch(function(){scanBusy=false});
+},400);
+}).catch(function(){
+stopCamera();wrap.classList.add("hidden");scanStatus(L.scanDenied,"warn");
+});
+}
+function openScan(mode){
+scanMode=mode;scanReturnFocus=document.activeElement;
+document.getElementById("scan-manual-input").value="";
+document.getElementById("scan-preview").classList.add("hidden");
+renderScanStatic();
+document.getElementById("scan-back").classList.remove("hidden");
+startCamera();
+if(window.matchMedia&&window.matchMedia("(pointer:fine)").matches){
+document.getElementById("scan-manual-input").focus();
+}else document.getElementById("scan-close").focus();
+}
+function closeScan(){
+stopCamera();
+document.getElementById("scan-back").classList.add("hidden");
+if(scanReturnFocus&&scanReturnFocus.focus)scanReturnFocus.focus();
+}
+function confirmScan(){
+var L=t();
+if(scanMode==="bed"){
+var id=document.getElementById("pv-bed-id").value.trim().replace(/\s+/g,"").toUpperCase().slice(0,20);
+var name=document.getElementById("pv-bed-name").value.trim().replace(/\s+/g," ");
+var order=document.getElementById("pv-order").value.trim();
+if(!id){scanStatus(L.scanInvalid,"warn");document.getElementById("pv-bed-id").focus();return}
+syncOrderConsent();
+var existing=null;
+Object.keys(beds).forEach(function(k){if(k.toUpperCase()===id)existing=k});
+closeScan();
+if(existing){
+activeBedId=existing;
+if(order)beds[existing].orderNo=order;
+if(name&&!beds[existing].name)beds[existing].name=name;
+save();renderAll();
+showToast(L.toastBedExistsT,L.toastBedExistsM(bedLabel(beds[existing])),false);
+}else{
+beds[id]=makeCustomBed(id,name);
+if(order)beds[id].orderNo=order;
+activeBedId=id;
+save();renderAll();
+showToast(L.toastBedAddedT,L.toastBedAddedM(bedLabel(beds[id])),false);
+}
+document.getElementById("bed-card").scrollIntoView({behavior:"smooth",block:"start"});
+return;
+}
+var sid=document.getElementById("pv-staff-id").value.trim().replace(/\s+/g,"").slice(0,30);
+var sname=document.getElementById("pv-staff-name").value.trim().replace(/\s+/g," ");
+if(!sid){scanStatus(L.scanInvalid,"warn");document.getElementById("pv-staff-id").focus();return}
+nurse={id:sid,name:sname,signedAt:Date.now()};lastActivity=Date.now();
+closeScan();renderNurseChip();renderExportPanel();
+showToast(L.toastLoginT,L.toastLoginM(nurseDisplay()),false);
+}
+function logoutNurse(){
+var L=t();nurse=null;closeScan();renderNurseChip();renderExportPanel();
+showToast(L.toastLogoutT,L.toastLogoutM,false);
+}
 /* ================= Timer engine: all beds by end timestamp ================= */
 function tick(force){
 var L=t(),changed=false,events=[],activeNoteAdded=false;
+if(nurse&&Date.now()-lastActivity>IDLE_LOGOUT_MS){
+nurse=null;renderNurseChip();renderExportPanel();
+showToast(L.toastIdleT,L.toastIdleM,true);
+}
 Object.keys(beds).forEach(function(id){
 var bed=beds[id];
 if(bed.status==="running"){
@@ -2128,7 +2803,7 @@ var lateEn=lateMs>5000?" (Found already expired on returning to the page; actual
 if(!bed.simulated){
 bed.notes.push(makeNote("已到期・需立即鬆綁評估","Time up · immediate release assessment",
 "[醫囑 "+bed.orderNo+"]「"+partsText(bed.parts,EMR.partsZh)+"」約束已滿 2 小時，於 "+fmtClock(bed.endAt)+" 到期"+lateZh+"，需立即至床邊鬆綁，檢視 5P 末梢循環、受壓皮膚並完成 10–15 分鐘撤除評估。",
-"[Order "+bed.orderNo+"] ["+partsTextEn(bed.parts)+"] restraint reached 2 hours and was due at "+fmtClock(bed.endAt)+"."+lateEn+" Go to the bedside now to release, check 5P circulation and pressed skin, and complete the 10-15 minute removal assessment.",true,bed.endAt));
+"[Order "+bed.orderNo+"] ["+partsTextEn(bed.parts)+"] restraint reached 2 hours and was due at "+fmtClock(bed.endAt)+"."+lateEn+" Go to the bedside now to release, check 5P circulation and pressed skin, and complete the 10-15 minute removal assessment.",true,bed.endAt,"system"));
 if(id===activeBedId)activeNoteAdded=true;
 }
 events.push({bed:bed,kind:"expired",title:L.toastExpiredT(bedLabel(bed)),msg:L.toastExpiredM});
@@ -2146,7 +2821,7 @@ if(!bed.simulated){
 if(id===activeBedId)activeNoteAdded=true;
 bed.notes.push(makeNote("暫停過久提醒","Paused-too-long reminder",
 "[醫囑 "+bed.orderNo+"]「"+partsText(bed.parts,EMR.partsZh)+"」約束已暫停 "+dur+"（自 "+fmtClock(bed.pausedAt)+" 起），請確認繼續倒數、完成鬆綁評估或終止約束，避免無限期暫停。",
-"[Order "+bed.orderNo+"] ["+partsTextEn(bed.parts)+"] restraint has been paused for "+dur+" (since "+fmtClock(bed.pausedAt)+"). Please resume the countdown, finish the release assessment, or end restraint; do not leave it paused indefinitely.",true));
+"[Order "+bed.orderNo+"] ["+partsTextEn(bed.parts)+"] restraint has been paused for "+dur+" (since "+fmtClock(bed.pausedAt)+"). Please resume the countdown, finish the release assessment, or end restraint; do not leave it paused indefinitely.",true,null,"system"));
 }
 events.push({bed:bed,kind:"paused-long",title:L.toastPausedLongT(bedLabel(bed)),msg:L.toastPausedLongM(dur)});
 }
@@ -2174,8 +2849,8 @@ updateTimerDisplay();renderGlobalAlerts();updateBedSelectMarkers();
 /* ================= Init ================= */
 load();
 /* Any user interaction tries to unlock audio (browser autoplay policy). */
-document.addEventListener("pointerdown",function(){if(!audioUnlocked)unlockAudio(false)},true);
-document.addEventListener("keydown",function(){if(!audioUnlocked)unlockAudio(false)},true);
+document.addEventListener("pointerdown",function(){lastActivity=Date.now();if(!audioUnlocked)unlockAudio(false)},true);
+document.addEventListener("keydown",function(){lastActivity=Date.now();if(!audioUnlocked)unlockAudio(false)},true);
 document.getElementById("btn-sound-enable").addEventListener("click",function(){unlockAudio(true)});
 document.getElementById("btn-notify").addEventListener("click",function(){
 var L=t();
@@ -2196,7 +2871,7 @@ document.getElementById("confirm-ok").addEventListener("click",function(){
 var pc=pendingConfirm;closeConfirm();if(pc&&pc.fn)pc.fn();
 });
 document.getElementById("confirm-back").addEventListener("click",function(e){if(e.target===this)closeConfirm()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeConfirm();closeModal()}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeConfirm();closeModal();closeScan()}});
 /* Returning to foreground: immediately correct timers, catch up any
    pre-alert/expiry crossed while hidden, re-acquire wake lock. */
 function onForeground(){
@@ -2273,6 +2948,62 @@ Array.prototype.forEach.call(document.querySelectorAll("#body-svg>.body-zone"),f
 z.addEventListener("click",function(){togglePart(z.getAttribute("data-part"))});
 z.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();togglePart(z.getAttribute("data-part"))}});
 });
+document.getElementById("nurse-chip").addEventListener("click",function(){openScan("staff")});
+document.getElementById("btn-scan-bed").addEventListener("click",function(){openScan("bed")});
+document.getElementById("bottom-scan").addEventListener("click",function(){openScan("bed")});
+document.getElementById("bottom-pause").addEventListener("click",togglePause);
+document.getElementById("bottom-eval").addEventListener("click",openModal);
+document.getElementById("btn-font").addEventListener("click",function(){
+fontStep=(fontStep+1)%FONT_SCALES.length;
+document.documentElement.style.zoom=String(FONT_SCALES[fontStep]);
+this.textContent=t().fontBtn(t().fontLabels[fontStep]);
+});
+document.getElementById("export-scope-bed").addEventListener("click",function(){exportScope="bed";renderExportPanel()});
+document.getElementById("export-scope-all").addEventListener("click",function(){exportScope="all";renderExportPanel()});
+document.getElementById("btn-export-csv").addEventListener("click",function(){exportRecords("csv")});
+document.getElementById("btn-export-txt").addEventListener("click",function(){exportRecords("txt")});
+document.getElementById("btn-export-json").addEventListener("click",function(){exportRecords("json")});
+document.getElementById("scan-close").addEventListener("click",closeScan);
+document.getElementById("btn-scan-cancel").addEventListener("click",closeScan);
+document.getElementById("btn-scan-confirm").addEventListener("click",confirmScan);
+document.getElementById("btn-logout").addEventListener("click",logoutNurse);
+document.getElementById("btn-rescan").addEventListener("click",startCamera);
+document.getElementById("btn-scan-parse").addEventListener("click",function(){
+var v=document.getElementById("scan-manual-input").value;
+if(!v.trim()){document.getElementById("scan-manual-input").focus();return}
+handleScanPayload(v);
+});
+document.getElementById("scan-manual-input").addEventListener("keydown",function(e){
+if(e.key==="Enter"){e.preventDefault();document.getElementById("btn-scan-parse").click()}
+});
+document.getElementById("btn-torch").addEventListener("click",function(){
+if(!scanStream)return;
+var track=scanStream.getVideoTracks()[0];if(!track)return;
+torchOn=!torchOn;
+try{
+var pr=track.applyConstraints({advanced:[{torch:torchOn}]});
+if(pr&&pr.catch)pr.catch(function(){torchOn=false});
+}catch(e){torchOn=false}
+});
+document.getElementById("scan-photo").addEventListener("change",function(){
+var file=this.files&&this.files[0];this.value="";
+if(!file)return;
+var L=t();
+makeDetector().then(function(detector){
+if(!detector){scanStatus(L.scanNoDetector,"warn");return null}
+if(window.createImageBitmap)return createImageBitmap(file).then(function(bmp){return detector.detect(bmp)});
+return new Promise(function(resolve){
+var img=new Image(),url=URL.createObjectURL(file);
+img.onload=function(){detector.detect(img).then(function(r){URL.revokeObjectURL(url);resolve(r)}).catch(function(){URL.revokeObjectURL(url);resolve(null)})};
+img.onerror=function(){URL.revokeObjectURL(url);resolve(null)};
+img.src=url;
+});
+}).then(function(results){
+if(results&&results.length&&results[0].rawValue)handleScanPayload(results[0].rawValue);
+else if(results!==null)scanStatus(L.scanInvalid,"warn");
+}).catch(function(){scanStatus(L.scanInvalid,"warn")});
+});
+document.getElementById("scan-back").addEventListener("click",function(e){if(e.target===this)closeScan()});
 renderAll();
 tick(true);
 if(Object.keys(beds).some(function(id){return !!bedAlertKind(beds[id])}))pendingAlertSound=true;
