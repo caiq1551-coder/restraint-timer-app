@@ -156,14 +156,20 @@ input.name-input{font-family:inherit}
 .quick-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .quick-chip{min-height:44px;padding:9px 14px;border-radius:999px;border:2px solid #cbd5e1;background:#f8fafc;font-weight:800;font-size:13.5px}
 .quick-chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
-.note{border:1.5px solid var(--blue-200);background:#f8fbff;border-radius:16px;padding:14px;margin-bottom:11px}
-.note.red-note{border-color:var(--red-200);background:#fff7f7}
-.note-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:7px}
+/* Nursing records: one continuous list, not separate cards.
+   Rows share a single container and are split only by a hairline,
+   so a long record history stays compact and easy to scan. */
+#emr-timeline{border:1.5px solid var(--blue-200);border-radius:16px;overflow:hidden;background:#fff}
+#emr-timeline:empty{display:none}
+.note{border-bottom:1px solid #e8eef6;background:#fff;padding:10px 12px}
+.note:last-child{border-bottom:0}
+.note.red-note{background:#fff7f7}
+.note-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
 .note-time{background:#1e293b;color:#fff;border-radius:7px;padding:2px 8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700}
 .note-tag{border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:900;color:#fff;background:var(--blue)}
 .note.red-note .note-tag{background:var(--red)}
 .note-bed{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--muted)}
-.note p{margin:4px 0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.note p{margin:0;font-size:14px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
 .note>p.en{color:#3d4f68;font-weight:500}
 .emr-note{font-size:13px;color:var(--muted);font-weight:600;margin:0}
 .modal-back{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center;padding:12px;overflow-y:auto}
