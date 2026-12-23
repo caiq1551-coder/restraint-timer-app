@@ -1,9 +1,20 @@
 <!doctype html>
+<!--
+  安心鬆綁計時器｜護理專題第二組
+  指導老師：曾妍鳳老師
+  組長：44 蔡采靜；組員：1 王書庭、8 李家誼、19 張馨勻、24 陳羽真、26 陳彣婕、40 葉品岑
+  授權：創用 CC BY-NC-ND 4.0（姓名標示・非商業性・禁止改作）
+  https://creativecommons.org/licenses/by-nc-nd/4.0/
+  轉載須標示來源；不得商業使用或改作。
+-->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="author" content="護理專題第二組（指導老師：曾妍鳳老師；組長：44 蔡采靜）">
+<meta name="copyright" content="安心鬆綁計時器 © 護理專題第二組，指導老師曾妍鳳老師。創用 CC BY-NC-ND 4.0（姓名標示・非商業性・禁止改作）。">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
 <link rel="icon" href="data:,">
 <title>安心鬆綁計時器｜Peace-of-Mind Release Timer</title>
 <style>
@@ -16,9 +27,9 @@ button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.45}
 :focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
 header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:3px solid var(--blue2)}
-.header-in{max-width:1120px;margin:0 auto;padding:10px 14px;display:flex;flex-direction:column;gap:10px}
+.header-in{max-width:1120px;margin:0 auto;padding:8px 12px;display:flex;flex-direction:column;gap:8px}
 .title-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;position:relative;flex:0 0 auto;overflow:visible}
+.logo{width:40px;height:40px;border-radius:14px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;position:relative;flex:0 0 auto;overflow:visible}
 .logo::after{content:"";position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid #fff}
 h1{font-size:clamp(19px,4.5vw,24px);margin:0;color:var(--blue-dark);letter-spacing:.01em}
 .badge{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--red-50);color:#b91c1c;border:1px solid var(--red-200);font-size:12px;font-weight:800;vertical-align:middle;margin-left:8px}
@@ -33,10 +44,10 @@ h1{font-size:clamp(19px,4.5vw,24px);margin:0;color:var(--blue-dark);letter-spaci
 .tool-btn.solid-red{background:var(--red);border-color:var(--red);color:#fff}
 .tool-btn.solid-blue{background:var(--blue);border-color:var(--blue);color:#fff}
 .tool-btn.reset-armed{background:var(--red);border-color:var(--red);color:#fff}
-main{max-width:1120px;margin:0 auto;padding:16px 14px 34px;display:flex;flex-direction:column;gap:18px}
-.card{background:#fff;border:2px solid var(--blue-200);border-radius:22px;padding:18px;box-shadow:0 1px 3px rgba(30,58,138,.06)}
+main{max-width:1120px;margin:0 auto;padding:12px 12px 28px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border:1.5px solid var(--blue-200);border-radius:16px;padding:14px}
 .card.red-edge{border-color:#f87171}
-.card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid #eef2f7;margin-bottom:14px}
+.card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:9px;border-bottom:1px solid #eef2f7;margin-bottom:11px}
 .step-tag{padding:4px 12px;border-radius:10px;background:var(--blue);color:#fff;font-weight:900;font-size:13px}
 .step-tag.red{background:var(--red)}
 h2{font-size:clamp(17px,4vw,21px);margin:0;color:var(--blue-dark)}
@@ -56,8 +67,8 @@ input[type=text]{background:#fff;font-family:ui-monospace,Menlo,Consolas,monospa
 .add-bed-hint{margin:9px 0 0;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.55}
 input.name-input{font-family:inherit}
 .custom-tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--blue-50);color:var(--blue);border:1.5px solid var(--blue-200);font-size:12px;font-weight:900}
-.nav3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #eef2f7}
-.nav3 a{display:flex;gap:9px;align-items:center;padding:11px;border-radius:16px;border:2px solid var(--blue-200);background:#fff;text-decoration:none;color:var(--ink);min-height:58px}
+.nav3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding-top:11px;border-top:1px solid #eef2f7}
+.nav3 a{display:flex;gap:8px;align-items:center;padding:9px;border-radius:13px;border:1.5px solid var(--blue-200);background:#fff;text-decoration:none;color:var(--ink);min-height:50px}
 .nav3 a.first{background:var(--blue-50);border-color:var(--blue2)}
 .nav3 a.third{background:var(--red-50);border-color:#f87171}
 .nav-num{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -84,7 +95,7 @@ input.name-input{font-family:inherit}
 .alt-grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:640px){.alt-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.alt-grid{grid-template-columns:repeat(4,1fr)}}
-.alt-card{padding:15px;border-radius:18px;background:var(--blue-50);border:1.5px solid var(--blue-200);display:flex;flex-direction:column;gap:10px}
+.alt-card{padding:12px;border-radius:14px;background:var(--blue-50);border:1.5px solid var(--blue-200);display:flex;flex-direction:column;gap:10px}
 .alt-card h3{margin:0;font-size:15.5px;color:var(--blue-dark)}
 .alt-card p{margin:0;font-size:13.5px;color:#3d4f68;flex:1}
 .adopt-btn{min-height:48px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:900;font-size:14px;padding:10px}
@@ -99,7 +110,7 @@ input.name-input{font-family:inherit}
 @media(prefers-reduced-motion:reduce){.banner.pulse{animation:none}html{scroll-behavior:auto}}
 .big-red-btn{min-height:52px;padding:11px 18px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:900;font-size:15px}
 .banner.expired>button{background:#fff;color:var(--red)}
-.body-panel{background:#f6faff;border:1.5px solid var(--blue-100);border-radius:18px;padding:16px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.body-panel{background:#f6faff;border:1.5px solid var(--blue-100);border-radius:14px;padding:12px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .body-panel svg{width:150px;height:172px;flex:0 0 auto;margin:0 auto}
 .body-zone{cursor:pointer}
 .body-zone:hover{filter:drop-shadow(0 0 5px rgba(37,99,235,.55))}
@@ -112,7 +123,7 @@ input.name-input{font-family:inherit}
 .dot{width:10px;height:10px;border-radius:50%;background:#cbd5e1;flex:0 0 auto}
 .part-btn.sel .dot{background:var(--red)}
 .start-btn{min-height:56px;border:0;border-radius:16px;background:var(--red);color:#fff;font-weight:900;font-size:16px;padding:12px}
-.timer-panel{border:2px solid var(--blue-200);border-radius:18px;padding:16px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.timer-panel{border:1.5px solid var(--blue-200);border-radius:14px;padding:12px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .ring-wrap{position:relative;width:138px;height:138px;margin:0 auto;flex:0 0 auto}
 .ring-wrap svg{width:100%;height:100%}
 .ring-circle{transition:stroke-dashoffset.5s ease,stroke.3s ease;transform:rotate(-90deg);transform-origin:50% 50%}
@@ -224,7 +235,7 @@ input.name-input{font-family:inherit}
 #body-svg text{font-size:10px}
 .header-toggle{display:none;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--blue-200);background:var(--blue-50);color:var(--blue-dark);font-weight:900;font-size:14px;flex:0 0 auto}
 .header-collapsible{display:flex;flex-direction:column;gap:10px}
-.demo-banner{border:2px dashed #d97706;background:#fffbeb;color:#92400e;border-radius:16px;padding:11px 15px;font-weight:800;font-size:13.5px;line-height:1.55}
+.demo-banner{border:1.5px dashed #d97706;background:#fffbeb;color:#92400e;border-radius:12px;padding:8px 12px;font-weight:800;font-size:13.5px;line-height:1.55}
 .demo-tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#fffbeb;color:#92400e;border:1.5px dashed #d97706;font-size:12px;font-weight:900}
 .restore-btn{min-height:52px;border-radius:13px;background:#fff7ed;border:2.5px solid #d97706;color:#9a3412;font-weight:900;font-size:14.5px;padding:10px;width:100%}
 .nurse-chip{margin-left:auto;min-height:48px;padding:8px 14px;border-radius:999px;border:2px solid #fdba74;background:#fff7ed;color:#9a3412;font-weight:900;font-size:13.5px;flex:0 0 auto;max-width:100%;overflow-wrap:anywhere}
@@ -243,7 +254,16 @@ input.name-input{font-family:inherit}
 .operator-line{margin:0;font-size:13.5px;font-weight:900;color:var(--blue-dark)}
 .operator-line.guest{color:#9a3412}
 .note-operator{font-size:12.5px;font-weight:800;color:#3d4f68}
-.credits{text-align:center;padding:6px 10px 2px}
+.credits{text-align:center;padding:4px 10px 2px}
+.cc-line{margin:10px auto 0;max-width:720px;color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.6}
+.cc-line a{color:var(--blue);font-weight:900}
+/* Anti-copy: page text is not selectable / long-press copyable.
+   Inputs, the nursing-record timeline and the CC credits stay
+   selectable so records can still be copied into the EMR and the
+   attribution can be copied with any permitted sharing. */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,select,textarea,#emr-timeline,.credits{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,svg{-webkit-user-drag:none}
 .credits h2{font-size:16px}
 .credits p{margin:5px 0 10px;color:var(--muted);font-size:13px;font-weight:600}
 .creator-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
@@ -284,7 +304,7 @@ input.name-input{font-family:inherit}
 .header-toggle{display:block}
 .header-collapsible{display:none}
 .header-collapsible.open{display:flex}
-.subtitle{font-size:12px;line-height:1.35}
+.subtitle{display:none}
 .logo{width:40px;height:40px}
 .toast{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .ring-wrap{width:128px;height:128px}
@@ -510,11 +530,13 @@ main{padding:0;max-width:none}
 <h2 data-i18n="creditsTitle"></h2>
 <p data-i18n="creditsSub"></p>
 <div class="team-roster">
+<div class="roster-row"><span class="role-label" data-i18n="mentorLabel"></span><span class="leader-chip">曾妍鳳老師</span></div>
 <div class="roster-row"><span class="role-label leader-label" data-i18n="leaderLabel"></span><span class="leader-chip">44 蔡采靜</span></div>
 <div class="roster-row"><span class="role-label" data-i18n="memberLabel"></span><div class="creator-chips">
 <span>1 王書庭</span><span>8 李家誼</span><span>19 張馨勻</span><span>24 陳羽真</span><span>26 陳彣婕</span><span>40 葉品岑</span>
 </div></div>
 </div>
+<p class="cc-line"><span data-i18n="ccLine"></span> <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener" data-i18n="ccLink"></a></p>
 </footer>
 </main>
 
@@ -632,46 +654,46 @@ var LANGS=[
 ];
 var I18N={
 "zh-Hant":{
-title:"安心鬆綁計時器",badge:"紅藍白臨床引導版",subtitle:"一頁三步驟：譫妄評估 → 替代措施 → 2 小時倒數與 10 分鐘預警",
+title:"安心鬆綁計時器",badge:"臨床引導版",subtitle:"一頁三步驟：評估 → 替代 → 2 小時倒數",
 soundAlert:"🔊 預警提示音（3 秒）",soundSoft:"🎵 柔和完成音（3 秒）",simulate:"🔔 模擬剩 10 分預警",emrJump:"📄 一鍵簡化病歷",reset:"↺ 重設示範資料",resetConfirm:"⚠ 再點一次確認重設",
 targetBed:"🛏 目標病床",orderNo:"24 小時醫囑單號",consent:"家屬知情同意方式",
 consentOpts:["🗣 口頭知情同意（待補簽）","🚨 緊急保護性約束（已電告）","✍ 紙本知情同意書（已親簽）"],
 bedInfo:["68 歲男｜氣管內管／鼻胃管","81 歲女｜導尿管／急性譫妄","59 歲男｜CVC 導管／躁動"],
-nav:[["譫妄與躁動評估","RASS 0~+4 與 CAM-ICU"],["選擇替代措施","優先減壓與管路舒適"],["啟動 2 小時倒數","含剩 10 分鐘自動預警"]],
-step1Title:"譫妄與躁動程度評估",currentAssess:function(r,d){return "目前評估：RASS "+r+"（"+d+"）"},
-rassLabel:"1. 躁動程度（RASS 0 至 +4 分；+4 分具攻擊性，須立即防護）：",
+nav:[["評估","RASS・CAM-ICU"],["替代措施","先減壓・顧管路"],["2 小時倒數","剩 10 分預警"]],
+step1Title:"譫妄／躁動評估",currentAssess:function(r,d){return "目前評估：RASS "+r+"（"+d+"）"},
+rassLabel:"1. RASS 躁動（0～+4）",
 rassDesc:["清醒平靜","焦慮不安","躁動扯管","非常躁動","具攻擊性"],
 rass4:"⚠ RASS +4 具高度攻擊風險：請直接進入步驟 3 啟動保護性約束，並立即通知醫師！",
-camLabel:"2. 急性譫妄（CAM-ICU）與誘因快篩（可複選）：",
+camLabel:"2. CAM-ICU／誘因（可複選）",
 camItems:["CAM-ICU 陽性（注意力不集中／意識波動）","留置維生管路（ETT／NG／Foley／CVC）","低血氧／感染發燒／尿瀦留不適"],
-step2Title:"選擇免約束替代措施（優先嘗試）",step2Hint:"採用即免除約束，並寫入病歷",
-altTitles:["1. 鼻胃管／氣管內管搔癢防護","2. 導尿管／靜脈針緩衝隱藏","3. 30 度側臥減壓楔形枕位","4. 譫妄定向與家屬鄉音安撫"],
-altDescs:["鼻翼水凝膠減壓貼＋口腔濕潤＋透氣防抓手套","大腿內側 U 型緩衝固定＋彈性網套包覆針頭","三角翻身楔形枕＋雙膝減壓抱枕＋足跟懸空墊","播放家屬熟悉錄音＋床頭大字時鐘＋柔和夜燈"],
-adopt:"✓ 採用此免約束措施",
-step3Title:"啟動 2 小時倒數與鬆綁前 10 分鐘預警",step3Hint:"⏰ 剩 10:00 自動響起柔和預警音",
+step2Title:"先試替代措施",step2Hint:"採用即免約束",
+altTitles:["1. 鼻胃／氣管管路防護","2. 導尿管／靜脈針緩衝","3. 30 度側臥減壓枕位","4. 定向＋家屬錄音安撫"],
+altDescs:["減壓貼＋口腔濕潤＋防抓手套","U 型緩衝固定＋網套包針頭","楔形枕＋抱枕＋足跟懸空","家屬錄音＋大字時鐘＋夜燈"],
+adopt:"✓ 採用，免約束",
+step3Title:"2 小時倒數",step3Hint:"⏰ 剩 10:00 預警",
 prealertTitle:function(bed,remain){return "🔔 鬆綁前 10 分鐘預警："+bed+" 剩餘 "+remain+"！"},
 prealertBody:"請提前到床邊，準備檢視 5P 末梢循環、受壓皮膚，並做 10–15 分鐘鬆綁撤除評估。",
 expiredTitle:function(bed){return "🚨 已到期："+bed+" 已滿 2 小時，請立即鬆綁評估！"},
 expiredBody:"約束時間已到。請現在到床邊鬆綁，檢視 5P 末梢循環與受壓皮膚，並完成撤除評估。",
-evalNow:"立即進行鬆綁評估",selectParts:"點選約束部位（可複選）：",
+evalNow:"立即進行鬆綁評估",selectParts:"約束部位（可複選）",
 parts:{"right-wrist":"右手腕","left-wrist":"左手腕","right-ankle":"右腳踝","left-ankle":"左腳踝","torso":"軀幹背心"},
-start:"▶ 啟動 2 小時倒數計時",
+start:"▶ 啟動 2 小時倒數",
 stateRunning:"計時進行中",statePaused:"已暫停觀察",stateReleased:"已終止約束",stateExpired:"🚨 已到期",statePrealert:"⚠ 剩 10 分預警",
 prealertLine:"預警線 00:10:00",releasedParts:"已免除約束",
 windowLabel:function(s,p,e){return "本輪："+s+" 開始 → "+p+" 預警 → "+e+" 到期"},
 releasedWindow:"目前狀態：已解除約束，改採非約束安全照護",
 pause:"⏸ 暫停觀察",resume:"▶ 繼續倒數",evalBtn:"📋 鬆綁與撤除評估",
-emrTitle:"📄 一鍵簡化護理與醫囑紀錄",emrSub:"紀錄預設中文；點「翻譯成英文」整筆翻成英文。點選下方項目，再按「一鍵生成」。",
-generate:"✨ 一鍵生成並寫入病歷",copy:"⧉ 複製紀錄",
+emrTitle:"📄 護理紀錄",emrSub:"紀錄預設中文；點「翻譯成英文」整筆翻成英文。點選下方項目，再按「一鍵生成」。",
+generate:"✨ 一鍵生成",copy:"⧉ 複製紀錄",
 quickChips:["5P 末梢循環紅潤溫暖","受壓皮膚完整無紅斑破皮","已執行減壓枕位擺位","已向家屬說明並留存同意紀錄","意識轉清可配合指令，擬評估撤除"],
-modalTag:"鬆綁 10–15 分鐘評估・撤除時機檢核",
+modalTag:"鬆綁評估・撤除檢核",
 modalTitle:function(bed){return bed+"｜鬆綁與撤除評估"},
-modalS1:"1. 5P 末梢循環與受壓皮膚檢視（手腕／腳踝／胸部）：",
+modalS1:"1. 5P 與受壓皮膚",
 fiveP:"5P 紅潤溫暖・可伸入 1–2 指幅",skinOk:"受壓皮膚完整，無紅斑／水泡",
 skinAbn:["發紅（按壓不褪色紅斑）","水腫／水泡","破皮／壓傷"],
 fivePWarn:"⚠ 5P 異常：請立即通知護理師／醫師，並記錄於病歷。不可直接續綁同一部位。",
 skinError:"⚠ 皮膚不完整時，必須至少勾選一項異常，才能送出。",
-modalS2:"2. 利用鬆綁 10–15 分鐘，重新評估是否還需要約束：",
+modalS2:"2. 鬆綁 10–15 分，是否還需約束？",
 orientTitle:"意識與合作度良好",orientDesc:"與病人溝通，定向感與配合度佳。",
 noRiskTitle:"無自拔管路／跌倒風險",noRiskDesc:"意識轉清、情緒平穩，能理解指令，不再拉扯管路或衝動下床。",
 removalAdvice:"✅ 符合撤除時機：應直接終止約束（並通知醫師開立停止醫囑），不需再綁回！",
@@ -693,23 +715,23 @@ toastStopT:"已直接終止約束・不需綁回",toastStopM:"請通知醫師開
 toastFivePT:"⚠ 5P 異常已記錄",toastFivePM:"請立即通知護理師／醫師確認末梢循環。"
 },
 en:{
-title:"Peace-of-Mind Release Timer",badge:"Red-Blue-White Clinical Guide",subtitle:"One page, 3 steps: Assess → Alternatives → 2-hour countdown with 10-minute warning",
+title:"Peace-of-Mind Release Timer",badge:"Red-Blue-White Clinical Guide",subtitle:"One page, 3 steps: Assess → Alternatives → 2-hour countdown",
 soundAlert:"🔊 Warning sound (3s)",soundSoft:"🎵 Gentle done sound (3s)",simulate:"🔔 Simulate 10-min warning",emrJump:"📄 One-tap nursing note",reset:"↺ Reset demo data",resetConfirm:"⚠ Tap again to confirm reset",
 targetBed:"🛏 Target bed",orderNo:"24-hour order no.",consent:"Family informed consent",
 consentOpts:["🗣 Verbal consent (sign within 24h)","🚨 Emergency restraint (family phoned)","✍ Paper consent form (signed)"],
 bedInfo:["68M｜Endotracheal / NG tube","81F｜Urinary catheter / acute delirium","59M｜CVC line / agitation"],
 nav:[["Delirium & agitation check","RASS 0 to +4 and CAM-ICU"],["Choose alternatives","Pressure relief & tube comfort first"],["Start 2-hour countdown","Auto warning at 10 min left"]],
-step1Title:"Delirium & agitation assessment",currentAssess:function(r,d){return "Now: RASS "+r+" ("+d+")"},
+step1Title:"Delirium / agitation",currentAssess:function(r,d){return "Now: RASS "+r+" ("+d+")"},
 rassLabel:"1. Agitation level (RASS 0 to +4; +4 = combative, protect at once):",
 rassDesc:["Alert & calm","Anxious / restless","Agitated, pulling tubes","Very agitated","Combative"],
 rass4:"⚠ RASS +4: high risk of harm. Go straight to Step 3, start protective restraint, and notify the doctor now!",
 camLabel:"2. Acute delirium (CAM-ICU) & triggers (select all that apply):",
 camItems:["CAM-ICU positive (inattention / fluctuating awareness)","Life-support tubes in place (ETT / NG / Foley / CVC)","Low oxygen / fever from infection / urinary retention"],
-step2Title:"Restraint-free alternatives (try these first)",step2Hint:"Adopting one ends restraint and writes the note",
+step2Title:"Try alternatives first",step2Hint:"Adopt = restraint-free",
 altTitles:["1. NG / breathing-tube itch protection","2. Catheter / IV needle cushion & cover","3. 30° side-lying pressure-relief pillows","4. Orientation & family-voice calming"],
 altDescs:["Hydrogel pad on nose wing + moist mouth care + breathable anti-grab mittens","U-shaped slack loop on inner thigh + elastic mesh cover over the needle","Triangular turning wedge + knee pressure-relief pillow + floating heel pad","Play familiar family recording + large bedside clock + soft night light"],
 adopt:"✓ Use this restraint-free option",
-step3Title:"Start the 2-hour countdown & 10-minute warning",step3Hint:"⏰ Gentle warning sounds at 10:00 left",
+step3Title:"2-hour countdown",step3Hint:"⏰ Warning at 10:00 left",
 prealertTitle:function(bed,remain){return "🔔 10-minute warning: "+bed+" has "+remain+" left!"},
 prealertBody:"Go to the bedside soon. Prepare to check 5P circulation and pressed skin, and do the 10–15 minute release assessment.",
 expiredTitle:function(bed){return "🚨 Time up: "+bed+" has reached 2 hours — release and assess now!"},
@@ -754,23 +776,23 @@ toastStopT:"Restraint ended — do not re-tie",toastStopM:"Notify the doctor to 
 toastFivePT:"⚠ Abnormal 5P recorded",toastFivePM:"Notify the nurse / doctor at once to check circulation."
 },
 id:{
- title:"Timer Pelepasan Menenangkan",badge:"Panduan Klinis Merah-Biru-Putih",subtitle:"Satu halaman, 3 langkah: Nilai → Alternatif → Hitung mundur 2 jam + peringatan 10 menit",
+ title:"Timer Pelepasan Menenangkan",badge:"Panduan Klinis Merah-Biru-Putih",subtitle:"Satu halaman, 3 langkah: Nilai → Alternatif → 2 jam",
  soundAlert:"🔊 Suara peringatan (3 dtk)",soundSoft:"🎵 Suara selesai lembut (3 dtk)",simulate:"🔔 Simulasi peringatan 10 mnt",emrJump:"📄 Catatan sekali ketuk",reset:"↺ Atur ulang data demo",resetConfirm:"⚠ Ketuk lagi untuk konfirmasi",
  targetBed:"🛏 Tempat tidur tujuan",orderNo:"No. instruksi 24 jam",consent:"Persetujuan keluarga",
  consentOpts:["🗣 Persetujuan lisan (tanda tangan ≤24 jam)","🚨 Ikatan darurat (keluarga sudah ditelepon)","✍ Formulir kertas (sudah ditandatangani)"],
  bedInfo:["Laki-laki 68 th｜Selang napas / selang hidung (NG)","Perempuan 81 th｜Kateter urine / delirium akut","Laki-laki 59 th｜Selang CVC / gelisah"],
  nav:[["Cek delirium & gelisah","RASS 0 sampai +4 dan CAM-ICU"],["Pilih alternatif","Utamakan redakan tekanan & kenyamanan selang"],["Mulai hitung mundur 2 jam","Peringatan otomatis sisa 10 menit"]],
- step1Title:"Penilaian delirium & gelisah",currentAssess:function(r,d){return "Sekarang: RASS "+r+" ("+d+")"},
+ step1Title:"Delirium / gelisah",currentAssess:function(r,d){return "Sekarang: RASS "+r+" ("+d+")"},
  rassLabel:"1. Tingkat gelisah (RASS 0 sampai +4; +4 = melawan, lindungi segera):",
  rassDesc:["Sadar & tenang","Cemas / tidak tenang","Gelisah, menarik selang","Sangat gelisah","Melawan / agresif"],
  rass4:"⚠ RASS +4: risiko bahaya tinggi. Langsung ke Langkah 3, mulai ikatan pelindung, dan beri tahu dokter sekarang!",
  camLabel:"2. Delirium akut (CAM-ICU) & pemicu (boleh pilih banyak):",
  camItems:["CAM-ICU positif (sulit fokus / kesadaran naik-turun)","Selang penunjang hidup terpasang (ETT / NG / Foley / CVC)","Oksigen rendah / demam infeksi / urine tertahan"],
- step2Title:"Alternatif tanpa ikatan (coba dulu)",step2Hint:"Memilih = ikatan dilepas & catatan ditulis",
+ step2Title:"Coba alternatif dulu",step2Hint:"Pilih = tanpa ikatan",
  altTitles:["1. Perlindungan gatal selang NG / selang napas","2. Bantalan & penutup kateter / jarum infus","3. Bantal miring 30° anti-tekanan","4. Orientasi & suara keluarga menenangkan"],
  altDescs:["Plester hidrogel di sayap hidung + mulut dilembapkan + sarung tangan anti-garuk berpori","Lingkaran longgar bentuk U di paha dalam + jaring elastis menutup jarum","Bantal segitiga untuk miring + bantal lutut anti-tekanan + bantalan tumit melayang","Putar rekaman suara keluarga + jam besar di kepala tempat tidur + lampu malam lembut"],
  adopt:"✓ Pakai cara tanpa ikatan ini",
- step3Title:"Mulai hitung mundur 2 jam & peringatan 10 menit",step3Hint:"⏰ Suara peringatan lembut saat sisa 10:00",
+ step3Title:"Hitung mundur 2 jam",step3Hint:"⏰ Peringatan sisa 10:00",
  prealertTitle:function(bed,remain){return "🔔 Peringatan 10 menit: "+bed+" sisa "+remain+"!"},
  prealertBody:"Segera ke sisi tempat tidur. Siapkan cek sirkulasi 5P dan kulit tertekan, lalu nilai pelepasan 10–15 menit.",
  expiredTitle:function(bed){return "🚨 Waktu habis: "+bed+" sudah 2 jam — lepas & nilai sekarang!"},
@@ -815,23 +837,23 @@ id:{
  toastFivePT:"⚠ 5P tidak normal tercatat",toastFivePM:"Segera beri tahu perawat / dokter untuk cek sirkulasi."
 },
 vi:{
- title:"Đồng hồ tháo cố định an tâm",badge:"Hướng dẫn lâm sàng Đỏ-Xanh-Trắng",subtitle:"Một trang, 3 bước: Đánh giá → Biện pháp thay thế → Đếm ngược 2 giờ + cảnh báo 10 phút",
+ title:"Đồng hồ tháo cố định an tâm",badge:"Hướng dẫn lâm sàng Đỏ-Xanh-Trắng",subtitle:"Một trang, 3 bước: Đánh giá → Thay thế → 2 giờ",
  soundAlert:"🔊 Âm cảnh báo (3 giây)",soundSoft:"🎵 Âm hoàn thành nhẹ (3 giây)",simulate:"🔔 Mô phỏng cảnh báo 10 phút",emrJump:"📄 Ghi chép một chạm",reset:"↺ Đặt lại dữ liệu mẫu",resetConfirm:"⚠ Chạm lại để xác nhận",
  targetBed:"🛏 Giường mục tiêu",orderNo:"Số y lệnh 24 giờ",consent:"Sự đồng ý của gia đình",
  consentOpts:["🗣 Đồng ý bằng lời (ký trong 24 giờ)","🚨 Cố định khẩn cấp (đã gọi gia đình)","✍ Phiếu giấy (đã ký)"],
  bedInfo:["Nam 68 tuổi｜Ống nội khí quản / ống mũi dạ dày","Nữ 81 tuổi｜Ống thông tiểu / mê sảng cấp","Nam 59 tuổi｜Ống CVC / kích động"],
  nav:[["Đánh giá mê sảng & kích động","RASS 0 đến +4 và CAM-ICU"],["Chọn biện pháp thay thế","Ưu tiên giảm áp & dễ chịu ống"],["Bắt đầu đếm ngược 2 giờ","Tự cảnh báo khi còn 10 phút"]],
- step1Title:"Đánh giá mê sảng & kích động",currentAssess:function(r,d){return "Hiện tại: RASS "+r+" ("+d+")"},
+ step1Title:"Mê sảng / kích động",currentAssess:function(r,d){return "Hiện tại: RASS "+r+" ("+d+")"},
  rassLabel:"1. Mức kích động (RASS 0 đến +4; +4 = chống cự, bảo vệ ngay):",
  rassDesc:["Tỉnh & yên","Lo lắng / bồn chồn","Kích động, kéo ống","Rất kích động","Chống cự / tấn công"],
  rass4:"⚠ RASS +4: nguy cơ cao. Đi thẳng Bước 3, cố định bảo vệ và báo bác sĩ ngay!",
  camLabel:"2. Mê sảng cấp (CAM-ICU) & nguyên nhân (chọn nhiều):",
  camItems:["CAM-ICU dương tính (mất tập trung / ý thức dao động)","Đang đặt ống duy trì sự sống (ETT / NG / Foley / CVC)","Thiếu oxy / sốt nhiễm trùng / bí tiểu"],
- step2Title:"Biện pháp không cố định (thử trước)",step2Hint:"Chọn = tháo cố định & ghi vào hồ sơ",
+ step2Title:"Thử biện pháp thay thế",step2Hint:"Chọn = không cố định",
  altTitles:["1. Chống ngứa ống NG / ống thở","2. Đệm & che ống thông tiểu / kim truyền","3. Gối nằm nghiêng 30° giảm áp","4. Định hướng & giọng gia đình xoa dịu"],
  altDescs:["Miếng hydrogel cánh mũi + giữ ẩm miệng + găng tay thoáng chống cào","Vòng chùng chữ U mặt trong đùi + lưới đàn hồi che kim","Gối chêm tam giác lật người + gối đầu gối giảm áp + đệm gót treo","Phát ghi âm giọng gia đình + đồng hồ chữ lớn đầu giường + đèn đêm dịu"],
  adopt:"✓ Dùng biện pháp không cố định này",
- step3Title:"Bắt đầu đếm ngược 2 giờ & cảnh báo 10 phút",step3Hint:"⏰ Âm cảnh báo nhẹ khi còn 10:00",
+ step3Title:"Đếm ngược 2 giờ",step3Hint:"⏰ Cảnh báo khi còn 10:00",
  prealertTitle:function(bed,remain){return "🔔 Cảnh báo 10 phút: "+bed+" còn "+remain+"!"},
  prealertBody:"Đến bên giường sớm. Chuẩn bị kiểm tra tuần hoàn 5P, da bị ép và đánh giá tháo 10–15 phút.",
  expiredTitle:function(bed){return "🚨 Hết giờ: "+bed+" đã đủ 2 giờ — tháo & đánh giá ngay!"},
@@ -876,23 +898,23 @@ vi:{
  toastFivePT:"⚠ Đã ghi 5P bất thường",toastFivePM:"Báo điều dưỡng / bác sĩ ngay để kiểm tra tuần hoàn."
 },
 tl:{
- title:"Timer sa Pagluwag na Panatag",badge:"Gabay Klinikal Pula-Asul-Puti",subtitle:"Isang pahina, 3 hakbang: Suriin → Alternatibo → 2-oras countdown + 10-minutong babala",
+ title:"Timer sa Pagluwag na Panatag",badge:"Gabay Klinikal Pula-Asul-Puti",subtitle:"Isang pahina, 3 hakbang: Suriin → Alternatibo → 2 oras",
  soundAlert:"🔊 Tunog ng babala (3 seg)",soundSoft:"🎵 Mahinahong tunog tapos (3 seg)",simulate:"🔔 Subukan babala 10 min",emrJump:"📄 Isang-tap na tala",reset:"↺ I-reset demo data",resetConfirm:"⚠ I-tap ulit para kumpirmahin",
  targetBed:"🛏 Target na kama",orderNo:"No. ng 24-oras na order",consent:"Pahintulot ng pamilya",
  consentOpts:["🗣 Pasalitang pahintulot (pirma ≤24 oras)","🚨 Emergency na tali (natawagan pamilya)","✍ Papel na form (napirmahan na)"],
  bedInfo:["Lalaki 68 taong gulang｜Tubo sa paghinga / NG tube","Babae 81 taong gulang｜Catheter sa ihi / acute delirium","Lalaki 59 taong gulang｜CVC line / pagkabalisa"],
  nav:[["Suriin delirium & pagkabalisa","RASS 0 hanggang +4 at CAM-ICU"],["Pumili ng alternatibo","Unahin bawas-pressure & ginhawa ng tubo"],["Simulan 2-oras countdown","Awtomatikong babala sa 10 min"]],
- step1Title:"Pagsusuri ng delirium & pagkabalisa",currentAssess:function(r,d){return "Ngayon: RASS "+r+" ("+d+")"},
+ step1Title:"Delirium / pagkabalisa",currentAssess:function(r,d){return "Ngayon: RASS "+r+" ("+d+")"},
  rassLabel:"1. Antas ng pagkabalisa (RASS 0 hanggang +4; +4 = lumalaban, protektahan agad):",
  rassDesc:["Gising & kalmado","Balisa / hindi mapakali","Balisa, hinihila tubo","Sobrang balisa","Lumalaban / agresibo"],
  rass4:"⚠ RASS +4: mataas ang panganib. Diretso sa Hakbang 3, simulan protective restraint, at abisuhan doktor ngayon!",
  camLabel:"2. Acute delirium (CAM-ICU) & sanhi (pwedeng marami):",
  camItems:["CAM-ICU positibo (hindi makapokus / pabago-bagong kamalayan)","May life-support tubes (ETT / NG / Foley / CVC)","Mababang oxygen / lagnat impeksyon / hindi makaihi"],
- step2Title:"Alternatibong walang tali (subukan muna)",step2Hint:"Pagpili = tanggal tali & sulat tala",
+ step2Title:"Subukan muna alternatibo",step2Hint:"Pagpili = tanggal tali & sulat tala",
  altTitles:["1. Proteksyon sa kati ng NG / tubo paghinga","2. Cushion & takip catheter / IV needle","3. Unan tagilid 30° bawas-pressure","4. Orientation & boses pamilya pampakalma"],
  altDescs:["Hydrogel pad sa gilid ilong + basain bibig + breathable anti-grab mittens","U-shaped maluwag loop sa loob hita + elastic mesh takip sa needle","Triangular wedge pangtagilid + unan tuhod bawas-pressure + floating heel pad","I-play recording boses pamilya + malaking orasan sa ulunan + mahinahong night light"],
  adopt:"✓ Gamitin itong walang-tali",
- step3Title:"Simulan 2-oras countdown & 10-minutong babala",step3Hint:"⏰ Mahinahong babala pag 10:00 na lang",
+ step3Title:"2-oras countdown",step3Hint:"⏰ Mahinahong babala pag 10:00 na lang",
  prealertTitle:function(bed,remain){return "🔔 Babala 10 minuto: "+bed+" may "+remain+" pa!"},
  prealertBody:"Pumunta agad sa tabi ng kama. Ihanda suriin 5P circulation at balat na naipit, at 10–15 minutong release assessment.",
  expiredTitle:function(bed){return "🚨 Tapos na oras: "+bed+" umabot 2 oras — luwagan & suriin ngayon!"},
@@ -941,7 +963,7 @@ tl:{
 /* Extra timer-safety strings (merged into I18N) */
 var EXTRA_I18N={
 "zh-Hant":{
-soundEnable:"🔇 啟用提醒聲音",soundEnabled:"🔊 提醒聲音已啟用",soundHint:"⚠ 鎖屏或關閉頁面時，單檔 HTML 無法保證準時響鈴。請保持此頁開啟、啟用聲音與系統通知，並勿讓手機靜音。",
+soundEnable:"🔇 啟用提醒聲音",soundEnabled:"🔊 提醒聲音已啟用",soundHint:"⚠ 鎖屏／關頁可能不響。請保持開啟、開聲音與通知、勿靜音。",
 notifyEnable:"🔔 啟用系統通知",notifyEnabled:"🔔 系統通知已啟用",notifyUnsupported:"🔔 此瀏覽器不支援系統通知",notifyDenied:"🔔 系統通知已被拒絕（請至瀏覽器設定開啟）",
 wakeOn:"☀ 螢幕保持喚醒：開",wakeOff:"☀ 螢幕保持喚醒：關",wakeUnsupported:"☀ 此瀏覽器不支援保持喚醒",wakeActive:"☀ 螢幕喚醒中（計時進行中）",
 globalAlertTitle:"🚨 需要處理的病床（點選前往該床）",
@@ -1137,7 +1159,7 @@ Object.keys(PART_I18N).forEach(function(k){Object.assign(I18N[k],PART_I18N[k])})
 /* Clinical-safety fix strings (merged into I18N) */
 var FIX_I18N={
 "zh-Hant":{
-demoTag:"示範資料",demoBanner:"⚠ 示範資料：本頁三位病患（陳大明、李美華、林志豪）、醫囑單號與紀錄皆為示範內容，不是真實病歷。請勿把示範資料當作臨床紀錄使用或上傳。下方自行新增的床位為使用者輸入資料，請自行確認床號與內容正確。",
+demoTag:"示範資料",demoBanner:"⚠ 示範資料，非真實病歷，請勿上傳。新增床位請自行核對床號。",
 emrDemo:"⚠ 示範病患・示範紀錄（非真實病歷）",menu:"☰ 語言／工具",menuClose:"✕ 收合",
 restoreSim:"↩ 結束模擬，還原真實計時",toastRestoredT:"已還原真實計時",toastRestoredM:function(bed){return bed+" 已回到模擬前的真實計時狀態（依原到期時間計算）。"},
 simGuardT:"模擬中，不能執行臨床操作",simGuardM:"請先按「結束模擬，還原真實計時」，再進行啟動、暫停、替代措施、評估或病歷生成，避免模擬混入真實紀錄。",
@@ -1159,7 +1181,7 @@ skinBlock:"⚠ 受壓皮膚異常：不可用同一部位繼續或重計。請�
 shortParts:{"right-wrist":"右手腕","left-wrist":"左手腕","right-ankle":"右腳踝","left-ankle":"左腳踝","torso":"軀幹背心"}
 },
 en:{
-demoTag:"DEMO DATA",demoBanner:"⚠ DEMO DATA: The three patients, order numbers and notes on this page are demonstration content, not real medical records. Do not use or upload them as clinical records. Beds you add below are user-entered data; verify the bed number and content yourself.",
+demoTag:"DEMO DATA",demoBanner:"⚠ DEMO data — not a real record. Do not upload. Check added bed numbers yourself.",
 emrDemo:"⚠ Demo patient · demo notes (not a real record)",menu:"☰ Language / tools",menuClose:"✕ Close",
 restoreSim:"↩ End simulation, restore real timer",toastRestoredT:"Real timer restored",toastRestoredM:function(bed){return bed+" is back to its real timer from before the simulation (original due time kept)."},
 simGuardT:"Simulation in progress — clinical actions blocked",simGuardM:"Tap “End simulation, restore real timer” first, then start/pause/adopt/assess/generate notes, so simulation never mixes into real records.",
@@ -1181,7 +1203,7 @@ skinBlock:"⚠ Pressed-skin abnormality: you cannot continue or restart on the s
 shortParts:{"right-wrist":"R wrist","left-wrist":"L wrist","right-ankle":"R ankle","left-ankle":"L ankle","torso":"Torso"}
 },
 id:{
-demoTag:"DATA DEMO",demoBanner:"⚠ DATA DEMO: Tiga pasien, nomor instruksi, dan catatan di halaman ini adalah contoh, bukan rekam medis asli. Jangan gunakan atau unggah sebagai catatan klinis. Tempat tidur yang Anda tambah di bawah adalah data isian pengguna; cek sendiri nomor dan isinya.",
+demoTag:"DATA DEMO",demoBanner:"⚠ DATA DEMO — bukan rekam asli. Jangan unggah. Cek sendiri nomor tempat tidur tambahan.",
 emrDemo:"⚠ Pasien demo · catatan demo (bukan rekam asli)",menu:"☰ Bahasa / alat",menuClose:"✕ Tutup",
 restoreSim:"↩ Akhiri simulasi, pulihkan timer asli",toastRestoredT:"Timer asli dipulihkan",toastRestoredM:function(bed){return bed+" kembali ke timer asli sebelum simulasi (waktu selesai asli tetap)."},
 simGuardT:"Simulasi berjalan — tindakan klinis diblokir",simGuardM:"Ketuk “Akhiri simulasi, pulihkan timer asli” dulu, baru mulai/jeda/alternatif/nilai/buat catatan, agar simulasi tidak tercampur catatan asli.",
@@ -1203,7 +1225,7 @@ skinBlock:"⚠ Kulit tertekan tidak normal: tidak boleh lanjut atau mulai ulang 
 shortParts:{"right-wrist":"Perg. kanan","left-wrist":"Perg. kiri","right-ankle":"Kaki kanan","left-ankle":"Kaki kiri","torso":"Rompi"}
 },
 vi:{
-demoTag:"DỮ LIỆU MẪU",demoBanner:"⚠ DỮ LIỆU MẪU: Ba bệnh nhân, số y lệnh và ghi chép trên trang này là nội dung mẫu, không phải hồ sơ thật. Đừng dùng hoặc tải lên như hồ sơ lâm sàng. Giường bạn thêm bên dưới là dữ liệu người dùng nhập; hãy tự kiểm tra số giường và nội dung.",
+demoTag:"DỮ LIỆU MẪU",demoBanner:"⚠ DỮ LIỆU MẪU — không phải hồ sơ thật. Đừng tải lên. Tự kiểm tra số giường đã thêm.",
 emrDemo:"⚠ Bệnh nhân mẫu · ghi chép mẫu (không phải hồ sơ thật)",menu:"☰ Ngôn ngữ / công cụ",menuClose:"✕ Đóng",
 restoreSim:"↩ Kết thúc mô phỏng, khôi phục đồng hồ thật",toastRestoredT:"Đã khôi phục đồng hồ thật",toastRestoredM:function(bed){return bed+" đã trở lại đồng hồ thật trước mô phỏng (giữ giờ hết gốc)."},
 simGuardT:"Đang mô phỏng — chặn thao tác lâm sàng",simGuardM:"Chạm “Kết thúc mô phỏng, khôi phục đồng hồ thật” trước, rồi mới bắt đầu/dừng/alternatif/đánh giá/tạo ghi chép, để mô phỏng không lẫn hồ sơ thật.",
@@ -1225,7 +1247,7 @@ skinBlock:"⚠ Da bị đè bất thường: không được tiếp tục hoặc
 shortParts:{"right-wrist":"Cổ tay P","left-wrist":"Cổ tay T","right-ankle":"Cổ chân P","left-ankle":"Cổ chân T","torso":"Áo thân"}
 },
 tl:{
-demoTag:"DEMO DATA",demoBanner:"⚠ DEMO DATA: Ang tatlong pasyente, order numbers at tala sa pahinang ito ay demo lang, hindi totoong medical record. Huwag gamitin o i-upload bilang clinical record. Ang kamang idinagdag mo sa ibaba ay user-entered data; i-check mo mismo bed number at nilalaman.",
+demoTag:"DEMO DATA",demoBanner:"⚠ DEMO DATA — hindi totoong record. Huwag i-upload. I-check mismo ang idinagdag na bed number.",
 emrDemo:"⚠ Demo pasyente · demo tala (hindi totoong record)",menu:"☰ Wika / tools",menuClose:"✕ Isara",
 restoreSim:"↩ Tapusin simulation, ibalik totoong timer",toastRestoredT:"Naibalik totoong timer",toastRestoredM:function(bed){return bed+" bumalik sa totoong timer bago simulation (pareho orihinal na tapos)."},
 simGuardT:"May simulation — naka-block clinical actions",simGuardM:"I-tap muna “Tapusin simulation, ibalik totoong timer”, tapos mag-start/pause/alternative/suri/gawa tala, para hindi mahalo simulation sa totoong record.",
@@ -1252,7 +1274,7 @@ Object.keys(FIX_I18N).forEach(function(k){Object.assign(I18N[k],FIX_I18N[k])});
 var BED_I18N={
 "zh-Hant":{
 newBedId:"＋ 新增床號",newBedName:"病患代稱（可留空）",newBedIdPh:"例：12A",newBedNamePh:"例：王小明（或留空）",addBed:"＋ 新增並切換到此床",
-addBedHint:"原本三床保留不變；新增的床位會加入上方「目標病床」選單，可各自計時與記錄，並保存在此裝置瀏覽器。請勿輸入不必要的個資，代稱可留空。",
+addBedHint:"新增床位各自計時，存於本機。代稱可留空，勿填多餘個資。",
 customTag:"自訂床位",customEmr:"自訂床位・自行輸入資料（請確認床號正確）",orderPh:"例：ORD-20261216-12",
 deleteBed:function(bed){return "🗑 刪除自訂床位 "+bed},confirmDeleteTitle:"刪除這個自訂床位？",confirmDeleteOk:"確定刪除此床",
 confirmDelete:function(bed){return bed+" 的計時狀態、評估與全部紀錄將從此裝置瀏覽器刪除，無法復原。\n若有需要保留的紀錄，請先複製保存。"},
@@ -1322,8 +1344,8 @@ var HUMAN_I18N={
 "zh-Hant":{
 nurseGuest:"👤 未登錄｜掃碼登錄",nurseChip:function(n){return "👤 "+n},
 staffTitle:"護理人員掃碼登錄",bedScanTitle:"掃描病床條碼新增／切換",scanBedBtn:"📷 掃病床條碼",scanTag:"條碼掃描",
-scanHintBed:"將病床條碼／QR Code 對準框內。掃到後會先顯示預覽，確認床號正確才新增或切換，避免掃錯床。",
-scanHintStaff:"將工作證條碼／QR Code 對準框內。掃到後先預覽確認；登錄後，每筆紀錄都會留下操作者。",
+scanHintBed:"條碼對準框內；先預覽確認床號，再新增／切換。",
+scanHintStaff:"工作證對準框內；先預覽確認。登錄後紀錄留操作者。",
 scanManual:"手動輸入／掃碼槍輸入（相機不可用時）",scanManualPhBed:"例：12A，或貼上條碼內容",scanManualPhStaff:"例：N12345，或貼上條碼內容",
 scanParse:"解析並預覽",scanPhoto:"🖼 從照片辨識條碼",scanRescan:"↻ 重新掃描",scanTorch:"🔦 手電筒",
 scanStarting:"正在開啟相機…",scanAiming:"相機已開啟，請將條碼對準框內…",
@@ -1336,19 +1358,19 @@ scanConfirmBedNew:"✓ 確認新增並切換到此床",scanConfirmBedSwitch:"✓
 scanBedExists:function(bed){return "此床已存在，確認後將切換到 "+bed+"，不會重複新增。"},
 scanBedNew:function(bed){return "將新增自訂床位 "+bed+" 並切換過去。請先核對床號與床邊標示一致。"},
 currentStaff:function(name,id,time){return "目前登錄："+name+"（員編 "+id+"）｜"+time+" 登錄。掃新條碼可換人登錄。"},
-staffIdleNote:"為避免共用裝置誤用他人身分，閒置 30 分鐘會自動登出；重新整理頁面後也需重新掃碼登錄。",
+staffIdleNote:"閒置 30 分鐘自動登出；重新整理需重新登錄。",
 logoutBtn:"登出目前護理人員",
 toastLoginT:"已登錄護理人員",toastLoginM:function(name){return name+" 已登錄，之後每筆紀錄都會留下操作者。"},
 toastLogoutT:"已登出",toastLogoutM:"操作者已清除；下一位使用者請掃自己的工作條碼登錄。",
 toastIdleT:"閒置過久，已自動登出",toastIdleM:"為避免誤用他人身分，操作者已清除。請重新掃工作條碼登錄。",
 operatorLabel:"目前操作者",operatorGuest:"未登錄（紀錄將標示「未登錄」）",
 recordOperator:function(x){return "👤 操作者："+x},systemOperator:"系統提醒",unknownOperator:"未記錄操作者",guestOperator:"未登錄",
-exportTitle:"匯出護理紀錄（臨床交班／病歷存檔）",exportScopeBed:"本床",exportScopeAll:"全部床位",
+exportTitle:"匯出紀錄",exportScopeBed:"本床",exportScopeAll:"全部床位",
 exportCsv:"⬇ CSV（Excel）",exportTxt:"⬇ TXT（病歷文字）",exportJson:"⬇ JSON（系統匯入）",
-exportHint:function(scope,count,op,demo){return "範圍："+scope+"｜共 "+count+" 筆紀錄｜匯出者："+op+(demo?"｜⚠ 含示範資料，檔名與內容將標示 DEMO，請勿當真實病歷上傳":"")+"。匯出前請確認範圍與筆數。"},
+exportHint:function(scope,count,op,demo){return scope+"｜"+count+" 筆｜"+op+(demo?"｜⚠ 含示範資料（標示 DEMO）":"")},
 exportDoneT:"紀錄已匯出",exportDoneM:function(file,count){return "已下載 "+file+"，共 "+count+" 筆紀錄。"},
 exportEmptyT:"沒有可匯出的紀錄",exportEmptyM:"此範圍尚無護理紀錄，請先生成紀錄再匯出。",
-creditsTitle:"創作團隊 CC｜護理專題第二組",creditsSub:"安心鬆綁計時器・由護理專題第二組共同創作",leaderLabel:"組長",memberLabel:"組員",
+creditsTitle:"創用 CC｜護理專題第二組",creditsSub:"安心鬆綁計時器",mentorLabel:"指導老師",leaderLabel:"組長",memberLabel:"組員",ccLine:"創用 CC BY-NC-ND 4.0（姓名標示・非商業性・禁止改作）：轉載須標示來源，不得商業使用或改作。",ccLink:"授權條款",copyBlockedT:"© 本頁受創用 CC 保護",copyBlockedM:"介面文字不可直接複製；護理紀錄請用「複製紀錄」按鈕。轉載須標示：護理專題第二組・指導老師曾妍鳳老師。",
 fontBtn:function(label){return "🔠 字體："+label},fontLabels:["標準","大","特大"],
 bottomScan:"📷 掃床碼",bottomEval:"📋 鬆綁評估",bottomEmr:"📄 病歷"
 },
@@ -1381,7 +1403,7 @@ exportCsv:"⬇ CSV (Excel)",exportTxt:"⬇ TXT (note text)",exportJson:"⬇ JSON
 exportHint:function(scope,count,op,demo){return "Scope: "+scope+" | "+count+" record(s) | Exported by: "+op+(demo?" | ⚠ Includes DEMO data — filename and content are marked DEMO; do not upload as a real record":"")+". Check scope and count before exporting."},
 exportDoneT:"Records exported",exportDoneM:function(file,count){return "Downloaded "+file+" with "+count+" record(s)."},
 exportEmptyT:"No records to export",exportEmptyM:"This scope has no nursing notes yet. Generate a note first.",
-creditsTitle:"Created by CC | Nursing Project Group 2",creditsSub:"Peace-of-Mind Release Timer — created by Nursing Project Group 2",leaderLabel:"Team leader",memberLabel:"Members",
+creditsTitle:"Creative Commons | Nursing Project Group 2",creditsSub:"Peace-of-Mind Release Timer",mentorLabel:"Advisor",leaderLabel:"Team leader",memberLabel:"Members",ccLine:"CC BY-NC-ND 4.0 (Attribution · NonCommercial · NoDerivatives): credit the source; no commercial use or adaptation.",ccLink:"License",copyBlockedT:"© Protected by Creative Commons",copyBlockedM:"Interface text cannot be copied directly; use the Copy records button for nursing notes. Credit: Nursing Project Group 2, advisor 曾妍鳳老師.",
 fontBtn:function(label){return "🔠 Text: "+label},fontLabels:["Standard","Large","Extra large"],
 bottomScan:"📷 Scan bed",bottomEval:"📋 Release check",bottomEmr:"📄 Notes"
 },
@@ -1414,7 +1436,7 @@ exportCsv:"⬇ CSV (Excel)",exportTxt:"⬇ TXT (teks catatan)",exportJson:"⬇ J
 exportHint:function(scope,count,op,demo){return "Lingkup: "+scope+" | "+count+" catatan | Diekspor oleh: "+op+(demo?" | ⚠ Mengandung data DEMO — nama file & isi ditandai DEMO; jangan unggah sebagai rekam asli":"")+". Periksa lingkup dan jumlah sebelum ekspor."},
 exportDoneT:"Catatan diekspor",exportDoneM:function(file,count){return "Terunduh "+file+" berisi "+count+" catatan."},
 exportEmptyT:"Tidak ada catatan untuk diekspor",exportEmptyM:"Lingkup ini belum punya catatan. Buat catatan dulu.",
-creditsTitle:"Dibuat oleh CC | Kelompok 2 Proyek Keperawatan",creditsSub:"Timer Pelepasan Menenangkan — dibuat oleh Kelompok 2 Proyek Keperawatan",leaderLabel:"Ketua kelompok",memberLabel:"Anggota",
+creditsTitle:"Creative Commons | Kelompok 2 Proyek Keperawatan",creditsSub:"Timer Pelepasan Menenangkan",mentorLabel:"Pembimbing",leaderLabel:"Ketua kelompok",memberLabel:"Anggota",ccLine:"CC BY-NC-ND 4.0 (Atribusi · NonKomersial · Tanpa Turunan): cantumkan sumber; dilarang komersial atau diubah.",ccLink:"Lisensi",copyBlockedT:"© Dilindungi Creative Commons",copyBlockedM:"Teks antarmuka tidak bisa disalin langsung; gunakan tombol Salin catatan. Atribusi: Kelompok 2, pembimbing 曾妍鳳老師.",
 fontBtn:function(label){return "🔠 Teks: "+label},fontLabels:["Standar","Besar","Sangat besar"],
 bottomScan:"📷 Pindai bed",bottomEval:"📋 Cek pelepasan",bottomEmr:"📄 Catatan"
 },
@@ -1447,7 +1469,7 @@ exportCsv:"⬇ CSV (Excel)",exportTxt:"⬇ TXT (văn bản ghi chép)",exportJso
 exportHint:function(scope,count,op,demo){return "Phạm vi: "+scope+" | "+count+" ghi chép | Người xuất: "+op+(demo?" | ⚠ Có dữ liệu MẪU — tên file & nội dung ghi DEMO; đừng tải lên như hồ sơ thật":"")+". Kiểm tra phạm vi và số lượng trước khi xuất."},
 exportDoneT:"Đã xuất ghi chép",exportDoneM:function(file,count){return "Đã tải "+file+" gồm "+count+" ghi chép."},
 exportEmptyT:"Không có ghi chép để xuất",exportEmptyM:"Phạm vi này chưa có ghi chép. Tạo ghi chép trước.",
-creditsTitle:"Sáng tạo bởi CC | Nhóm 2 Chuyên đề Điều dưỡng",creditsSub:"Đồng hồ tháo cố định an tâm — do Nhóm 2 Chuyên đề Điều dưỡng sáng tạo",leaderLabel:"Trưởng nhóm",memberLabel:"Thành viên",
+creditsTitle:"Creative Commons | Nhóm 2 Chuyên đề Điều dưỡng",creditsSub:"Đồng hồ tháo cố định an tâm",mentorLabel:"Giáo viên hướng dẫn",leaderLabel:"Trưởng nhóm",memberLabel:"Thành viên",ccLine:"CC BY-NC-ND 4.0 (Ghi công · Phi thương mại · Không phái sinh): ghi nguồn; không dùng thương mại hay chỉnh sửa.",ccLink:"Giấy phép",copyBlockedT:"© Được bảo vệ bởi Creative Commons",copyBlockedM:"Không sao chép trực tiếp chữ giao diện; dùng nút Sao chép ghi chép. Ghi công: Nhóm 2, giáo viên 曾妍鳳老師.",
 fontBtn:function(label){return "🔠 Chữ: "+label},fontLabels:["Thường","Lớn","Rất lớn"],
 bottomScan:"📷 Quét giường",bottomEval:"📋 Kiểm tra tháo",bottomEmr:"📄 Ghi chép"
 },
@@ -1480,7 +1502,7 @@ exportCsv:"⬇ CSV (Excel)",exportTxt:"⬇ TXT (note text)",exportJson:"⬇ JSON
 exportHint:function(scope,count,op,demo){return "Scope: "+scope+" | "+count+" record | Nag-export: "+op+(demo?" | ⚠ May DEMO data — filename at content may markang DEMO; huwag i-upload bilang totoong record":"")+". I-check scope at bilang bago mag-export."},
 exportDoneT:"Na-export records",exportDoneM:function(file,count){return "Na-download "+file+" na may "+count+" record."},
 exportEmptyT:"Walang record na ie-export",exportEmptyM:"Wala pang nursing note sa scope na ito. Gumawa muna ng tala.",
-creditsTitle:"Gawa ng CC | Nursing Project Group 2",creditsSub:"Timer sa Pagluwag na Panatag — gawa ng Nursing Project Group 2",leaderLabel:"Pinuno ng grupo",memberLabel:"Mga miyembro",
+creditsTitle:"Creative Commons | Nursing Project Group 2",creditsSub:"Timer sa Pagluwag na Panatag",mentorLabel:"Tagapayo",leaderLabel:"Pinuno ng grupo",memberLabel:"Mga miyembro",ccLine:"CC BY-NC-ND 4.0 (Attribution · NonCommercial · NoDerivatives): banggitin ang source; bawal commercial o baguhin.",ccLink:"Lisensya",copyBlockedT:"© Protektado ng Creative Commons",copyBlockedM:"Hindi direktang makokopya ang interface text; gamitin ang Copy records button. Credit: Group 2, tagapayo 曾妍鳳老師.",
 fontBtn:function(label){return "🔠 Text: "+label},fontLabels:["Standard","Malaki","Pinakamalaki"],
 bottomScan:"📷 Scan bed",bottomEval:"📋 Release check",bottomEmr:"📄 Tala"
 }
@@ -1495,8 +1517,8 @@ Object.keys(HUMAN_I18N).forEach(function(k){Object.assign(I18N[k],HUMAN_I18N[k])
    continue as a long-term order. */
 var ORDER_I18N={
 "zh-Hant":{
-orderRuleHint:"醫囑效期規則（一般急性病房）：約束醫囑效期 24 小時，自開立時間起算。期滿若仍需約束，須由醫師重新親自評估並續開醫囑，不可以長期醫囑一直延續。",
-orderNotStarted:"⏳ 醫囑效期（24 小時）：尚未起算——開始約束時會自動記錄醫囑開立時間並開始倒數。",
+orderRuleHint:"醫囑效期 24 小時。期滿仍需約束，醫師須重新評估續開，不可長期延續。",
+orderNotStarted:"⏳ 醫囑 24 小時：開始約束時自動起算。",
 orderLine:function(issued,expires,remain){return "⏳ 醫囑效期（24 小時）："+issued+" 開立 → "+expires+" 到期｜剩餘 "+remain},
 orderWarnLine:function(issued,expires,remain){return "⏳⚠ 醫囑即將到期："+issued+" 開立 → "+expires+" 到期｜剩餘 "+remain+"。請通知醫師重新評估，準備續開醫囑。"},
 orderExpiredLine:function(expires,over){return "⏳🚨 醫囑已到期未續開：已於 "+expires+" 到期（逾期 "+over+"）。請立即通知醫師重新親自評估並續開醫囑，或終止約束；不可用長期醫囑延續。"},
@@ -1598,7 +1620,7 @@ Object.keys(ORDER_I18N).forEach(function(k){Object.assign(I18N[k],ORDER_I18N[k])
    record in English. Copy/export follow the displayed language. */
 var NOTE_I18N={
 "zh-Hant":{
-emrSub:"紀錄預設中文、簡潔抄錄；點「翻譯成英文」整筆翻成英文，再點切回中文。複製與匯出跟隨目前顯示語言。點選下方項目，再按「一鍵生成」。",
+emrSub:"點項目 → 一鍵生成。預設中文，可切英文；複製／匯出同顯示語言。",
 noteTranslate:"🌐 翻譯成英文",noteShowZh:"🌐 切回中文",
 copyZh:"⧉ 複製中文紀錄",copyEn:"⧉ 複製英文紀錄",
 noteLangLine:function(en){return "紀錄語言："+(en?"英文":"中文")+"（複製／匯出同此語言）"},
@@ -1607,7 +1629,7 @@ toastGeneratedM:"已整合醫囑單號、知情同意與評估項目。",
 toastCopiedM:function(bed){return bed+" 紀錄已複製，可貼入電子病歷。"}
 },
 en:{
-emrSub:"Records are concise Chinese by default. Tap Translate to show the whole record in English; tap again for Chinese. Copy and export follow the language shown. Tap items below, then Generate.",
+emrSub:"Tap items → Generate. Chinese by default; Translate for English. Copy/export follow the shown language.",
 noteTranslate:"🌐 Translate to English",noteShowZh:"🌐 Show Chinese",
 copyZh:"⧉ Copy Chinese records",copyEn:"⧉ Copy English records",
 noteLangLine:function(en){return "Record language: "+(en?"English":"Chinese")+" (copy/export use this language)"},
@@ -1616,7 +1638,7 @@ toastGeneratedM:"Order no., consent and assessment items combined.",
 toastCopiedM:function(bed){return bed+" records copied; paste them into the electronic record."}
 },
 id:{
-emrSub:"Catatan bawaan Bahasa Mandarin yang ringkas. Ketuk Terjemahkan untuk menampilkan seluruh catatan dalam English; ketuk lagi untuk Mandarin. Salin dan ekspor mengikuti bahasa yang tampil. Ketuk item di bawah, lalu Buat catatan.",
+emrSub:"Ketuk item → Buat catatan. Bawaan Mandarin; Terjemahkan untuk English. Salin/ekspor mengikuti bahasa tampil.",
 noteTranslate:"🌐 Terjemahkan ke English",noteShowZh:"🌐 Tampilkan Mandarin",
 copyZh:"⧉ Salin catatan Mandarin",copyEn:"⧉ Salin catatan English",
 noteLangLine:function(en){return "Bahasa catatan: "+(en?"English":"Mandarin")+" (salin/ekspor memakai bahasa ini)"},
@@ -1625,7 +1647,7 @@ toastGeneratedM:"No. instruksi, persetujuan & item penilaian digabung.",
 toastCopiedM:function(bed){return "Catatan "+bed+" tersalin; tempel ke rekam medis elektronik."}
 },
 vi:{
-emrSub:"Ghi chép mặc định tiếng Trung ngắn gọn. Chạm Dịch để hiển thị toàn bộ ghi chép bằng English; chạm lại để về tiếng Trung. Sao chép và xuất theo ngôn ngữ đang hiển thị. Chạm các mục dưới, rồi Tạo ghi chép.",
+emrSub:"Chạm mục → Tạo ghi chép. Mặc định tiếng Trung; Dịch sang English. Sao chép/xuất theo ngôn ngữ hiển thị.",
 noteTranslate:"🌐 Dịch sang English",noteShowZh:"🌐 Hiện tiếng Trung",
 copyZh:"⧉ Sao chép ghi chép tiếng Trung",copyEn:"⧉ Sao chép ghi chép English",
 noteLangLine:function(en){return "Ngôn ngữ ghi chép: "+(en?"English":"tiếng Trung")+" (sao chép/xuất dùng ngôn ngữ này)"},
@@ -1634,7 +1656,7 @@ toastGeneratedM:"Đã gộp số y lệnh, đồng ý & mục đánh giá.",
 toastCopiedM:function(bed){return "Đã sao chép ghi chép "+bed+"; dán vào bệnh án điện tử."}
 },
 tl:{
-emrSub:"Chinese na maikli ang tala bilang default. I-tap Translate para buong tala ay English; i-tap ulit para Chinese. Ang copy at export ay sumusunod sa wikang nakikita. I-tap items sa ibaba, tapos Gawin tala.",
+emrSub:"I-tap items → Gawin tala. Chinese default; Translate para English. Copy/export ayon sa wikang nakikita.",
 noteTranslate:"🌐 Translate to English",noteShowZh:"🌐 Ipakita Chinese",
 copyZh:"⧉ Kopyahin Chinese na tala",copyEn:"⧉ Kopyahin English na tala",
 noteLangLine:function(en){return "Wika ng tala: "+(en?"English":"Chinese")+" (copy/export ay wikang ito)"},
@@ -1672,7 +1694,8 @@ var ORDER_VALID_MS=24*3600*1000,ORDER_WARN_SEC=3600;
 var lang="zh-Hant",activeBedId="01A",beds={},resetArmed=false,resetTimer=null,staleClearedLabels=[];
 var audioUnlocked=false,pendingAlertSound=false,wakeEnabled=true,wakeSentinel=null,pendingConfirm=null,globalAlertSig="";
 var modalParts=[];
-var CREATORS="組長 44 蔡采靜；組員 1 王書庭、8 李家誼、19 張馨勻、24 陳羽真、26 陳彣婕、40 葉品岑";
+var CREATORS="指導老師 曾妍鳳老師；組長 44 蔡采靜；組員 1 王書庭、8 李家誼、19 張馨勻、24 陳羽真、26 陳彣婕、40 葉品岑";
+var CC_LICENSE="CC BY-NC-ND 4.0";
 var nurse=null,lastActivity=Date.now(),IDLE_LOGOUT_MS=30*60*1000;
 var exportScope="bed",fontStep=0,FONT_SCALES=[1,1.15,1.3];
 /* Nursing records show one language at a time: concise Chinese by
@@ -2868,7 +2891,7 @@ note:noteText(n),operator:op};
 return{exportedAt:new Date().toISOString(),exportedAtLocal:fmtFull(Date.now()),
 exportedBy:nurse?{id:nurse.id,name:nurse.name||""}:null,
 scope:exportScope,recordLanguage:noteLang,demoDataIncluded:demo,recordCount:count,
-credits:en?("Nursing Project Group 2 CC | Leader 44 蔡采靜; Members 1 王書庭, 8 李家誼, 19 張馨勻, 24 陳羽真, 26 陳彣婕, 40 葉品岑"):("護理專題第二組 CC｜"+CREATORS),beds:bedsOut};
+credits:en?("Nursing Project Group 2 | Advisor 曾妍鳳老師; Leader 44 蔡采靜; Members 1 王書庭, 8 李家誼, 19 張馨勻, 24 陳羽真, 26 陳彣婕, 40 葉品岑 | "+CC_LICENSE):("護理專題第二組｜"+CREATORS+"｜創用 "+CC_LICENSE),license:CC_LICENSE,licenseUrl:"https://creativecommons.org/licenses/by-nc-nd/4.0/",beds:bedsOut};
 }
 function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
 function exportCsvText(data){
@@ -2892,6 +2915,7 @@ out.push((en?"Exported by: ":"匯出者：")+(data.exportedBy?(data.exportedBy.n
 out.push((en?"Scope: ":"範圍：")+(data.scope==="all"?(en?"All beds":"全部床位"):(en?"This bed":"本床"))+(en?" | "+data.recordCount+" record(s)":"｜共 "+data.recordCount+" 筆"));
 if(data.demoDataIncluded)out.push(en?"⚠ Includes DEMO DATA: demo notes are not real medical records; do not upload as clinical records.":"⚠ 含示範資料：示範病患紀錄不是真實病歷，請勿當作臨床紀錄上傳。");
 out.push((en?"Credits: ":"創作團隊：")+data.credits);
+out.push((en?"License: ":"授權：")+data.license+" — "+data.licenseUrl);
 data.beds.forEach(function(b){
 out.push("");
 out.push("==================================================");
@@ -3418,6 +3442,21 @@ else if(results!==null)scanStatus(L.scanInvalid,"warn");
 }).catch(function(){scanStatus(L.scanInvalid,"warn")});
 });
 document.getElementById("scan-back").addEventListener("click",function(e){if(e.target===this)closeScan()});
+/* Anti-copy: block selecting/copying/right-click/dragging the
+   interface itself. Nursing records (#emr-timeline), form fields and
+   the CC credits remain copyable, and the Copy-records button (which
+   writes via the clipboard API / a temporary textarea) is unaffected. */
+var copyBlockToastAt=0;
+function copyAllowed(e){return !!(e.target&&e.target.closest&&e.target.closest("input,select,textarea,#emr-timeline,.credits"))}
+["copy","cut","contextmenu","dragstart"].forEach(function(type){
+document.addEventListener(type,function(e){
+if(copyAllowed(e))return;
+e.preventDefault();
+var now=Date.now();
+if(now-copyBlockToastAt>4000){copyBlockToastAt=now;var L=t();if(L.copyBlockedT)showToast(L.copyBlockedT,L.copyBlockedM,false)}
+});
+});
+if(window.console&&console.info)console.info("安心鬆綁計時器 © 護理專題第二組｜指導老師：曾妍鳳老師｜創用 CC BY-NC-ND 4.0 https://creativecommons.org/licenses/by-nc-nd/4.0/");
 renderAll();
 /* tell the user why a bed reset; a same-tick expiry alert may replace it */
 if(staleClearedLabels.length){var Lstale=t();showToast(Lstale.toastStaleClearedT(staleClearedLabels.join("、")),Lstale.toastStaleClearedM,false)}
